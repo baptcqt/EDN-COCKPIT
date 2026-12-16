@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cockpit EDN 2027</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#07080c">
+  <link rel="apple-touch-icon" href="/app/icon-192.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%2330d158'/><circle cx='16' cy='16' r='5' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <header class="topbar glass">
+    <div class="brand"><span class="brand-dot"></span>Cockpit <b>EDN 2027</b></div>
+    <nav class="pills" role="tablist">
+      <button class="pill active" data-view="progression">Progression</button>
+      <button class="pill" data-view="carnet">Carnet d'erreurs<span class="badge" id="badge-imports" hidden></span></button>
+      <button class="pill" data-view="stats">Statistiques</button>
+      <button class="pill" data-view="reglages">Réglages</button>
+    </nav>
+    <div class="top-actions">
+      <button class="mini-timer" id="mini-timer" title="Timer">
+        <span class="mt-dot"></span><span id="mini-timer-text">00:00</span>
+      </button>
+      <button class="save-warn" id="save-warn" hidden title="La dernière modification n'a pas pu être enregistrée. Nouvel essai automatique ; clic = réessayer maintenant.">Non enregistré</button>
+      <span class="save-state" id="save-state" title="État de la sauvegarde">●</span>
+      <span class="snd-wrap">
+        <button class="icon-btn" id="btn-sound" title="Son activé / coupé"></button>
+        <span class="snd-pop glass"><span>Volume</span><input type="range" min="0" max="1" step="0.05" id="snd-volume" aria-label="Volume"></span>
+      </span>
+      <button class="icon-btn" id="btn-theme" title="Mode clair / sombre"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PROGRESSION -->
+    <section class="view active" id="view-progression">
+      <div class="prog-head">
+        <div class="seg" id="prog-mode">
+          <button class="seg-btn active" data-mode="focus">Focus</button>
+          <button class="seg-btn" data-mode="overview">Vue d'ensemble</button>
+        </div>
+        <label class="focus-mat" title="Seules les tâches de cette matière défilent ; celles des autres attendent, dans leur ordre, jusqu'au retour à « Toutes »">Matière du moment <select id="focus-mat"></select></label>
+        <div class="prog-summary" id="prog-summary"></div>
+      </div>
+
+      <div id="focus-mode">
+        <div class="track-wrap glass" id="track-wrap">
+          <div class="track" id="track"></div>
+          <button class="btn small track-back" id="track-back" title="Revenir sur la tâche en cours">⟲ Tâche en cours</button>
+        </div>
+        <div class="focus-grid">
+          <div class="active-card glass" id="active-card"></div>
+          <div class="timer-card glass" id="timer-card"></div>
+        </div>
+      </div>
+
+      <div id="overview-mode" hidden>
+        <div class="ov-toolbar glass">
+          <input type="search" id="ov-search" placeholder="Filtrer (item, chapitre, matière…)">
+          <select id="ov-status">
+            <option value="">Tous statuts</option>
+            <option value="todo" selected>À faire</option>
+            <option value="done">Terminées</option>
+          </select>
+          <span class="spacer"></span>
+          <span class="sel-count" id="ov-selcount"></span>
+          <button class="btn" id="ov-batch-edit" hidden>Modifier</button>
+          <button class="btn" id="ov-batch-done" hidden>Statut…</button>
+          <button class="btn danger" id="ov-batch-del" hidden>Supprimer</button>
+          <button class="btn" id="ov-add-task">+ Tâche</button>
+          <button class="btn primary" id="ov-add-item" title="Ajoute un item à la base d'une matière">+ Item dans la base</button>
+        </div>
+        <div class="ov-table glass">
+          <div class="ov-row ov-header">
+            <span><input type="checkbox" id="ov-all" title="Tout sélectionner"></span>
+            <span>#</span><span>Chapitre</span><span>Item</span><span>Matière</span><span title="Code couleur">●</span>
+            <span>Type</span><span>Stats</span><span>Statut</span>
+          </div>
+          <div id="ov-list" class="ov-list"></div>
+        </div>
+        <p class="hint">Glisse les lignes par la poignée ⋮⋮ pour réordonner. Si la ligne glissée est sélectionnée, toute la sélection suit. Maj+clic sélectionne une plage.</p>
+      </div>
+    </section>
+
+    <!-- CARNET -->
+    <section class="view" id="view-carnet">
+      <div id="imports-panel"></div>
+      <div class="ov-toolbar glass">
+        <input type="search" id="er-search" placeholder="Rechercher dans le carnet…">
+        <select id="er-matiere"></select>
+        <input id="er-item" placeholder="Item" size="5">
+        <select id="er-statut">
+          <option value="">Toutes les fiches</option>
+          <option value="todo" selected>À relire</option>
+          <option value="done">Relues</option>
+        </select>
+        <select id="er-sort">
+          <option value="date-desc">Plus récentes</option>
+          <option value="date-asc">Plus anciennes</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn primary" id="er-add">+ Erreur</button>
+      </div>
+      <div class="ov-toolbar glass" id="er-batch" hidden>
+        <label class="field inline"><input type="checkbox" id="er-all"> <span>Tout sélectionner</span></label>
+        <span class="sel-count" id="er-selcount"></span>
+        <span class="spacer"></span>
+        <button class="btn" id="er-batch-edit" disabled>Modifier la sélection</button>
+        <button class="btn danger" id="er-batch-del" disabled>Supprimer la sélection</button>
+      </div>
+      <div id="errors-out"></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="view" id="view-stats">
+      <div class="ov-toolbar glass">
+        <div class="seg" id="st-mode">
+          <button class="seg-btn active" data-m="global">Global</button>
+          <button class="seg-btn" data-m="items">Par item</button>
+        </div>
+        <select id="st-matiere"></select>
+        <span class="spacer"></span>
+        <div class="seg" id="st-period" title="Période">
+          <button class="seg-btn" data-p="7">7 j</button>
+          <button class="seg-btn active" data-p="30">30 j</button>
+          <button class="seg-btn" data-p="90">90 j</button>
+          <button class="seg-btn" data-p="all">Tout</button>
+        </div>
+      </div>
+      <div id="st-body"></div>
+    </section>
+
+    <!-- RÉGLAGES -->
+    <section class="view" id="view-reglages">
+      <div class="settings-grid" id="settings"></div>
+    </section>
+  </main>
+
+  <!-- CHATBOT -->
+  <button class="chat-bubble glass" id="chat-bubble" title="Assistant">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l3.7-1.9c1.2.4 2.5.6 3.9.6 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>
+  </button>
+  <div class="chat-panel glass" id="chat-panel" hidden>
+    <div class="chat-head"><b>Assistant</b><span class="chat-key" id="chat-key"></span><button class="icon-btn" id="chat-close">✕</button></div>
+    <div class="chat-log" id="chat-log"></div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" placeholder="Écris ou /aide…" autocomplete="off">
+      <button class="btn primary">Envoyer</button>
+    </form>
+  </div>
+
+  <div class="modal-layer" id="modal-layer" hidden><div class="modal glass" id="modal"></div></div>
+  <div class="toasts" id="toasts"></div>
+  <div class="fx-layer" id="fx-layer"></div>
+
+  <script src="vendor/sortable.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

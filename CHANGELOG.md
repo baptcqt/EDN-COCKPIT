@@ -1,0 +1,45 @@
+# Historique des versions
+
+## 0.5.0
+### Ajouté
+- Installateur Windows (NSIS) avec Node.js intégré, installation par utilisateur sans droits administrateur, raccourcis et désinstalleur. Données dans `%APPDATA%\Cockpit EDN 2027`.
+- Mise à jour depuis un `.zip` dans Réglages › À propos, avec sauvegarde préalable et retour à la version précédente.
+- Réglages › À propos et diagnostic : version, dossiers, journal persistant (`data/journal.log`, erreurs de la page comprises) et rapport de diagnostic sans données sensibles.
+- Réglages › Sauvegardes › Importer une sauvegarde (restauration d'un export JSON).
+- Publication automatique : une release (zip + setup) est créée à chaque nouvelle version sur `main`.
+- Tests automatiques : unitaires et API (`npm test`), bout en bout dans le navigateur (`npm run test:e2e`).
+
+### Modifié
+- Révision par fichier de données : une fenêtre restée sur une ancienne version ne peut plus écraser le travail d'une autre (rechargement avec message). Le carnet reste fusionné.
+- Sauvegardes en échec réessayées automatiquement, avec un indicateur « Non enregistré » et une confirmation avant fermeture.
+- Scripts `.bat` regroupés dans `depannage/`.
+
+### Sécurité
+- Clés API chiffrées sur le disque (DPAPI sous Windows, AES-GCM ailleurs), y compris dans les sauvegardes existantes.
+- Connecteur authentifié par un code secret propre à l'installation et limité à edn.fr (script v0.3.0, à réinstaller depuis les Réglages).
+- Seuls les noms d'hôte `localhost` et `127.0.0.1` sont acceptés.
+
+## 0.4.0
+- Bases par matière (chapitres, code R2C, priorité, masquage) et tours : un tour crée la boucle de tous les chapitres de la matière ; plusieurs matières s'entrelacent, avec un filtre « Matière du moment ».
+- Les modifications de la base pendant un tour restent en attente jusqu'à « Appliquer au tour en cours ». Les tâches faites et leurs données sont toujours conservées.
+- Import des sommaires des collèges : 35 matières, 1 015 chapitres, sans créer de tâche. Nouvelle installation sans tour lancé.
+- Carnet d'erreurs automatique depuis edn.fr : connecteur Tampermonkey, fiches courtes rédigées par l'IA (Gemini ou compatible OpenAI) selon des règles modifiables, mots clés en rouge, relecture rapide.
+- « Reporter » décale une tâche de N tâches sans casser l'ordre de sa boucle.
+- Timer : temps de la session en cours, alerte après une durée continue réglable, reprise d'un chrono interrompu.
+- Pages et totaux de QCM mémorisés par chapitre.
+- Statistiques : rythme, progression par semaine, tableau par matière ; sessions sans minuteur exclues des moyennes de temps.
+- Ergonomie : détail d'un nœud de la piste, piste défilable, filtres par défaut, sommaire des Réglages, boutons d'enregistrement activés seulement après modification.
+- Application sur le PC : lancement sans console dans une fenêtre dédiée, arrêt automatique du serveur à la fermeture, réglages de son, thème et zoom.
+
+## 0.3.0
+- Espacement compté en nombre de tâches (aucune date) : boucle d'apprentissage réglable, étapes enchaînées ou espacées, activités récurrentes.
+- Types de tâche et sources personnalisables (forme, couleur, champs du formulaire de fin).
+- Catalogue des 367 items EDN ; statistiques globales et par item, couvrant toutes les matières d'un même item.
+- Gestion des matières et de leurs items : ajout, modification, priorité, masquage, suppression.
+- Formulaire de fin de QCM : difficulté, score global et rang A, rang B déduit, totaux pré-remplis.
+
+## 0.2.0
+- Migration du schéma de données v1 → v2 côté serveur.
+
+## 0.1.0
+- Première version : piste de progression, timer, carnet d'erreurs, statistiques, réglages et sauvegardes locales.

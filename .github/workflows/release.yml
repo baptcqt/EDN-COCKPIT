@@ -1,0 +1,74 @@
+# Publication automatique d'une version.
+# À chaque push sur main : si la version de package.json n'a pas encore de release,
+# les tests tournent, puis GitHub fabrique le zip et le setup Windows et crée la release vX.Y.Z.
+# Peut aussi être lancé à la main (onglet Actions › Publier une version › Run workflow).
+name: Publier une version
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version à publier
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "La release v$VERSION existe déjà : rien à publier."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.v.outputs.exists == 'false'
+        with:
+          node-version: 22
+
+      - name: Tests
+        if: steps.v.outputs.exists == 'false'
+        run: npm test
+
+      - name: Zip de l'application
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          mkdir -p dist
+          git archive --prefix=cockpit-edn/ -o "dist/cockpit-edn-v${{ steps.v.outputs.version }}.zip" HEAD
+
+      - name: Setup Windows (Node intégré)
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nsis
+          bash installateur/build-setup.sh dist
+
+      - name: Créer la release
+        if: steps.v.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          {
+            echo "**Installer** : télécharge \`Cockpit-EDN-2027-Setup-$V.exe\` et double-clique dessus (Node.js inclus). Setup non signé : à l'écran « Windows a protégé votre ordinateur », *Informations complémentaires* puis *Exécuter quand même*."
+            echo
+            echo "**Mettre à jour** : télécharge \`cockpit-edn-v$V.zip\`, puis Réglages › À propos et diagnostic › Choisir le .zip."
+            echo
+            awk '/^## /{n++} n==1' CHANGELOG.md
+          } > notes.md
+          gh release create "v$V" dist/*.zip dist/*.exe --target "$GITHUB_SHA" --title "Cockpit EDN 2027 v$V" --notes-file notes.md

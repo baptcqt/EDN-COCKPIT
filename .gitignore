@@ -1,0 +1,4 @@
+data/
+cockpit.log
+node_modules
+*.zip

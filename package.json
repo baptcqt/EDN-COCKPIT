@@ -1,0 +1,19 @@
+{
+  "name": "cockpit-edn",
+  "version": "0.5.0",
+  "description": "Cockpit de révision EDN 2027 : application locale (serveur Node sans dépendance + interface web).",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test --test-concurrency=1 \"tests/unit/*.test.mjs\" \"tests/api/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
+    "test:all": "npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}
