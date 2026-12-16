@@ -99,8 +99,15 @@ Pour une question non gardée : {"index":n,"garder":false}.
 Règles de l'étudiant :
 `;
 
+// Délai laissé à l'IA pour une session entière (les grosses sessions dépassaient 90 s)
+const FICHES_TIMEOUT_MS = 5 * 60 * 1000;
+
 async function fiches(settings, batch) {
-  const payload = batch.questions.map((q) => ({
+  // Seules les questions ratées (ou au score inconnu) partent à l'IA : les questions réussies
+  // ne deviennent jamais des erreurs, les envoyer ne faisait qu'allonger la réponse.
+  const sent = batch.questions.filter((q) => isWrong(q) !== false);
+  if (!sent.length) return new Map();
+  const payload = sent.map((q) => ({
     index: q.index,
     numero: q.num,
     type: q.type,
@@ -116,6 +123,7 @@ async function fiches(settings, batch) {
     system: SYSTEM + (settings.errorRules || DEFAULT_RULES),
     json: true,
     temperature: 0.2,
+    timeoutMs: FICHES_TIMEOUT_MS,
     messages: [{ role: 'user', content: `Source : ${batch.site} · ${batch.title}\nNombre de questions : ${payload.length}\n\n${JSON.stringify(payload)}` }]
   });
   const parsed = ai.parseJson(out);
@@ -177,4 +185,4 @@ function buildErrors(batch, decisions, tasksDoc, settings, errorsDoc) {
   return { created, missing };
 }
 
-module.exports = { DEFAULT_RULES, fiches, buildErrors, isWrong, resolveMatiere };
+module.exports = { DEFAULT_RULES, FICHES_TIMEOUT_MS, fiches, buildErrors, isWrong, resolveMatiere };

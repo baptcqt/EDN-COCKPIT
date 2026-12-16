@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.5.3
+### Corrigé
+- Création automatique des erreurs : les grosses sessions dépassaient le délai de réponse de l'IA. Seules les questions ratées (ou au score inconnu) sont maintenant envoyées à l'IA, et le délai passe de 90 s à 5 min. Une session entièrement réussie ne fait plus d'appel à l'IA.
+
 ## 0.5.2
 ### Sécurité
 - Content-Security-Policy stricte sur la page principale : seuls les scripts du Cockpit peuvent s'exécuter.

@@ -1,6 +1,6 @@
 {
   "name": "cockpit-edn",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Cockpit de révision EDN 2027 : application locale (serveur Node sans dépendance + interface web).",
   "private": true,
   "license": "UNLICENSED",

@@ -17,13 +17,13 @@ function activeKey(settings) {
   return k;
 }
 
-async function call(settings, { system, messages, json = false, temperature = 0.3 }) {
+async function call(settings, { system, messages, json = false, temperature = 0.3, timeoutMs = 90000 }) {
   const k = activeKey(settings);
   const p = PROVIDERS[k.provider];
   if (!p) throw new AiUnavailable('Fournisseur inconnu : ' + k.provider);
   const model = k.model || p.defaultModel;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 90000);
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     if (k.provider === 'gemini') {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
@@ -59,7 +59,8 @@ async function call(settings, { system, messages, json = false, temperature = 0.
     if (!r.ok) throw new Error(`${p.label} ${r.status} : ${data.error?.message || 'erreur'}`);
     return data.choices?.[0]?.message?.content || '';
   } catch (e) {
-    if (e.name === 'AbortError') throw new Error('Délai dépassé pour la réponse IA');
+    // AbortError : notre délai ; UND_ERR_*_TIMEOUT : délai interne de fetch (5 min), même message
+    if (e.name === 'AbortError' || /^UND_ERR_(HEADERS|BODY)_TIMEOUT$/.test(e.cause?.code || '')) throw new Error('Délai dépassé pour la réponse IA');
     throw e;
   } finally {
     clearTimeout(timer);
