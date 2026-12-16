@@ -249,7 +249,7 @@ async function processBatch(id, { noAi = false } = {}) {
     } catch (e) {
       doc = store.get('errors');
       b = (doc.imports || []).find((x) => x.id === id);
-      if (!b) return;
+      if (!b || b.status === 'ignored') return; // annulé pendant l'appel
       b.tries = (b.tries || 0) + 1;
       b.status = 'ai-wait';
       b.lastError = e.message;
@@ -463,6 +463,23 @@ async function api(req, res, url) {
     store.save('errors', doc);
     bumpRev();
     if (noAi) await processBatch(id, { noAi: true }); else await runQueue();
+    return send(res, 200, { ok: true });
+  }
+  // Annuler un import en attente, en cours ou en échec : aucune erreur n'est créée.
+  // La même correction peut être renvoyée ensuite depuis edn.fr.
+  if (p === '/api/imports/cancel' && m === 'POST') {
+    const { id } = await readBody(req);
+    const doc = store.get('errors');
+    const b = (doc.imports || []).find((x) => x.id === id);
+    if (!b || !b.auto) return send(res, 404, { error: 'Import introuvable' });
+    if (b.status === 'done') return send(res, 409, { error: 'Import déjà traité : ses erreurs sont dans le carnet' });
+    b.status = 'ignored';
+    b.cancelledAt = new Date().toISOString();
+    b.questions = [];
+    delete b.nextTry; delete b.lastError;
+    store.save('errors', doc);
+    store.note(`Import ${b.site} annulé (${b.title || b.url})`);
+    bumpRev();
     return send(res, 200, { ok: true });
   }
   if (p === '/api/state' && m === 'GET') {

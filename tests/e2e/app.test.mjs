@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { startServer, wait } from '../helpers/server.mjs';
+import { startServer, wait, freePort } from '../helpers/server.mjs';
 import { launch, openPage, click, chromePath } from '../helpers/browser.mjs';
 
 const skip = !chromePath() && 'Chrome ou Edge introuvable (variable CHROME_PATH)';
@@ -198,5 +198,24 @@ test('clé Gemini : « Lister les modèles » remplit la liste du champ Modèle'
   await wait(800);
   assert.equal((await state()).settings.apiKeys[0].model, 'gemini-4-test');
   assert.deepEqual(p.errors, []);
+  await p.close();
+});
+
+test('carnet : « Annuler » retire un import en échec sans créer d\'erreur', { skip }, async () => {
+  await S.api('/api/settings', { apiKeys: [{ id: 'kx', provider: 'openai', label: 't', baseUrl: `http://127.0.0.1:${await freePort()}/v1`, key: 'cle' }], activeKeyId: 'kx' });
+  const r = await S.api('/api/import', { v: 2, site: 'EDNi', url: 'https://www.edn.fr/app/trainings/training/correction/annuler', title: 'À annuler', questions: [{ index: 0, num: 1, score: 0, maxScore: 1, text: 'Q', propositions: [], correction: 'c' }] });
+  const id = r.data.id;
+  for (let i = 0; i < 80 && (await state()).errors.imports.find((b) => b.id === id).status !== 'ai-wait'; i++) await wait(100);
+  const before = (await state()).errors.errors.length;
+  const p = await openPage(B, S.url);
+  await click(p, '.pill[data-view="carnet"]');
+  await p.waitForSelector(`[data-auto="${id}"] [data-cancel]`);
+  await click(p, `[data-auto="${id}"] [data-cancel]`);
+  await p.waitForFunction((id) => !document.querySelector(`[data-auto="${id}"]`), {}, id);
+  const st = await state();
+  assert.equal(st.errors.imports.find((b) => b.id === id).status, 'ignored');
+  assert.equal(st.errors.errors.length, before);
+  assert.deepEqual(p.errors, []);
+  await S.api('/api/settings', { apiKeys: [] });
   await p.close();
 });

@@ -301,8 +301,8 @@ function renderImports() {
   const autoHtml = autos.length ? `<div class="imports glass auto-imports">${autos.map((b) => `<div class="auto-batch" data-auto="${b.id}">
       <b>${esc(b.site)}</b><span class="muted">${esc(b.title || '')} · ${fmtDate(b.receivedAt)} · ${b.check?.received ?? b.questions.length} question${(b.check?.received ?? b.questions.length) > 1 ? 's' : ''}, ${b.check?.wrong ?? '?'} ratée${(b.check?.wrong ?? 0) > 1 ? 's' : ''}</span>
       ${b.status === 'ai-wait' ? `<span class="check-bad">IA indisponible${b.lastError ? ' : ' + esc(b.lastError) : ''}. Nouvel essai automatique${b.nextTry ? ' vers ' + new Date(b.nextTry).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : ''}.</span>
-        <span class="spacer"></span><button class="btn" data-retry="ai">Réessayer</button><button class="btn ghost" data-retry="noai">Ajouter sans fiche IA</button>`
-      : '<span class="check-unk">Préparation des erreurs…</span>'}
+        <span class="spacer"></span><button class="btn" data-retry="ai">Réessayer</button><button class="btn ghost" data-retry="noai">Ajouter sans fiche IA</button><button class="btn ghost" data-cancel>Annuler</button>`
+      : '<span class="check-unk">Préparation des erreurs…</span><span class="spacer"></span><button class="btn ghost" data-cancel>Annuler</button>'}
     </div>`).join('')}</div>` : '';
   if (!list.length) {
     box.innerHTML = autoHtml;
@@ -323,6 +323,17 @@ function bindAuto(box) {
     btn.textContent = 'En cours…';
     try { await api.post('/api/imports/retry', { id, noAi: btn.dataset.retry === 'noai' }); }
     catch (e) { toast('Échec : ' + e.message, { bad: true }); btn.disabled = false; }
+  }));
+  box.querySelectorAll('[data-cancel]').forEach((btn) => (btn.onclick = async () => {
+    const id = btn.closest('[data-auto]').dataset.auto;
+    btn.disabled = true;
+    try {
+      await api.post('/api/imports/cancel', { id });
+      const b = (state.errors.imports || []).find((x) => x.id === id);
+      if (b) { b.status = 'ignored'; b.questions = []; }
+      emit('errors');
+      toast('Import annulé : aucune erreur créée. Tu peux renvoyer la correction depuis edn.fr.');
+    } catch (e) { toast('Échec : ' + e.message, { bad: true }); btn.disabled = false; }
   }));
 }
 

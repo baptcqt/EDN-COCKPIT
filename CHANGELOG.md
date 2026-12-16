@@ -4,6 +4,9 @@
 ### Corrigé
 - Création automatique des erreurs : les grosses sessions dépassaient le délai de réponse de l'IA. Seules les questions ratées (ou au score inconnu) sont maintenant envoyées à l'IA, et le délai passe de 90 s à 5 min. Une session entièrement réussie ne fait plus d'appel à l'IA.
 
+### Ajouté
+- Carnet d'erreurs : bouton « Annuler » sur un import en attente, en cours d'analyse ou en échec. Aucune erreur n'est créée, et la correction peut être renvoyée depuis edn.fr.
+
 ## 0.5.2
 ### Sécurité
 - Content-Security-Policy stricte sur la page principale : seuls les scripts du Cockpit peuvent s'exécuter.
