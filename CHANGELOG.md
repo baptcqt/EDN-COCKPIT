@@ -6,6 +6,7 @@
 
 ### Ajouté
 - Carnet d'erreurs : bouton « Annuler » sur un import en attente, en cours d'analyse ou en échec. Aucune erreur n'est créée, et la correction peut être renvoyée depuis edn.fr.
+- Une session déjà traitée peut être renvoyée depuis edn.fr si toutes ses erreurs ont été supprimées du carnet (le renvoi reste refusé tant qu'elles y sont, pour éviter les doublons).
 
 ## 0.5.2
 ### Sécurité

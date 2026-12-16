@@ -166,7 +166,10 @@ function receiveImport(body) {
   const questions = Array.isArray(body.questions) ? body.questions : [];
   // Une même correction EDN envoyée deux fois (double clic, renvoi) : rien n'est créé en double
   if (body.v === 2 && body.url) {
-    const dup = (store.get('errors').imports || []).find((b) => b.auto && b.url === String(body.url).slice(0, 1000) && b.status !== 'ignored');
+    // Une session déjà traitée peut être renvoyée si toutes ses erreurs ont été supprimées du carnet
+    const doc = store.get('errors');
+    const stillHasErrors = (b) => (doc.errors || []).some((e) => e.importId === b.id || (b.createdIds || []).includes(e.id));
+    const dup = (doc.imports || []).find((b) => b.auto && b.url === String(body.url).slice(0, 1000) && b.status !== 'ignored' && (b.status !== 'done' || stillHasErrors(b)));
     if (dup) return { ok: true, id: dup.id, duplicate: true, check: { ...(dup.check || {}), duplicate: true } };
   }
   const batch = {

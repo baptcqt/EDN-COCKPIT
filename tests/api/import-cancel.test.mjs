@@ -59,3 +59,24 @@ test('import déjà traité : pas d\'annulation (ses erreurs sont dans le carnet
   assert.equal((await S.api('/api/imports/cancel', { id })).status, 409);
   assert.equal((await S.api('/api/imports/cancel', { id: 'inconnu' })).status, 404);
 });
+
+test('session déjà traitée : renvoi refusé tant que ses erreurs sont dans le carnet, accepté une fois supprimées', async () => {
+  await S.api('/api/settings', { apiKeys: [] });
+  const url = 'https://www.edn.fr/app/trainings/training/correction/renvoi';
+  const body = { v: 2, site: 'EDNi', url, title: 'Renvoi', questions: [{ index: 0, num: 1, score: 0, maxScore: 1, text: 'Q', propositions: [], correction: 'c' }] };
+  const first = (await S.api('/api/import', body)).data.id;
+  assert.ok(await until(async () => (await batch(first)).status === 'done'));
+  const again = await S.api('/api/import', body);
+  assert.equal(again.data.duplicate, true, 'doublon refusé tant que les erreurs existent');
+  assert.equal(again.data.id, first);
+  // Suppression de ses erreurs dans le carnet (comme la page)
+  const { data: st } = await S.api('/api/state');
+  const doc = { ...st.errors, errors: st.errors.errors.filter((e) => e.importId !== first) };
+  assert.equal((await S.api('/api/save/errors', doc)).status, 200);
+  const third = await S.api('/api/import', body);
+  assert.equal(third.status, 200);
+  assert.notEqual(third.data.duplicate, true, 'renvoi accepté');
+  assert.notEqual(third.data.id, first);
+  assert.ok(await until(async () => (await batch(third.data.id)).status === 'done'));
+  assert.equal((await S.api('/api/state')).data.errors.errors.filter((e) => e.importId === third.data.id).length, 1);
+});
