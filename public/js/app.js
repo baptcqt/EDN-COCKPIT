@@ -191,6 +191,19 @@ onChange((what) => {
   $('#badge-imports').textContent = n;
 });
 
+async function getJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+// Fichier de données de l'application introuvable ou illisible : message visible + journal du serveur
+function dataLoadFailed(what, e) {
+  const msg = `Chargement impossible : ${what}. ${e?.message || e}`;
+  setTimeout(() => toast(msg + ' Réglages › À propos › Préparer un rapport.', { bad: true, ms: 12000 }), 1500);
+  try { navigator.sendBeacon('/api/clientlog', new Blob([JSON.stringify({ message: msg, where: 'démarrage' })], { type: 'application/json' })); } catch (_) {}
+}
+
 async function boot() {
   try {
     await loadAll();
@@ -201,9 +214,12 @@ async function boot() {
   // Catalogue des items EDN : chargé une fois puis conservé dans tasks.json
   if (!state.tasks.catalog) {
     try {
-      state.tasks.catalog = await (await fetch('data/items-edn.json')).json();
+      state.tasks.catalog = await getJson('data/items-edn.json');
       await saveTasks();
-    } catch (_) { /* sans catalogue, la vue par item montre seulement les items de la file */ }
+    } catch (e) {
+      // Sans catalogue, la vue par item montre seulement les items de la file : on le signale
+      dataLoadFailed('catalogue des items EDN (data/items-edn.json)', e);
+    }
   }
   // Première ouverture en v0.3 : la liste des matières est créée à partir des données existantes
   if (!state.settings.matieresInit) {
@@ -222,14 +238,16 @@ async function boot() {
   // v0.4.3 : sommaires des collèges (36 matières et leurs chapitres) ajoutés une fois à la base, sans créer de tâche
   if (!(state.tasks.collegesImport >= 1)) {
     try {
-      const r = importColleges(await (await fetch('data/colleges.json')).json());
+      const r = importColleges(await getJson('data/colleges.json'));
       if (r) {
         await saveSettings({ matieres: [...new Set([...(state.settings.matieres || []), ...r.names])] });
         reschedule();
         await saveTasks();
         setTimeout(() => toast(`Sommaires des collèges importés : ${r.matieres} matières, ${r.added} chapitres ajoutés à tes bases (les gris sont masqués). Aucune tâche créée.`, { ms: 9000 }), 1200);
       }
-    } catch (_) { /* fichier absent : rien à importer */ }
+    } catch (e) {
+      dataLoadFailed('sommaires des collèges (data/colleges.json)', e);
+    }
   }
   // Données migrées (ou file de départ) : on place les étapes espacées et les activités récurrentes
   if (state.tasks.needsSchedule) {

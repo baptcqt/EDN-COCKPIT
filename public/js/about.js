@@ -2,6 +2,7 @@
 // et Réglages › Sauvegardes › Importer une sauvegarde.
 import { api } from './api.js';
 import { $, esc, toast, openModal, closeModal } from './ui.js';
+import { expectedHash } from './sha256sums.js';
 
 export function aboutHtml() {
   return `<div class="set-card glass wide" id="set-about">
@@ -13,8 +14,8 @@ export function aboutHtml() {
       </section>
       <section>
         <h4>Mettre à jour</h4>
-        <p class="hint" style="margin-top:0">Choisis le fichier .zip de la nouvelle version. Tes données ne sont jamais touchées : un backup est fait juste avant, et la version actuelle est gardée pour pouvoir y revenir.</p>
-        <div class="set-row"><button class="btn primary" id="ab-up-pick">Choisir le .zip…</button><input type="file" id="ab-up-file" accept=".zip,application/zip" hidden><button class="btn ghost" id="ab-rollback" hidden></button></div>
+        <p class="hint" style="margin-top:0">Choisis le fichier .zip de la nouvelle version <b>et</b> le fichier SHA256SUMS de la même release (sélection multiple) : l'empreinte de l'archive est vérifiée avant l'installation. Tes données ne sont jamais touchées : un backup est fait juste avant, et la version actuelle est gardée pour pouvoir y revenir.</p>
+        <div class="set-row"><button class="btn primary" id="ab-up-pick">Choisir le .zip…</button><input type="file" id="ab-up-file" multiple hidden><button class="btn ghost" id="ab-rollback" hidden></button></div>
         <div id="ab-up-msg" class="hint"></div>
       </section>
     </div>
@@ -54,14 +55,21 @@ export function bindAbout(box) {
   const file = $('#ab-up-file', box);
   $('#ab-up-pick', box).onclick = () => file.click();
   file.onchange = async () => {
-    const f = file.files[0];
+    const files = [...file.files];
     file.value = '';
-    if (!f) return;
+    const f = files.find((x) => /\.zip$/i.test(x.name));
+    if (!f) { if (files.length) toast('Choisis le fichier .zip de la nouvelle version', { bad: true }); return; }
+    const sums = files.find((x) => x !== f);
     const msg = $('#ab-up-msg', box);
+    let expected = '';
+    if (sums) {
+      try { expected = expectedHash(await sums.text(), f.name); } catch (e) { toast(e.message, { bad: true, ms: 9000 }); return; }
+    }
     msg.textContent = 'Vérification de l\'archive…';
     let r;
     try {
-      const res = await fetch('/api/update/upload', { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: f });
+      const headers = { 'Content-Type': 'application/zip', ...(expected ? { 'X-Cockpit-SHA256': expected } : {}) };
+      const res = await fetch('/api/update/upload', { method: 'POST', headers, body: f });
       r = await res.json();
       if (!res.ok) throw new Error(r.error || 'Erreur ' + res.status);
     } catch (e) { msg.textContent = ''; toast('Mise à jour impossible : ' + e.message, { bad: true, ms: 9000 }); return; }
@@ -69,6 +77,7 @@ export function bindAbout(box) {
     const same = r.version === r.current;
     const m = openModal(`<h2>Installer la v${esc(r.version)} ?</h2>
       <p class="sub">Version actuelle : v${esc(r.current)}.${same ? ' <b>C\'est la même version.</b>' : ''}<br>
+      ${r.verified ? '✓ Empreinte SHA-256 vérifiée (conforme à SHA256SUMS).' : '<b class="bad-txt">⚠ Empreinte non vérifiée</b> : SHA256SUMS n\'a pas été choisi avec le zip. N\'installe que si ce zip vient bien de la release officielle.'}<br>
       Un backup de tes données est fait juste avant, la version actuelle est gardée (bouton « Revenir à la v${esc(r.current)} »), puis le Cockpit redémarre tout seul (quelques secondes).</p>
       <div class="modal-actions"><button class="btn ghost" id="up-no">Annuler</button><button class="btn primary" id="up-yes">Installer et redémarrer</button></div>`);
     m.querySelector('#up-no').onclick = closeModal;

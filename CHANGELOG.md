@@ -1,5 +1,17 @@
 # Historique des versions
 
+## 0.5.1
+### Corrigé
+- Le catalogue des items EDN et les sommaires des collèges (`public/data/`) étaient exclus du dépôt par `.gitignore`, donc absents du zip et de l'installateur de la 0.5.0. Ils sont de nouveau livrés, et un test vérifie leur présence.
+- Un échec de chargement de ces fichiers est désormais signalé à l'écran et noté dans le journal, au lieu d'être ignoré.
+
+### Sécurité
+- Mise à jour intégrée : l'empreinte SHA-256 du zip est vérifiée avec le fichier `SHA256SUMS` publié dans chaque release. Une archive dont l'empreinte diffère est refusée ; sans `SHA256SUMS`, l'archive est signalée « non vérifiée » et l'installation demande une confirmation explicite.
+
+### Modifié
+- Intégration continue séparée de la publication : tests unitaires, API (avec couverture) et de bout en bout dans Chrome à chaque push et pull request ; la release n'est créée que sur un tag `vX.Y.Z` ou à la main, et seul le job de publication a le droit d'écriture.
+- Node.js 20 minimum (`package.json`, `Lancer-Cockpit.bat`) ; la CI utilise Node 26, comme l'installateur.
+
 ## 0.5.0
 ### Ajouté
 - Installateur Windows (NSIS) avec Node.js intégré, installation par utilisateur sans droits administrateur, raccourcis et désinstalleur. Données dans `%APPDATA%\Cockpit EDN 2027`.

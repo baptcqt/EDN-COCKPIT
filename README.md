@@ -20,7 +20,7 @@ Le raccourci démarre le serveur en arrière-plan et ouvre le Cockpit dans une f
 Dans l'ancienne installation : Réglages › Sauvegardes › **Exporter en JSON**. Dans la nouvelle : **Importer une sauvegarde**. Les clés API ne sont jamais exportées : les saisir à nouveau, puis réinstaller le script du connecteur depuis les Réglages.
 
 ## Mise à jour
-Réglages › **À propos et diagnostic** › **Choisir le .zip…**, avec le zip de la nouvelle version (onglet Releases), puis « Installer et redémarrer ». Le Cockpit sauvegarde les données, conserve la version en place, remplace ses fichiers et redémarre. Le bouton « Revenir à la vX » restaure la version précédente.
+Télécharger depuis la release le zip **et** le fichier `SHA256SUMS`, puis Réglages › **À propos et diagnostic** › **Choisir le .zip…** en sélectionnant les deux fichiers, et « Installer et redémarrer ». L'empreinte SHA-256 du zip est vérifiée avant l'installation : une archive abîmée ou modifiée est refusée. Sans `SHA256SUMS`, l'archive est signalée « non vérifiée » et une confirmation est demandée (mode dégradé). Le Cockpit sauvegarde les données, conserve la version en place, remplace ses fichiers et redémarre. Le bouton « Revenir à la vX » restaure la version précédente.
 
 ## Connecteur edn.fr et IA
 1. Installer Tampermonkey dans Edge ou Opera et autoriser les scripts utilisateur.
@@ -50,7 +50,7 @@ Détails : [connector/README.md](connector/README.md).
 - `depannage\Lancer-Cockpit.bat` démarre le serveur dans une console pour voir ses messages ; `cockpit.log` contient ceux du lancement en arrière-plan.
 
 ## Version zip (sans installateur)
-Nécessite Node.js LTS. Après extraction, `depannage\Installer-Application.bat` crée les raccourcis. Les données sont alors dans le dossier `data` du programme. `depannage\Arreter-Cockpit.bat` arrête le serveur.
+Nécessite Node.js 20 ou plus récent (LTS conseillée). Après extraction, `depannage\Installer-Application.bat` crée les raccourcis. Les données sont alors dans le dossier `data` du programme. `depannage\Arreter-Cockpit.bat` arrête le serveur.
 
 ## Développement
 ```
@@ -65,6 +65,7 @@ seed/          file de départ
 tests/         unit/, api/, e2e/, helpers/
 ```
 - Lancement : `node server/server.js` (variables `PORT` et `COCKPIT_DATA_DIR` facultatives). Aucune dépendance à l'exécution.
-- Tests : `npm test` (aucune installation requise) ; `npm run test:e2e` après `npm install` (puppeteer-core, Chrome ou Edge ; variable `CHROME_PATH` si besoin).
-- Publication : incrémenter `version` dans `package.json`, ajouter la section correspondante en tête de `CHANGELOG.md`, puis pousser sur `main`. Le workflow `.github/workflows/release.yml` exécute les tests, construit le zip et l'installateur, et crée la release `vX.Y.Z`.
+- Tests : `npm test` (aucune installation requise), `npm run test:coverage` (avec couverture) ; `npm run test:e2e` après `npm install` (puppeteer-core, Chrome ou Edge ; variable `CHROME_PATH` si besoin). Node 21 ou plus récent pour lancer les tests.
+- Intégration continue (`.github/workflows/ci.yml`) : tous les tests à chaque push sur `main` et à chaque pull request, avec Node 26 (version embarquée par l'installateur).
+- Publication (`.github/workflows/release.yml`) : incrémenter `version` dans `package.json`, ajouter la section correspondante en tête de `CHANGELOG.md`, pousser sur `main`, puis pousser le tag `vX.Y.Z` (ou lancer « Publier une version » depuis l'onglet Actions). Après les tests, le workflow construit le zip, l'installateur et `SHA256SUMS`, et crée la release.
 - Construction manuelle de l'installateur : `bash installateur/build-setup.sh dist` (nécessite `makensis`).

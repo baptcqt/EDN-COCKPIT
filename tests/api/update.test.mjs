@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import crypto from 'node:crypto';
 import { startServer, copyApp, waitPing } from '../helpers/server.mjs';
 const require = createRequire(import.meta.url);
 const zip = require('../../server/zip.js');
@@ -40,7 +41,7 @@ after(async () => {
   fs.rmSync(app, { recursive: true, force: true });
 });
 
-const upload = (buf) => fetch(S.url + '/api/update/upload', { method: 'POST', headers: { 'Content-Type': 'application/zip', Origin: S.url }, body: buf }).then(async (r) => ({ status: r.status, data: await r.json() }));
+const upload = (buf, sha) => fetch(S.url + '/api/update/upload', { method: 'POST', headers: { 'Content-Type': 'application/zip', Origin: S.url, ...(sha ? { 'X-Cockpit-SHA256': sha } : {}) }, body: buf }).then(async (r) => ({ status: r.status, data: await r.json() }));
 
 test('une archive qui n\'est pas le Cockpit est refusée', async () => {
   assert.equal((await upload(Buffer.from('nimporte quoi'))).status, 400);
@@ -48,6 +49,24 @@ test('une archive qui n\'est pas le Cockpit est refusée', async () => {
   const r = await upload(release('9.9.9', { drop: 'server/store.js' }));
   assert.equal(r.status, 400);
   assert.match(r.data.error, /ne contient pas le Cockpit/);
+});
+
+test('empreinte SHA-256 : conforme = vérifiée, différente = refusée, absente = non vérifiée', async () => {
+  const buf = release('0.8.0');
+  const sha = crypto.createHash('sha256').update(buf).digest('hex');
+  const ok = await upload(buf, sha.toUpperCase());
+  assert.equal(ok.status, 200);
+  assert.equal(ok.data.verified, true);
+  assert.equal(ok.data.sha256, sha);
+  const bad = await upload(buf, 'f'.repeat(64));
+  assert.equal(bad.status, 400);
+  assert.match(bad.data.error, /empreinte SHA-256/i);
+  assert.equal((await S.api('/api/update/status')).data.staged, '0.8.0', 'l\'archive refusée ne remplace pas celle déjà vérifiée');
+  const malformed = await upload(buf, 'pas-une-empreinte');
+  assert.equal(malformed.status, 400);
+  const none = await upload(buf);
+  assert.equal(none.status, 200);
+  assert.equal(none.data.verified, false);
 });
 
 test('une archive envoyée par un autre site est refusée', async () => {

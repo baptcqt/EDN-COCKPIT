@@ -438,7 +438,7 @@ async function api(req, res, url) {
   }
   // Mise à jour depuis un .zip (Réglages › À propos)
   if (p === '/api/update/status' && m === 'GET') return send(res, 200, update.status(VERSION));
-  if (p === '/api/update/upload' && m === 'POST') return send(res, 200, update.stage(await readRaw(req, MAX_ZIP), VERSION));
+  if (p === '/api/update/upload' && m === 'POST') return send(res, 200, update.stage(await readRaw(req, MAX_ZIP), VERSION, req.headers['x-cockpit-sha256']));
   if (p === '/api/update/apply' && m === 'POST') {
     const r = update.apply(VERSION, () => store.backup('avant-mise-a-jour'));
     send(res, 200, r);

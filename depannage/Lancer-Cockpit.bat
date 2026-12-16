@@ -25,9 +25,9 @@ if errorlevel 1 (
 )
 
 for /f "tokens=1 delims=." %%v in ('node -p "process.versions.node"') do set NODE_MAJOR=%%v
-if %NODE_MAJOR% LSS 18 (
+if %NODE_MAJOR% LSS 20 (
   echo.
-  echo   Node.js %NODE_MAJOR% est trop ancien : il faut la version 18 ou plus recente ^(LTS conseillee^).
+  echo   Node.js %NODE_MAJOR% est trop ancien : il faut la version 20 ou plus recente ^(LTS conseillee^).
   echo.
   start "" "https://nodejs.org/fr/download"
   pause

@@ -1,0 +1,7456 @@
+{
+ "version": 1,
+ "source": "Sommaires_Collèges.xlsx",
+ "matieres": [
+  {
+   "name": "Cardiologie",
+   "entries": [
+    {
+     "items": [
+      "221"
+     ],
+     "chapter": "Athérome : épidémiologie et physiopathologie. Le malade polyathéromateux",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "222"
+     ],
+     "chapter": "Facteurs de risque cardiovasculaire et prévention",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "223"
+     ],
+     "chapter": "Dyslipidémies",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "224"
+     ],
+     "chapter": "Hypertension artérielle de l'adulte et de l'enfant",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "339"
+     ],
+     "chapter": "Syndromes coronariens aigus",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "230"
+     ],
+     "chapter": "Douleur thoracique aiguë",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "225"
+     ],
+     "chapter": "Artériopathie de l'aorte, des artères viscérales et des membres inférieurs ; anévrismes",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "233"
+     ],
+     "chapter": "Valvulopathies",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "152"
+     ],
+     "chapter": "Endocardite infectieuse",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "153"
+     ],
+     "chapter": "Surveillance des porteurs de valve et prothèses vasculaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "238"
+     ],
+     "chapter": "Souffle cardiaque chez l'enfant",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "342"
+     ],
+     "chapter": "Malaises, perte de connaissance, crise comitiale chez l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "232"
+     ],
+     "chapter": "Fibrillation atriale",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "236"
+     ],
+     "chapter": "Troubles de la conduction intracardiaque",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "231"
+     ],
+     "chapter": "Électrocardiogramme : indications et interprétations",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "237"
+     ],
+     "chapter": "Palpitations",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "203"
+     ],
+     "chapter": "Dyspnée aiguë et chronique",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "234"
+     ],
+     "chapter": "Insuffisance cardiaque de l'adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "226"
+     ],
+     "chapter": "Thrombose veineuse profonde et embolie pulmonaire",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "235"
+     ],
+     "chapter": "Péricardite aiguë",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "331"
+     ],
+     "chapter": "Arrêt cardiocirculatoire",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Prescription et surveillance des médicaments",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Médecine vasculaire",
+   "entries": [
+    {
+     "items": [
+      "75"
+     ],
+     "chapter": "Addiction au tabac",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "113"
+     ],
+     "chapter": "Hémangiomes et malformations vasculaires cutanées",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "153"
+     ],
+     "chapter": "Surveillance des porteurs de valve et prothèses vasculaires",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "194"
+     ],
+     "chapter": "Syndrome des antiphospholipides (SAPL)",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "195"
+     ],
+     "chapter": "Artérite à cellules géantes et artérite de Takayasu",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "221"
+     ],
+     "chapter": "Athérome. Épidémiologie et physiopathologie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "222"
+     ],
+     "chapter": "Facteurs de risque cardiovasculaire et prévention",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "223"
+     ],
+     "chapter": "Dyslipidémies",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "224"
+     ],
+     "chapter": "Hypertension artérielle de l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "225"
+     ],
+     "chapter": "Artériopathie oblitérante des membres inférieurs (AOMI)",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "225"
+     ],
+     "chapter": "Ischémie aiguë des membres",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "225"
+     ],
+     "chapter": "Anévrismes",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "225"
+     ],
+     "chapter": "Ischémie intestinale",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "226"
+     ],
+     "chapter": "Thrombose veineuse profonde et embolie pulmonaire",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "227"
+     ],
+     "chapter": "Insuffisance veineuse chronique et varices",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "228"
+     ],
+     "chapter": "Ulcère de jambe",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "239"
+     ],
+     "chapter": "Acrosyndromes. Phénomène de Raynaud, acrocyanose, érythermalgie, ischémie digitale et engelures",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "248"
+     ],
+     "chapter": "Prévention primaire par la nutrition chez l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "263"
+     ],
+     "chapter": "Néphropathies vasculaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Prescription et surveillance des classes de médicaments les plus courantes. Chez l'adulte et chez l'enfant hors anti-infectieux",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital. Aspects vasculaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "340"
+     ],
+     "chapter": "Accidents vasculaires cérébraux",
+     "color": "jaune"
+    }
+   ]
+  },
+  {
+   "name": "Néphrologie",
+   "entries": [
+    {
+     "items": [],
+     "chapter": "Éléments de physiologie rénale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Hyponatrémie - Hypernatrémie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Anomalies du bilan du potassium",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Les diurétiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Désordres de l’équilibre acide-base",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "267",
+      "268"
+     ],
+     "chapter": "Hypercalcémie — Hypocalcémie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "260"
+     ],
+     "chapter": "Hématurie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "259"
+     ],
+     "chapter": "Protéinurie et syndrome néphrotique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "257"
+     ],
+     "chapter": "Syndromes œdémateux",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "261"
+     ],
+     "chapter": "Néphropathies glomérulaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "247"
+     ],
+     "chapter": "Néphropathies diabétiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "193",
+      "194"
+     ],
+     "chapter": "Rein et maladies systémiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "258"
+     ],
+     "chapter": "Élévation de la créatininémie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "348"
+     ],
+     "chapter": "IRA",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "264"
+     ],
+     "chapter": "IRC",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "320"
+     ],
+     "chapter": "Atteintes rénales du myélome",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "266"
+     ],
+     "chapter": "Polykystose rénale",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "263"
+     ],
+     "chapter": "Néphropathies vasculaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "224"
+     ],
+     "chapter": "Hypertension artérielle de l’adulte et de l’enfant",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "23",
+      "24",
+      "344"
+     ],
+     "chapter": "Complications vasculo-rénales de la grossesse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "161"
+     ],
+     "chapter": "Infections urinaires de l’enfant et de l’adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "265"
+     ],
+     "chapter": "Lithiases urinaires",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "262"
+     ],
+     "chapter": "Néphropathies interstitielles chroniques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Transplantation d’organes",
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "name": "Urologie",
+   "entries": [
+    {
+     "items": [
+      "36"
+     ],
+     "chapter": "Contraception",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "38"
+     ],
+     "chapter": "Infertilité",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "40",
+      "41"
+     ],
+     "chapter": "Syndrome de la douleur vésicale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "44"
+     ],
+     "chapter": "Tuméfaction pelvienne",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "50"
+     ],
+     "chapter": "pathologies génito-scrotales",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "58"
+     ],
+     "chapter": "sexualité normale et ses troubles",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "124"
+     ],
+     "chapter": "Andropause",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "125"
+     ],
+     "chapter": "Troubles de la miction",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "126"
+     ],
+     "chapter": "Troubles de l'érection",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "127"
+     ],
+     "chapter": "Hypertrophie bénigne de la prostate",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "161"
+     ],
+     "chapter": "Infections urinaires de l’enfant et de l’adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Transplantation d’organes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "260"
+     ],
+     "chapter": "Hematurie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "265"
+     ],
+     "chapter": "Lithiase",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "270"
+     ],
+     "chapter": "Douleur lombaire Aigue",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "310"
+     ],
+     "chapter": "Tumeur de la prostate",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "311"
+     ],
+     "chapter": "Tumeur du rein",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "313"
+     ],
+     "chapter": "Tumeur du testicule",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "314"
+     ],
+     "chapter": "Tumeurs de la vessie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "347"
+     ],
+     "chapter": "Rétention Aigue d'urine",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "348"
+     ],
+     "chapter": "IRA",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Maladies infectieuses",
+   "entries": [
+    {
+     "items": [
+      "4"
+     ],
+     "chapter": "sécurité du patient La gestion des risques Les évènements indésirables associés aux soins (EIAS)",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "27"
+     ],
+     "chapter": "Prévention des risques foetaux : infections, médicaments, toxiques, irradiation",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "145"
+     ],
+     "chapter": "Surveillance des maladies infectieuses transmissibles",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "146"
+     ],
+     "chapter": "Vaccinations",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "147"
+     ],
+     "chapter": "Fièvre aiguë chez l'enfant et l'adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "148"
+     ],
+     "chapter": "Infections naso-sinusiennes de l'adulte et de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "149"
+     ],
+     "chapter": "Angines de l'adulte et de l'enfant et rhinopharyngites de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "150"
+     ],
+     "chapter": "oreillons",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "151"
+     ],
+     "chapter": "Méningites, méningo-encéphalites, abcès cérébral chez l'adulte et l'enfant - MAJ 16/05/2024",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "152"
+     ],
+     "chapter": "Endocardite infectieuse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "153"
+     ],
+     "chapter": "Surveillance des porteurs de valve et prothèses vasculaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "154"
+     ],
+     "chapter": "Infections broncho-pulmonaires communautaires de l'adulte et de l'enfant",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "155"
+     ],
+     "chapter": "Infections cutanéo-muqueuses et des phanères, bactériennes et mycosiques, de l'adulte et de l'enfant",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "156"
+     ],
+     "chapter": "Infections ostéo-articulaires (IOA) de l'adulte et de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "157"
+     ],
+     "chapter": "Bactériémie/Fongémie de l'adulte et de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "159"
+     ],
+     "chapter": "Tuberculose de l'adulte et de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "160"
+     ],
+     "chapter": "Tétanos",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "161"
+     ],
+     "chapter": "Infections urinaires de l'adulte/ Connaître les particularités de l'infection urinaire au cours de la grossesse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "162"
+     ],
+     "chapter": "Infections sexuellement transmissibles",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "163"
+     ],
+     "chapter": "Coqueluche",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "165"
+     ],
+     "chapter": "Oreillons",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "166"
+     ],
+     "chapter": "Grippe",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "167"
+     ],
+     "chapter": "Hépatites virales",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "168"
+     ],
+     "chapter": "Infections à herpès virus du sujet immunocompétent",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "169"
+     ],
+     "chapter": "Infection à VIH",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "170"
+     ],
+     "chapter": "Paludisme",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "171"
+     ],
+     "chapter": "Gale et pédiculose",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "172"
+     ],
+     "chapter": "Parasitoses digestives : amoebose, giardiose, téniasis, ascaridiose, oxyurose, cryptosporidiose et anguillulose",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "173"
+     ],
+     "chapter": "Zoonoses",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "174"
+     ],
+     "chapter": "Pathologie infectieuse chez les migrants adultes et enfants",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "175"
+     ],
+     "chapter": "Voyage en pays tropical de l'adulte et de l'enfant : conseils avant le départ, pathologies du retour",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "176"
+     ],
+     "chapter": "Diarrhées infectieuses de l'adulte et de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "177"
+     ],
+     "chapter": "Prescription et surveillance des anti-infectieux chez l'adulte et l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "178"
+     ],
+     "chapter": "Risques émergents, bioterrorisme, maladies hautement transmissibles",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "190"
+     ],
+     "chapter": "Fièvre prolongée",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "191"
+     ],
+     "chapter": "Fièvre chez un patient immunodéprimé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "215"
+     ],
+     "chapter": "Purpuras chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "217"
+     ],
+     "chapter": "Syndrome mononucléosique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "218"
+     ],
+     "chapter": "Éosinophilie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "220"
+     ],
+     "chapter": "Adénopathie superficielle de l'adulte et de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "357"
+     ],
+     "chapter": "Péritonite aiguë chez l'enfant et chez l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "362"
+     ],
+     "chapter": "Prothèses et ostéosynthèse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "366"
+     ],
+     "chapter": "Exposition accidentelle aux liquides biologiques : conduite à tenir",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "Pneumologie",
+   "entries": [
+    {
+     "items": [
+      "75"
+     ],
+     "chapter": "Addiction au tabac",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "110"
+     ],
+     "chapter": "Troubles du sommeil de l’enfant et de l’adulte",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "154"
+     ],
+     "chapter": "Infections broncho pulmonaires communautaires de l’adulte et de l’enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "159"
+     ],
+     "chapter": "Tuberculose de l’adulte et de l’enfant",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "186"
+     ],
+     "chapter": "Hypersensibilités et allergies chez l’enfant et l’adulte",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "188"
+     ],
+     "chapter": "Hypersensibilité et allergies respiratoires chez l’enfant et chez l’adulte. Asthme, rhinite",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "203"
+     ],
+     "chapter": "Dyspnée aiguë et chronique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "204"
+     ],
+     "chapter": "Toux chez l’enfant et chez l’adulte (avec le traitement)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "205"
+     ],
+     "chapter": "Hémoptysie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "206"
+     ],
+     "chapter": "Épanchement pleural liquidien",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "207"
+     ],
+     "chapter": "Opacités et masses",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "208"
+     ],
+     "chapter": "Insuffisance respiratoire chronique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "209"
+     ],
+     "chapter": "Bronchopneumopathie chronique obstructive chez l’adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "210"
+     ],
+     "chapter": "Pneumopathie interstitielle diffuse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "211"
+     ],
+     "chapter": "Sarcoïdose",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "226"
+     ],
+     "chapter": "Thrombose veineuse profonde et embolie pulmonaire (voir item 330)",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "230"
+     ],
+     "chapter": "Douleur Thoracique Aigue",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "309"
+     ],
+     "chapter": "Tumeurs du poumon, primitives et secondaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "338"
+     ],
+     "chapter": "Anaphylaxie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "359"
+     ],
+     "chapter": "Detresse respiratoire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "359"
+     ],
+     "chapter": "Corps étranger",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "360"
+     ],
+     "chapter": "Pneumothorax",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Prescription et surveillance des antithrombotiques",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Endocrinologie",
+   "entries": [
+    {
+     "items": [
+      "36"
+     ],
+     "chapter": "contraception",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "38"
+     ],
+     "chapter": "infertilité du couple: conduite de la première consultation",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "42"
+     ],
+     "chapter": "aménorrhée",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "50"
+     ],
+     "chapter": "pathologie génito-scrotale chez le garçon et chez l’adulte: cryptorchidie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "124"
+     ],
+     "chapter": "ménopause, andropause",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "126"
+     ],
+     "chapter": "trouble de l’érection",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "128"
+     ],
+     "chapter": "ostéopathies fragilisantes",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "219"
+     ],
+     "chapter": "pathologie du fer chez l’adulte et l’enfant: hémochromatose",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "222",
+      "223"
+     ],
+     "chapter": "facteurs de risque cardiovasculaire, prévention ; dyslipidémies",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "224"
+     ],
+     "chapter": "hypertension artérielle de l’adulte: causes endocriniennes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "240"
+     ],
+     "chapter": "hypoglycémie chez l’adulte et l’enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "241"
+     ],
+     "chapter": "goitre, nodule, cancer thyroidien",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "242"
+     ],
+     "chapter": "hyperthyroïdie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "243"
+     ],
+     "chapter": "hypothyroïdie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "244"
+     ],
+     "chapter": "adénome hypophysaire",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "245"
+     ],
+     "chapter": "insuffisance surrénale chez l’adulte et l’enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "246"
+     ],
+     "chapter": "gynécomastie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "247"
+     ],
+     "chapter": "diabète sucré de types 1 et 2 de l’enfant et de l’adulte; complications",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "253"
+     ],
+     "chapter": "obésité",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "255"
+     ],
+     "chapter": "diabète gestationnel",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "désordres hydroélectrolytiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "268"
+     ],
+     "chapter": "hypercalcémie",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "308"
+     ],
+     "chapter": "tumeurs neuroendocrines du pancréas",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Nutrition",
+   "entries": [
+    {
+     "items": [
+      "248"
+     ],
+     "chapter": "Prevention primaire par la nutrition",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "249"
+     ],
+     "chapter": "Modifications thérapeutiques du mode de vie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "256"
+     ],
+     "chapter": "Aptitude au sport et besoins nutritionnels chez le sportif",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "254"
+     ],
+     "chapter": "Besoins nutritionnels de la femme enceinte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "255"
+     ],
+     "chapter": "Diabète gestationnel",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "33"
+     ],
+     "chapter": "Allaitement maternel",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "253"
+     ],
+     "chapter": "Obésité",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "247"
+     ],
+     "chapter": "Diabète sucré de types 1 et 2 de l’enfant et de l’adulte; complications",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "223",
+      "330"
+     ],
+     "chapter": "Dyslipidémies",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "222"
+     ],
+     "chapter": "facteurs de risque cardiovasculaire, prévention",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "251"
+     ],
+     "chapter": "Amaigrissement",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "250"
+     ],
+     "chapter": "Dénutrition",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "252"
+     ],
+     "chapter": "Troubles nutritionnels du sujet âgé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "71"
+     ],
+     "chapter": "TCA chez l'adolescent et l'adulte",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Cancérologie",
+   "entries": [
+    {
+     "items": [
+      "290"
+     ],
+     "chapter": "Épidémiologie, facteurs de risque, prévention et dépistage des cancers",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "291"
+     ],
+     "chapter": "Cancer : Cancérogenèse, oncogénétique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "292"
+     ],
+     "chapter": "Diagnostic des cancers : signes d'appel et investigations paracliniques ; caractérisation du stade ; pronostic",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "293"
+     ],
+     "chapter": "Le médecin préleveur de cellules et/ou de tissus pour des examens d'Anatomie et Cytologie pathologiques",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "294"
+     ],
+     "chapter": "Traitement des cancers : principales modalités, classes thérapeutiques et leurs complications majeures.",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "295"
+     ],
+     "chapter": "Prise en charge et accompagnement d'un malade atteint de cancer à tous les stades de la maladie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "297"
+     ],
+     "chapter": "Cancer de l'enfant : particularités épidémiologiques, diagnostiques et thérapeutiques",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "298"
+     ],
+     "chapter": "Tumeurs de la cavité buccale, naso-sinusiennes et du cavum, et des voies aérodigestives supérieures",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "299"
+     ],
+     "chapter": "Tumeurs intracrâniennes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "300"
+     ],
+     "chapter": "Tumeurs du col utérin, tumeurs du corps utérin",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "301"
+     ],
+     "chapter": "Tumeurs du côlon et du rectum",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "302"
+     ],
+     "chapter": "Tumeurs cutanées, épithéliales et mélaniques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "303"
+     ],
+     "chapter": "Tumeurs de l'estomac",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "304"
+     ],
+     "chapter": "Tumeurs du foie, primitives et secondaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "305"
+     ],
+     "chapter": "Tumeurs de l'œsophage",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "306"
+     ],
+     "chapter": "Tumeurs de l'ovaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "307"
+     ],
+     "chapter": "Tumeurs des os primitives et secondaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "308"
+     ],
+     "chapter": "Tumeurs du pancréas",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "309"
+     ],
+     "chapter": "Tumeurs du poumon, primitives et secondaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "310"
+     ],
+     "chapter": "Tumeurs de la prostate",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "311"
+     ],
+     "chapter": "Tumeurs du rein",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "312"
+     ],
+     "chapter": "Tumeurs du sein",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "313"
+     ],
+     "chapter": "Tumeurs du testicule",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "314"
+     ],
+     "chapter": "Tumeurs vésicales",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Hépato-gastro-entérologie",
+   "entries": [
+    {
+     "items": [
+      "167"
+     ],
+     "chapter": "Hépatites virales",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "219"
+     ],
+     "chapter": "Pathologie du fer",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "269"
+     ],
+     "chapter": "Douleur abdominale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "271"
+     ],
+     "chapter": "Reflux gastro-œsophagien",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "272"
+     ],
+     "chapter": "Ulcère gastro-duodénal",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "273"
+     ],
+     "chapter": "Dysphagie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "274"
+     ],
+     "chapter": "Vomissements",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "276"
+     ],
+     "chapter": "Hépatomégalie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "277"
+     ],
+     "chapter": "Lithiase biliaire",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "278"
+     ],
+     "chapter": "Ictère",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "279"
+     ],
+     "chapter": "Cirrhose",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "280"
+     ],
+     "chapter": "Ascite",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "281"
+     ],
+     "chapter": "Pancréatite chronique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "282"
+     ],
+     "chapter": "Maladies inflammatoires chroniques de l’intestin (MICI)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "283"
+     ],
+     "chapter": "Constipation",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "284"
+     ],
+     "chapter": "Syndrome de l’intestin irritable (SII)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "285"
+     ],
+     "chapter": "Diarrhée chronique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "286"
+     ],
+     "chapter": "Diarrhée aiguë",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "287"
+     ],
+     "chapter": "Diverticulose",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "288"
+     ],
+     "chapter": "Pathologie hémorroïdaire",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "301"
+     ],
+     "chapter": "Tumeurs du côlon et du rectum",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "303"
+     ],
+     "chapter": "Tumeurs de l’estomac",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "304"
+     ],
+     "chapter": "Tumeurs du foie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "305"
+     ],
+     "chapter": "Tumeurs de l’œsophage",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "308"
+     ],
+     "chapter": "Tumeurs du pancréas",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "355"
+     ],
+     "chapter": "Hémorragie digestive",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "358"
+     ],
+     "chapter": "Pancréatite aigue",
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "name": "Chirurgie viscérale et digestive",
+   "entries": [
+    {
+     "items": [
+      "44"
+     ],
+     "chapter": "Tuméfaction pelvienne chez la femme",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Transplantation d'organes : Aspects épidémiologiques et immunologiques ; principes de traitement et surveillance ; complications et pronostic ; aspects éthiques et légaux",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "241"
+     ],
+     "chapter": "Goitre, nodule thyroïdien et cancers thyroïdiens",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "253"
+     ],
+     "chapter": "Obésité de l'enfant et de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "276"
+     ],
+     "chapter": "Hépatomégalie et masse abdominale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "276"
+     ],
+     "chapter": "Adénomes surrénaliens",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "277"
+     ],
+     "chapter": "Lithiase biliaire et complications",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "280",
+      "291",
+      "292",
+      "294"
+     ],
+     "chapter": "Carcinose péritonéale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "282"
+     ],
+     "chapter": "Maladies Inflammatoires Chroniques de l'Intestin (MICI) chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "287"
+     ],
+     "chapter": "Diverticulose colique et diverticulite aiguë du sigmoïde",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "288"
+     ],
+     "chapter": "Pathologie hémorroïdaire",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "289"
+     ],
+     "chapter": "Hernie pariétale chez l'enfant",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "289"
+     ],
+     "chapter": "Hernie pariétale chez l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "294"
+     ],
+     "chapter": "Traitement des cancers : chirurgie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "294",
+      "295"
+     ],
+     "chapter": "Traitement des cancers : traitements médicaux des cancers (chimiothérapie, thérapies ciblées, immunothérapie)",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "294"
+     ],
+     "chapter": "Traitement des cancers : radiothérapie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "301"
+     ],
+     "chapter": "Tumeurs du côlon",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "301"
+     ],
+     "chapter": "Tumeurs du rectum",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "303"
+     ],
+     "chapter": "Tumeurs de l'estomac",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "304"
+     ],
+     "chapter": "Tumeurs primitives du foie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "304"
+     ],
+     "chapter": "Tumeurs secondaires du foie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "305"
+     ],
+     "chapter": "Tumeurs de l'œsophage",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "308"
+     ],
+     "chapter": "Tumeurs du pancréas",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Polytraumatisé, traumatisé abdominal",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "354"
+     ],
+     "chapter": "Syndrome occlusif de l'adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "356"
+     ],
+     "chapter": "Appendicite de l'enfant et de l'adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "357"
+     ],
+     "chapter": "Péritonite aiguë",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "358"
+     ],
+     "chapter": "Pancréatite aiguë",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "273",
+      "353",
+      "357"
+     ],
+     "chapter": "Prise en charge médico-chirurgicale des ingestions de caustique du tube digestif haut",
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "name": "Hématologie",
+   "entries": [
+    {
+     "items": [],
+     "chapter": "Introduction - hematopoiese",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "212"
+     ],
+     "chapter": "Hémogramme chez l'adulte et l'enfant : indications et interprétation",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "213"
+     ],
+     "chapter": "Anémie chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "315"
+     ],
+     "chapter": "Leucémies aiguës",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "316"
+     ],
+     "chapter": "Syndromes myélodysplasiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "317"
+     ],
+     "chapter": "Syndromes myéloprolifératifs",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "296"
+     ],
+     "chapter": "Agranulocytose médicamenteuse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "318"
+     ],
+     "chapter": "Leucémie lymphoïde chronique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "320"
+     ],
+     "chapter": "Myélome multiple",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "220"
+     ],
+     "chapter": "Adénopathie superficielle de l'adulte et de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "319"
+     ],
+     "chapter": "Lymphomes malins",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "217"
+     ],
+     "chapter": "Syndrome mononucléosique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "275"
+     ],
+     "chapter": "Splénomégalie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "218"
+     ],
+     "chapter": "Éosinophilie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "214"
+     ],
+     "chapter": "Thrombopénie chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "215"
+     ],
+     "chapter": "Purpuras chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "202"
+     ],
+     "chapter": "Biothérapies et thérapies ciblées",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "216"
+     ],
+     "chapter": "Hémostase : physiologie et exploration en pratique courante",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "216"
+     ],
+     "chapter": "Syndrome hémorragique d'origine hématologique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "226"
+     ],
+     "chapter": "Thrombose veineuse profonde et embolie pulmonaire . .",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Prescription et surveillance d'un traitement antithrombotique .",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Accident des anticoagulants",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "329"
+     ],
+     "chapter": "Connaître les caractéristiques des produits sanguins labiles (PSL) et leur spécificité .",
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "name": "Orthopédie",
+   "entries": [
+    {
+     "items": [
+      "47"
+     ],
+     "chapter": "Suivi d'un nourisson, enfant, adolescent. Dépistage de anomalies orthopédiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "54",
+      "156"
+     ],
+     "chapter": "Boiteries de l'enfant. Infections ostéoarticulaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "364",
+      "297"
+     ],
+     "chapter": "Fractures chez l'enfant. Cancers de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "93"
+     ],
+     "chapter": "Compressions médullaires non traumatiques et syndrome de la queue de cheval",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "94"
+     ],
+     "chapter": "Rachialgie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "95"
+     ],
+     "chapter": "Radiculalgie et syndrome canalaire",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "156"
+     ],
+     "chapter": "Infections ostéoarticulaires de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "199"
+     ],
+     "chapter": "SDRC",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "200"
+     ],
+     "chapter": "Douleur et épanchement articulaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "307"
+     ],
+     "chapter": "Tumeur des os primitive et secondaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "PEC d'un brûlé, polytraumatisé",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "349"
+     ],
+     "chapter": "Infection aigue des partie molles",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "361"
+     ],
+     "chapter": "Lésions périarticulaires et ligamentaires de l'épaule, genou, cheville",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "361"
+     ],
+     "chapter": "Lésions périarticulaires et ligamentaires de l'épaule",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "361"
+     ],
+     "chapter": "Lésions périarticulaires et ligamentaires du genou (lésion ligamentaire)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "361"
+     ],
+     "chapter": "Lésions périarticulaires et ligamentaires du genou (lésion méniscale)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "361"
+     ],
+     "chapter": "Lésions périarticulaires et ligamentaires de la cheville (lésion ligamentaire)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "361"
+     ],
+     "chapter": "Lésions périarticulaires et ligamentaires de la cheville (fractures bi-malléolaires)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "362"
+     ],
+     "chapter": "Prothèses et ostéosynthèses",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "363"
+     ],
+     "chapter": "Fractures de l'extrémité proximale du fémur",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "363"
+     ],
+     "chapter": "Fractures de l'extrémité inférieure du radius",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "365"
+     ],
+     "chapter": "Surveillance d'un malade sous plâtre / résine",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "Rhumatologie",
+   "entries": [
+    {
+     "items": [
+      "54"
+     ],
+     "chapter": "Boiterie chez l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "93"
+     ],
+     "chapter": "Compression médullaire non traumatique et syndrome de la queue de cheval",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "94",
+      "270"
+     ],
+     "chapter": "Rachialgies",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "95"
+     ],
+     "chapter": "Radiculalgie et syndrome canalaire",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "131"
+     ],
+     "chapter": "Troubles de la marche et de l'équilibre",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "117"
+     ],
+     "chapter": "Psoriasis",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "128"
+     ],
+     "chapter": "Ostéopathies fragilisantes",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "129"
+     ],
+     "chapter": "Arthrose",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Bases neurophysiologiques, mécanismes physiopathologiques d'une douleur aiguë et d'une douleur chronique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Thérapeutiques antalgiques, médicamenteuses et non médicamenteuses",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "156"
+     ],
+     "chapter": "Infection ostéoarticulaire de l'enfant et de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "185"
+     ],
+     "chapter": "Réaction inflammatoire : aspects biologiques et cliniques. Conduite à tenir",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "192"
+     ],
+     "chapter": "Pathologies auto-immunes : aspects épidémiologiques, diagnostiques et principes de traitement",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "193"
+     ],
+     "chapter": "Vascularites systémiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "194"
+     ],
+     "chapter": "Lupus érythémateux systémique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "195"
+     ],
+     "chapter": "Artérite à cellules géantes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "196"
+     ],
+     "chapter": "Polyarthrite rhumatoïde",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "197"
+     ],
+     "chapter": "Spondyloarthrite",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "198"
+     ],
+     "chapter": "Arthropathie microcristalline",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "199"
+     ],
+     "chapter": "Syndrome douloureux régional complexe",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "200"
+     ],
+     "chapter": "Douleur et épanchement articulaire. Arthrite d'évolution récente",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "202"
+     ],
+     "chapter": "Biothérapies et thérapies ciblées",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "211"
+     ],
+     "chapter": "Sarcoïdose",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "219"
+     ],
+     "chapter": "Pathologie du fer chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "256"
+     ],
+     "chapter": "Aptitude au sport chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "268"
+     ],
+     "chapter": "Hypercalcémie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "307"
+     ],
+     "chapter": "Tumeurs des os primitives et secondaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "320"
+     ],
+     "chapter": "Myélome multiple des os",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Prescription et surveillance des anti-inflammatoires non stéroïdiens et corticoïdes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "361"
+     ],
+     "chapter": "Lésions péri-articulaires et ligamentaires du genou, de la cheville et de l'épaule",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "MPR",
+   "entries": [
+    {
+     "items": [
+      "21"
+     ],
+     "chapter": "Classification internationale du fonctionnement",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "273"
+     ],
+     "chapter": "Troubles de la déglutition",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "118"
+     ],
+     "chapter": "Bilan neuro-orthopédique des membres",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "125"
+     ],
+     "chapter": "Physiologie de la continence urinaire et de la miction",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "122"
+     ],
+     "chapter": "Professionnels de rééducation et de réadaptation",
+     "color": "vert"
+    },
+    {
+     "items": [],
+     "chapter": "Principes de la réadaptation à l'effort",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "9"
+     ],
+     "chapter": "Éthique médicale : protection juridique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "21"
+     ],
+     "chapter": "Mesure de l'état de santé de la population",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "56"
+     ],
+     "chapter": "L'enfant handicapé : orientation et prise en charge",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "93"
+     ],
+     "chapter": "Compression médullaire non traumatique et syndrome de la queue de cheval",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "94"
+     ],
+     "chapter": "Rachialgie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "104"
+     ],
+     "chapter": "Sclérose en plaques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "106"
+     ],
+     "chapter": "Maladie de Parkinson",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "109"
+     ],
+     "chapter": "Troubles de la marche et de l'équilibre",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "118"
+     ],
+     "chapter": "La personne handicapée : bases de l'évaluation fonctionnelle et thérapeutique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "120"
+     ],
+     "chapter": "Complications de l'hypomobilité et du décubitus : prévention et prise en charge",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "122"
+     ],
+     "chapter": "Principales techniques de rééducation et de réadaptation",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "125"
+     ],
+     "chapter": "Troubles de la miction et incontinence urinaire de l'adulte et du sujet âgé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "129"
+     ],
+     "chapter": "Arthrose",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "196"
+     ],
+     "chapter": "Polyarthrite rhumatoïde",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "197"
+     ],
+     "chapter": "Spondyloarthrite",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "199"
+     ],
+     "chapter": "Syndrome douloureux régional complexe",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "249"
+     ],
+     "chapter": "Modifications thérapeutiques du mode de vie (alimentation et activité physique)",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "256"
+     ],
+     "chapter": "Aptitude au sport chez l'adulte et l'enfant ; besoins nutritionnels chez le sportif",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "328"
+     ],
+     "chapter": "Thérapeutiques non médicamenteuses et dispositifs médicaux",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "340"
+     ],
+     "chapter": "Accidents vasculaires cérébraux",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Gériatrie",
+   "entries": [
+    {
+     "items": [
+      "123"
+     ],
+     "chapter": "Comprendre le vieillissement",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "130"
+     ],
+     "chapter": "Appréhender la complexité du patient âgé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "133"
+     ],
+     "chapter": "Évaluer l'autonomie et en comprendre l'importance",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "9"
+     ],
+     "chapter": "Éthique, vieillissement et protection des patients vulnérables",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "81",
+      "89"
+     ],
+     "chapter": "Altération chronique de la vision et de l'audition",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "128"
+     ],
+     "chapter": "Du vieillissement osseux aux pathologies osseuses",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "129"
+     ],
+     "chapter": "Du vieillissement articulaire à l'arthrose",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Évaluer la douleur et en comprendre le retentissement",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "132",
+      "108"
+     ],
+     "chapter": "Raisonner devant une plainte mnésique et un trouble neurocognitif",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "70",
+      "74"
+     ],
+     "chapter": "Raisonner devant une plainte thymique et une dépression",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "108",
+      "343",
+      "132"
+     ],
+     "chapter": "Diagnostiquer et raisonner devant un syndrome confusionnel",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "109",
+      "131"
+     ],
+     "chapter": "Raisonner devant une chute, comprendre la démarche diagnostique et thérapeutique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "120"
+     ],
+     "chapter": "Prévenir et prendre en charge un syndrome d'immobilisation",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "252"
+     ],
+     "chapter": "Évaluer l'état nutritionnel et en comprendre l'importance",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "125",
+      "347"
+     ],
+     "chapter": "Raisonner sur les troubles vésico-sphinctériens",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "322",
+      "325",
+      "74",
+      "330",
+      "329"
+     ],
+     "chapter": "Apprendre à prescrire chez le patient âgé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "139",
+      "140",
+      "141"
+     ],
+     "chapter": "Prendre une décision de soins palliatifs et accompagner le patient",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Dermatologie",
+   "entries": [
+    {
+     "items": [
+      "111"
+     ],
+     "chapter": "Dermatoses faciales : acné, rosacée, dermatite séborrhéique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "112"
+     ],
+     "chapter": "Dermatoses bulleuses auto-immunes",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "113"
+     ],
+     "chapter": "Hémangiomes et malformations vasculaires cutanées",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "114",
+      "164"
+     ],
+     "chapter": "Exanthème et érythrodermie de l'enfant et de l'adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "115"
+     ],
+     "chapter": "Toxidermies",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "116"
+     ],
+     "chapter": "Prurit",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "117"
+     ],
+     "chapter": "Psoriasis",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "155"
+     ],
+     "chapter": "Infections cutanéo-muqueuses bactériennes et mycosiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "162"
+     ],
+     "chapter": "Infections sexuellement transmissibles (IST)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "168"
+     ],
+     "chapter": "Infections à herpès virus du sujet immunocompétent",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "169"
+     ],
+     "chapter": "Infection à VIH : manifestations cutanéo-muqueuses de la primo-infection à VIH",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "171"
+     ],
+     "chapter": "Ectoparasitoses cutanées : gale et pédiculose",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "187"
+     ],
+     "chapter": "Hypersensibilités et allergies cutanéo-muqueuses chez l'enfant et l'adulte. Urticaire, dermatites atopique et de contact",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "194"
+     ],
+     "chapter": "Lupus érythémateux disséminé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Transplantation d'organes : complications cutanées",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "211"
+     ],
+     "chapter": "Sarcoïdose : aspects dermatologiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "215"
+     ],
+     "chapter": "Purpura chez l'adulte et l'enfant",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "228"
+     ],
+     "chapter": "Ulcère de jambe",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "239"
+     ],
+     "chapter": "Acrosyndromes (phénomène de Raynaud, érythermalgie, acrocyanose, engelures, ischémie digitale)",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "302"
+     ],
+     "chapter": "Tumeurs cutanées, épithéliales et mélaniques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "319"
+     ],
+     "chapter": "Lymphomes malins : lymphomes cutanés",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Prescription et surveillance des anti-inflammatoires stéroïdiens et non stéroïdiens : aspects dermatologiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "350"
+     ],
+     "chapter": "Grosse jambe rouge aiguë",
+     "color": "jaune"
+    },
+    {
+     "items": [],
+     "chapter": "Troubles des phanères",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Particularités des lésions élémentaires et secondaires sur peaux noires : psoriasis, eczéma, acné, chéloïdes",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Gynécologie",
+   "entries": [
+    {
+     "items": [
+      "9"
+     ],
+     "chapter": "Éthique médicale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "12"
+     ],
+     "chapter": "Violences sexuelles",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "25"
+     ],
+     "chapter": "Grossesse extra-utérine",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "35",
+      "43"
+     ],
+     "chapter": "Anomalies du cycle menstruel. Métrorragies. Hémorragie génitale chez la femme",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "35",
+      "42"
+     ],
+     "chapter": "Aménorrhée. Anomalies du cycle menstruel.",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "124"
+     ],
+     "chapter": "Ménopause",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "36"
+     ],
+     "chapter": "Contraception",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "37"
+     ],
+     "chapter": "Prise en charge de l'interruption volontaire de grossesse, réalisée dans le cadre légal, dans un délai de 16 SA",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "38"
+     ],
+     "chapter": "Infertilité du couple : conduite de la première consultation",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "39"
+     ],
+     "chapter": "Assistance médicale à la procréation : principaux aspects médicaux, biologiques et éthiques",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "40"
+     ],
+     "chapter": "Algies pelviennes chez la femme",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "41"
+     ],
+     "chapter": "Endométriose",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "44"
+     ],
+     "chapter": "Tuméfaction pelvienne chez la femme",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "49"
+     ],
+     "chapter": "Puberté normale et pathologique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "58"
+     ],
+     "chapter": "Sexualité normale et ses troubles",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "162"
+     ],
+     "chapter": "Infections sexuellement transmissibles (IST)",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "290"
+     ],
+     "chapter": "Épidémiologie, facteurs de risque, prévention et dépistage des cancers",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "300"
+     ],
+     "chapter": "Tumeurs du col utérin, tumeurs du corps utérin",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "306"
+     ],
+     "chapter": "Diagnostiquer une tumeur de l'ovaire",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "312"
+     ],
+     "chapter": "Tumeurs du sein",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "23"
+     ],
+     "chapter": "Grossesse normale",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "24"
+     ],
+     "chapter": "Principales complications de la grossesse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "26"
+     ],
+     "chapter": "Douleur abdominale aiguë de la femme enceinte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "27"
+     ],
+     "chapter": "Prévention des risques fœtaux : infections, médicaments, toxiques, irradiation",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "28"
+     ],
+     "chapter": "Infection urinaire et grossesse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "30"
+     ],
+     "chapter": "Prématurité et retard de croissance intra-utérin :facteurs de risque et prévention",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "31"
+     ],
+     "chapter": "Accouchement normal en présentation du sommet. Suites de couches normales.",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "33"
+     ],
+     "chapter": "Allaitement maternel",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "34"
+     ],
+     "chapter": "Suites de couches pathologiques : pathologie maternelle dans les 40 jours",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "69"
+     ],
+     "chapter": "Troubles psychiques de la grossesse et du post-partum",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "247"
+     ],
+     "chapter": "Diabète sucré de types 1 et 2 de l'enfant et de l'adulte. Complications.",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "254"
+     ],
+     "chapter": "Besoins nutritionnels de la femme enceinte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "255"
+     ],
+     "chapter": "Diabète gestationnel",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "344"
+     ],
+     "chapter": "Prise en charge d'une patiente atteinte de prééclampsie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "29"
+     ],
+     "chapter": "Connaître les principaux risques professionnels pour la maternité, liés au travail de la mère",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "Pédiatrie",
+   "entries": [
+    {
+     "items": [
+      "53",
+      "243"
+     ],
+     "chapter": "Croissance normale et pathologique",
+     "color": "vert",
+     "part": "Croissance - Développement"
+    },
+    {
+     "items": [
+      "49"
+     ],
+     "chapter": "Puberté normale et pathologique",
+     "color": "vert",
+     "part": "Croissance - Développement"
+    },
+    {
+     "items": [
+      "55"
+     ],
+     "chapter": "Développement psychomoteur du nourisson et de l'enfant",
+     "color": "orange",
+     "part": "Croissance - Développement"
+    },
+    {
+     "items": [
+      "47",
+      "52",
+      "89"
+     ],
+     "chapter": "Dépistages chez l'enfant",
+     "color": "vert",
+     "part": "Croissance - Développement"
+    },
+    {
+     "items": [
+      "47",
+      "59",
+      "256"
+     ],
+     "chapter": "Suivi médical pédiatrique",
+     "color": "vert",
+     "part": "Croissance - Développement"
+    },
+    {
+     "items": [
+      "245"
+     ],
+     "chapter": "Insuffisance surrénale",
+     "color": "jaune",
+     "part": "Endocrinologie"
+    },
+    {
+     "items": [
+      "247",
+      "330"
+     ],
+     "chapter": "Diabètes",
+     "color": "jaune",
+     "part": "Endocrinologie"
+    },
+    {
+     "items": [
+      "240"
+     ],
+     "chapter": "Hypoglycémie",
+     "color": "jaune",
+     "part": "Endocrinologie"
+    },
+    {
+     "items": [
+      "345"
+     ],
+     "chapter": "Mort inattendue du nourisson",
+     "color": "vert",
+     "part": "Enfant vulnérable - Génétique"
+    },
+    {
+     "items": [
+      "57",
+      "13"
+     ],
+     "chapter": "Maltraitance",
+     "color": "vert",
+     "part": "Enfant vulnérable - Génétique"
+    },
+    {
+     "items": [
+      "137"
+     ],
+     "chapter": "Douleur chez l'enfant",
+     "color": "vert",
+     "part": "Enfant vulnérable - Génétique"
+    },
+    {
+     "items": [
+      "45"
+     ],
+     "chapter": "Trisomie 21",
+     "color": "jaune",
+     "part": "Enfant vulnérable - Génétique"
+    },
+    {
+     "items": [
+      "45"
+     ],
+     "chapter": "Syndrome de l'X fragile",
+     "color": "jaune",
+     "part": "Enfant vulnérable - Génétique"
+    },
+    {
+     "items": [
+      "48"
+     ],
+     "chapter": "Alimentation et besoins nutritionnels",
+     "color": "vert",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "250"
+     ],
+     "chapter": "Dénutrition",
+     "color": "jaune",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "253",
+      "249"
+     ],
+     "chapter": "Obésité",
+     "color": "jaune",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "269",
+      "356",
+      "357",
+      "354",
+      "289",
+      "50"
+     ],
+     "chapter": "Douleur abdo",
+     "color": "jaune",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "274",
+      "355"
+     ],
+     "chapter": "Vomissements",
+     "color": "jaune",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "271"
+     ],
+     "chapter": "RGO, hernie",
+     "color": "jaune",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "285"
+     ],
+     "chapter": "Diarrhée chronique",
+     "color": "jaune",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "283"
+     ],
+     "chapter": "Constipation",
+     "color": "jaune",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "50",
+      "289"
+     ],
+     "chapter": "Pathologies de la région inguino-scrotale",
+     "color": "gris",
+     "part": "Gastrologie"
+    },
+    {
+     "items": [
+      "213",
+      "212",
+      "219",
+      "329"
+     ],
+     "chapter": "Anémie et pathologie du fer",
+     "color": "jaune",
+     "part": "Hématologie - Cancérologie"
+    },
+    {
+     "items": [
+      "215",
+      "216",
+      "329"
+     ],
+     "chapter": "Purpura",
+     "color": "jaune",
+     "part": "Hématologie - Cancérologie"
+    },
+    {
+     "items": [
+      "220"
+     ],
+     "chapter": "Adénopathies superficielles",
+     "color": "jaune",
+     "part": "Hématologie - Cancérologie"
+    },
+    {
+     "items": [
+      "189"
+     ],
+     "chapter": "Déficit immunitaires héréditaires",
+     "color": "jaune",
+     "part": "Hématologie - Cancérologie"
+    },
+    {
+     "items": [
+      "297",
+      "315"
+     ],
+     "chapter": "Cancers",
+     "color": "vert",
+     "part": "Hématologie - Cancérologie"
+    },
+    {
+     "items": [
+      "177"
+     ],
+     "chapter": "Spécificités infectiologiques pédiatriques",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "147"
+     ],
+     "chapter": "Fièvre aigüe",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "148"
+     ],
+     "chapter": "Rhinopharyngite aigüe",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "149"
+     ],
+     "chapter": "Angines",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "150"
+     ],
+     "chapter": "Otites",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "148"
+     ],
+     "chapter": "Sinusites",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "163"
+     ],
+     "chapter": "Coqueluche",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "286",
+      "176",
+      "332"
+     ],
+     "chapter": "Diarrhée aigüe",
+     "color": "vert",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "161"
+     ],
+     "chapter": "Infections urinaires",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "151"
+     ],
+     "chapter": "Méningites et méningo-encéphalites",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "164",
+      "168"
+     ],
+     "chapter": "Eruptions fébriles",
+     "color": "vert",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "155"
+     ],
+     "chapter": "Infections cutanées bactériennes",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "174",
+      "175",
+      "170"
+     ],
+     "chapter": "Pathologies infectieuses du migrant",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "146"
+     ],
+     "chapter": "Vaccinations",
+     "color": "jaune",
+     "part": "Infectiologie"
+    },
+    {
+     "items": [
+      "71",
+      "251"
+     ],
+     "chapter": "TCA",
+     "color": "jaune",
+     "part": "Médecine de l'adolescent"
+    },
+    {
+     "items": [
+      "353"
+     ],
+     "chapter": "Conduites suicidaires",
+     "color": "gris",
+     "part": "Médecine de l'adolescent"
+    },
+    {
+     "items": [
+      "32",
+      "30",
+      "27",
+      "33",
+      "169",
+      "255"
+     ],
+     "chapter": "PEC nouveau né",
+     "color": "vert",
+     "part": "Néonatologie"
+    },
+    {
+     "items": [
+      "278"
+     ],
+     "chapter": "Ictère néonatal",
+     "color": "jaune",
+     "part": "Néonatologie"
+    },
+    {
+     "items": [
+      "142"
+     ],
+     "chapter": "Soins palliatifs",
+     "color": "jaune",
+     "part": "Néonatologie"
+    },
+    {
+     "items": [
+      "259",
+      "260"
+     ],
+     "chapter": "Protéinurie, syndrome néphrotique, hématurie",
+     "color": "jaune",
+     "part": "Néphrologie - urologie"
+    },
+    {
+     "items": [
+      "258",
+      "264",
+      "348"
+     ],
+     "chapter": "IRA , MRC",
+     "color": "jaune",
+     "part": "Néphrologie - urologie"
+    },
+    {
+     "items": [
+      "51"
+     ],
+     "chapter": "Troubles de la miction",
+     "color": "gris",
+     "part": "Néphrologie - urologie"
+    },
+    {
+     "items": [
+      "224"
+     ],
+     "chapter": "HTA",
+     "color": "jaune",
+     "part": "Néphrologie - urologie"
+    },
+    {
+     "items": [
+      "100"
+     ],
+     "chapter": "Céphalées",
+     "color": "jaune",
+     "part": "Neurologie"
+    },
+    {
+     "items": [
+      "346",
+      "105"
+     ],
+     "chapter": "Convulsions, épilepsie",
+     "color": "vert",
+     "part": "Neurologie"
+    },
+    {
+     "items": [
+      "56"
+     ],
+     "chapter": "Enfant handicapé",
+     "color": "orange",
+     "part": "Neurologie"
+    },
+    {
+     "items": [
+      "203",
+      "359"
+     ],
+     "chapter": "Détresse respiratoire aigüe",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "204"
+     ],
+     "chapter": "Toux",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "154"
+     ],
+     "chapter": "Bronchiolite du nourission",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "188"
+     ],
+     "chapter": "Asthme",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "186",
+      "188",
+      "332"
+     ],
+     "chapter": "Hypersensibilités et allergie",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "154"
+     ],
+     "chapter": "PAC",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "207"
+     ],
+     "chapter": "Opacités et masses intrathoraciques",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "159"
+     ],
+     "chapter": "Tuberculose",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "110"
+     ],
+     "chapter": "Troubles du sommeil",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "45"
+     ],
+     "chapter": "Mucovicidose",
+     "color": "jaune",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "238"
+     ],
+     "chapter": "Souffle cardiaque",
+     "color": "orange",
+     "part": "Cardiologie - Pneumologie"
+    },
+    {
+     "items": [
+      "359",
+      "332",
+      "331"
+     ],
+     "chapter": "gravité d'un enfant malade - ACR",
+     "color": "jaune",
+     "part": "Urgences, réa - Orthopédie"
+    },
+    {
+     "items": [
+      "345"
+     ],
+     "chapter": "Malaise grave du nourisson",
+     "color": "vert",
+     "part": "Urgences, réa - Orthopédie"
+    },
+    {
+     "items": [
+      "157",
+      "332"
+     ],
+     "chapter": "Choc septique",
+     "color": "jaune",
+     "part": "Urgences, réa - Orthopédie"
+    },
+    {
+     "items": [
+      "343"
+     ],
+     "chapter": "Etat confusionnel et troubles de la conscience",
+     "color": "jaune",
+     "part": "Urgences, réa - Orthopédie"
+    },
+    {
+     "items": [
+      "337"
+     ],
+     "chapter": "Intoxications aigües",
+     "color": "jaune",
+     "part": "Urgences, réa - Orthopédie"
+    },
+    {
+     "items": [
+      "54",
+      "156"
+     ],
+     "chapter": "Boiteries et infections ostéoarticulaires",
+     "color": "vert",
+     "part": "Urgences, réa - Orthopédie"
+    },
+    {
+     "items": [
+      "364",
+      "365",
+      "334"
+     ],
+     "chapter": "Traumatismes",
+     "color": "gris",
+     "part": "Urgences, réa - Orthopédie"
+    }
+   ]
+  },
+  {
+   "name": "Médecine interne",
+   "entries": [
+    {
+     "items": [
+      "1"
+     ],
+     "chapter": "Relation médecin-malade",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "2"
+     ],
+     "chapter": "Valeurs professionnelles du médecin",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "3"
+     ],
+     "chapter": "Le raisonnement et la décision en médecine",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "22"
+     ],
+     "chapter": "Maladies rares",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "59"
+     ],
+     "chapter": "Sujets en situation de précarité",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "72"
+     ],
+     "chapter": "Troubles à symptomatologie somatique et apparentés à tout âge",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "152"
+     ],
+     "chapter": "Endocardite infectieuse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "185"
+     ],
+     "chapter": "Reaction inflammatoire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "189"
+     ],
+     "chapter": "Déficit immunitaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "190"
+     ],
+     "chapter": "Fièvre prolongée",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "191"
+     ],
+     "chapter": "Fièvre chez un patient immuno-déprimé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "192"
+     ],
+     "chapter": "Pathologies auto-immunes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "193"
+     ],
+     "chapter": "Vascularites",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "194"
+     ],
+     "chapter": "Lupus et SAPL",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "195"
+     ],
+     "chapter": "Arterite, PPZ, Takayasu",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "202"
+     ],
+     "chapter": "Biothérapies et thérapies ciblée",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "210"
+     ],
+     "chapter": "Pneumopathie interstitielle diffuse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "211"
+     ],
+     "chapter": "Sarcoïdose",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "213"
+     ],
+     "chapter": "Anémie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "214"
+     ],
+     "chapter": "Thrombopénie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "215"
+     ],
+     "chapter": "Purpura",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "217"
+     ],
+     "chapter": "Syndrome mononucléosique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "218"
+     ],
+     "chapter": "Eosinophilie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "219"
+     ],
+     "chapter": "Pathologies du fer",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "220"
+     ],
+     "chapter": "Adénopathie superficielle",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "224"
+     ],
+     "chapter": "HTA",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "226"
+     ],
+     "chapter": "TVP et EP",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "239"
+     ],
+     "chapter": "Acrosyndromes",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "251"
+     ],
+     "chapter": "Amaigrissement",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "257"
+     ],
+     "chapter": "OMI",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "268"
+     ],
+     "chapter": "Hypercalcémie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "275"
+     ],
+     "chapter": "Splénomégalie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "324"
+     ],
+     "chapter": "Education thérapeutique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Prescription",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Immunologie",
+   "entries": [
+    {
+     "items": [
+      "186",
+      "187",
+      "188"
+     ],
+     "chapter": "Hypersensibilités et allergies",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "189"
+     ],
+     "chapter": "Déficits immunitaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "191"
+     ],
+     "chapter": "Fièvre chez un immunodéprimé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Transplantation d'organes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "185"
+     ],
+     "chapter": "Réaction inflammatoire",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "190"
+     ],
+     "chapter": "Fièvre prolongée",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "192"
+     ],
+     "chapter": "Pathologies auto-immunes",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "193"
+     ],
+     "chapter": "Vascularites systémiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "195"
+     ],
+     "chapter": "Artérites à cellules géantes, pseudopolyarthrite rhizomélique, maladie de Takayasu",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "194"
+     ],
+     "chapter": "Lupus érythémateux systémique, syndrome des anti-phospholipides",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "196"
+     ],
+     "chapter": "Polyarthrite rhumatoïde",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "197"
+     ],
+     "chapter": "Spondyloarthrite",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "198"
+     ],
+     "chapter": "Arthropathies microcristallines",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "200"
+     ],
+     "chapter": "Douleur et épanchement articulaire. Arthrite d'évolution récente",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "210"
+     ],
+     "chapter": "Pneumopathie interstitielle diffuse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "211"
+     ],
+     "chapter": "Sarcoïdose",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "212",
+      "213"
+     ],
+     "chapter": "Hémogramme et anémie dans un contexte immunologique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "214"
+     ],
+     "chapter": "Thrombopénie chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "217"
+     ],
+     "chapter": "Syndrome mononucléosique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "218"
+     ],
+     "chapter": "Éosinophilie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "220"
+     ],
+     "chapter": "Adénopathie superficielle de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "202"
+     ],
+     "chapter": "Biothérapies et thérapies ciblées",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "Neurologie",
+   "entries": [
+    {
+     "items": [
+      "72"
+     ],
+     "chapter": "Troubles à symptomatologie somatique et apparentés à tous les âges",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "76"
+     ],
+     "chapter": "Addiction à l'alcool. Complications neurologiques de l'alcoolisme",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "82"
+     ],
+     "chapter": "Altération aiguë de la vision",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "88"
+     ],
+     "chapter": "Trouble aigu de la parole. Dysphonie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "91"
+     ],
+     "chapter": "Déficit neurologique récent",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "92"
+     ],
+     "chapter": "Déficit moteur et/ou sensitif des membres",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "93"
+     ],
+     "chapter": "Compression médullaire non traumatique et syndrome de la queue de cheval",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "95"
+     ],
+     "chapter": "Radiculalgies et syndromes canalaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "96"
+     ],
+     "chapter": "Neuropathies périphériques",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "97"
+     ],
+     "chapter": "Polyradiculonévrite aiguë inflammatoire (syndrome de Guillain-Barré)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "98"
+     ],
+     "chapter": "Myasthénie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "99"
+     ],
+     "chapter": "Migraine, névralgie du trijumeau et algies de la face",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "100"
+     ],
+     "chapter": "Céphalée inhabituelle aiguë et chronique chez l'adulte et l'enfant",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "101"
+     ],
+     "chapter": "Paralysie faciale",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "102"
+     ],
+     "chapter": "Diplopie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "103"
+     ],
+     "chapter": "Vertige",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "104"
+     ],
+     "chapter": "Sclérose en plaques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "105"
+     ],
+     "chapter": "Épilepsies de l'enfant et de l'adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "106"
+     ],
+     "chapter": "Maladie de Parkinson",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "107"
+     ],
+     "chapter": "Mouvements anormaux",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "109"
+     ],
+     "chapter": "Troubles de la marche et de l'équilibre",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "131"
+     ],
+     "chapter": "Troubles de la marche et de l'équilibre chez le sujet âgé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "110"
+     ],
+     "chapter": "Troubles du sommeil de l'enfant et de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "118"
+     ],
+     "chapter": "Évaluation clinique et fonctionnelle d'un handicap cognitif",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "108",
+      "132",
+      "343"
+     ],
+     "chapter": "Confusion, démences - Troubles cognitifs du sujet âgé - trouble de conscience chez l'adulte et chez l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Douleur",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "151"
+     ],
+     "chapter": "Méningites, méningo-encéphalites, abcès cérébral chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "168"
+     ],
+     "chapter": "Infections à herpès virus du sujet immunocompétent",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "299"
+     ],
+     "chapter": "Tumeurs intracrâniennes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "336"
+     ],
+     "chapter": "Comas non traumatiques chez l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "340"
+     ],
+     "chapter": "Accidents vasculaires cérébraux",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "341"
+     ],
+     "chapter": "Hémorragie méningée",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "342"
+     ],
+     "chapter": "Malaise, perte de connaissance, crise comitiale chez l'adulte",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Neurochirurgie",
+   "entries": [
+    {
+     "items": [
+      "93"
+     ],
+     "chapter": "Compression médullaire non traumatique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "93"
+     ],
+     "chapter": "Syndrome de la queue de cheval",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "95"
+     ],
+     "chapter": "Radiculalgie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "95"
+     ],
+     "chapter": "Syndromes canalaires",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Traumatisé du rachis",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "134",
+      "135"
+     ],
+     "chapter": "Neurochirurgie de la douleur chronique réfractaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "99"
+     ],
+     "chapter": "Névralgie du trijumeau",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "299"
+     ],
+     "chapter": "Hypertension intracrânienne",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "299"
+     ],
+     "chapter": "Hydrocéphalie de l'adulte et de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "299",
+      "244"
+     ],
+     "chapter": "Tumeurs intracrâniennes de l'adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "297",
+      "299"
+     ],
+     "chapter": "Tumeurs intracrâniennes de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Traumatisme crânien et hématome sous-dural chronique de l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Traumatisme crânien, particularités pédiatriques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "340"
+     ],
+     "chapter": "Accidents vasculaires cérébraux hémorragiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "341"
+     ],
+     "chapter": "Hémorragie méningée",
+     "color": "jaune"
+    }
+   ]
+  },
+  {
+   "name": "Psychiatrie",
+   "entries": [
+    {
+     "items": [
+      "61"
+     ],
+     "chapter": "Connaître les bases des classifications des troubles mentaux de l’enfant à la personne âgée",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "60"
+     ],
+     "chapter": "Connaître les facteurs de risque, prévention, dépistagedes troubles psychiques de l’enfant à la personne âgée",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "1"
+     ],
+     "chapter": "La relation médecin-malade",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "62"
+     ],
+     "chapter": "Décrire l’organisation de l’offre de soins en psychiatrie de l’enfant à la personne âgée",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "351"
+     ],
+     "chapter": "Agitation et délire aigu",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "352"
+     ],
+     "chapter": "Crise d’angoisse aiguë et attaque de panique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "353"
+     ],
+     "chapter": "Risque et conduites suicidaires chez l’enfant, l’adolescent et l’adulte :identification et prise en charge",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "59"
+     ],
+     "chapter": "Sujets en situation de précarité",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "69"
+     ],
+     "chapter": "Troubles psychiques de la grossesse et du post-partum",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "70"
+     ],
+     "chapter": "Troubles psychiques du sujet âgé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "138"
+     ],
+     "chapter": "Douleur chez la personne vulnérable",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "144"
+     ],
+     "chapter": "Deuil normal et pathologique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "63"
+     ],
+     "chapter": "Troubles schizophréniques de l’adolescent et de l’adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "65"
+     ],
+     "chapter": "Trouble délirant persistant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "66"
+     ],
+     "chapter": "Épisode dépressif caractérisé et trouble dépressif récurrent de l’adolescent et de l’adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "64"
+     ],
+     "chapter": "Troubles bipolaires de l’adolescent et de l’adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "66"
+     ],
+     "chapter": "Trouble anxieux généralisé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "66"
+     ],
+     "chapter": "Trouble panique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "66"
+     ],
+     "chapter": "Trouble phobique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "66"
+     ],
+     "chapter": "Trouble obsessionnel compulsif",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "66"
+     ],
+     "chapter": "Trouble stress post-traumatique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "66"
+     ],
+     "chapter": "Trouble de l’adaptation",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "66"
+     ],
+     "chapter": "Trouble de personnalité",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "72"
+     ],
+     "chapter": "Troubles à symptomatologie somatique et apparentés à tous les âges",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "58"
+     ],
+     "chapter": "Sexualité normale et ses troubles",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "110"
+     ],
+     "chapter": "Troubles du sommeil de l’enfant et de l’adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "55"
+     ],
+     "chapter": "Développement psychomoteur du nourrisson et de l’enfant : aspects normaux et pathologiques",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "67"
+     ],
+     "chapter": "Principaux troubles du neurodéveloppement : TSA et TDAH",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "68"
+     ],
+     "chapter": "Troubles du comportement de l’enfant et de l’adolescent",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "71"
+     ],
+     "chapter": "Troubles des conduites alimentaires chez l’adolescent et l’adulte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "75"
+     ],
+     "chapter": "Addiction au tabac",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "76"
+     ],
+     "chapter": "Addiction à l’alcool",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "77"
+     ],
+     "chapter": "Addiction aux médicaments psychotropes (benzodiazépines et apparentés)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "78"
+     ],
+     "chapter": "Addiction au cannabis, à la cocaïne, aux amphétamines, aux opiacés, aux drogues de synthèse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "79"
+     ],
+     "chapter": "Addictions comportementales",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "80"
+     ],
+     "chapter": "Dopage et conduites dopantes",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "15"
+     ],
+     "chapter": "Soins psychiatriques sans consentement",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "73"
+     ],
+     "chapter": "Différents types de techniques psychothérapeutiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "74"
+     ],
+     "chapter": "Prescription et surveillance des psychotropes",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "121"
+     ],
+     "chapter": "Le handicap psychique",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "Ophtalmologie",
+   "entries": [
+    {
+     "items": [],
+     "chapter": "Sémiologie oculaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "85"
+     ],
+     "chapter": "Troubles de la réfraction",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "47"
+     ],
+     "chapter": "Suivi d’un nourrisson",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "52"
+     ],
+     "chapter": "Strabisme et amblyopie de l’enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "102"
+     ],
+     "chapter": "Diplopie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "83",
+      "187"
+     ],
+     "chapter": "Infections et inflammations oculaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "81"
+     ],
+     "chapter": "Altération chronique de la vision",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "82"
+     ],
+     "chapter": "Altération aiguë de la vision",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Prélèvement de cornée",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Greffe de cornée",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Traumatismes oculaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Brûlures oculaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "81"
+     ],
+     "chapter": "Cataracte",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "84"
+     ],
+     "chapter": "Glaucomes",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "81",
+      "82"
+     ],
+     "chapter": "Dégénérescence maculaire liée à l'âge (DMLA)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "82"
+     ],
+     "chapter": "Occlusions artérielles rétiniennes (OAR) et NOIAA",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "82",
+      "224"
+     ],
+     "chapter": "Occlusions veineuses rétiniennes (OVR)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "86"
+     ],
+     "chapter": "Pathologie des paupières et des voies lacrymales",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "104"
+     ],
+     "chapter": "Œil et sclérose en plaques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "247"
+     ],
+     "chapter": "Rétinopathie diabétique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "242"
+     ],
+     "chapter": "Hyperthyroïdie / orbitopathie dysthyroïdienne",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "ORL",
+   "entries": [
+    {
+     "items": [
+      "87"
+     ],
+     "chapter": "Épistaxis",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "88"
+     ],
+     "chapter": "Trouble aigu de la parole. Dysphonie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "47",
+      "56",
+      "89",
+      "118",
+      "122"
+     ],
+     "chapter": "Surdité et handicap",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "90"
+     ],
+     "chapter": "Pathologie des glandes salivaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "99"
+     ],
+     "chapter": "Migraine, névralgie du trijumeau et algies de la face",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "101"
+     ],
+     "chapter": "Paralysie faciale périphérique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "103",
+      "109"
+     ],
+     "chapter": "Vertiges et troubles de l'équilibre",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "110"
+     ],
+     "chapter": "Troubles du sommeil de l'enfant et de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "241"
+     ],
+     "chapter": "Goitres, nodules thyroïdiens et cancers thyroïdiens",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "148"
+     ],
+     "chapter": "Infections nasosinusiennes de l'enfant et de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "148",
+      "149"
+     ],
+     "chapter": "Angines de l'adulte et de l'enfant et rhinopharyngites de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "150"
+     ],
+     "chapter": "Otites infectieuses de l'adulte et de l'enfant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "203",
+      "359"
+     ],
+     "chapter": "Dyspnée aiguë et chronique : dyspnée laryngée",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "220"
+     ],
+     "chapter": "Adénopathie superficielle de l'adulte et de l'enfant (cervicale)",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "273"
+     ],
+     "chapter": "Dysphagie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "298"
+     ],
+     "chapter": "Tumeurs de la cavité buccale, nasosinusiennes et du cavum, et des voies aérodigestives supérieures",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "334",
+      "335"
+     ],
+     "chapter": "Orientation diagnostique et conduite à tenir devant un traumatisme craniofacial : fracture du rocher",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "334",
+      "335"
+     ],
+     "chapter": "Orientation diagnostique et conduite à tenir devant un traumatisme craniofacial : fracture des os propres du nez",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "148",
+      "150",
+      "273",
+      "359"
+     ],
+     "chapter": "Corps étrangers des voies aériennes supérieures et autres corps étrangers ORL",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "CMF",
+   "entries": [
+    {
+     "items": [],
+     "chapter": "Anatomie cranio-faciale",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Examen clinique de la face et de la cavité buccale",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Examens complémentaires en chirurgie maxillo-faciale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "47"
+     ],
+     "chapter": "Développement bucco-dentaire et anomalies",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Cellulites faciales d'origine dentaire",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Infections à Candida",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "298"
+     ],
+     "chapter": "Tumeurs de la cavité buccale, des voies aérodigestives supérieures, des cavités naso-sinusiennes et du cavum",
+     "color": "jaune"
+    },
+    {
+     "items": [],
+     "chapter": "Pathologie des glandes salivaires",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Sinusite maxillaire",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Douleurs faciales",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Tumeurs des os de la face primitives et secondaires",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Examen d'un traumatisé cranio-facial",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Plaies et morsures de la face",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Fracture de la mandibule",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Fracture du plancher de l'orbite",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Fracture-disjonction du zygoma",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Fracture des os nasaux",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Fracture-disjonction cranio-faciale ou occluso-faciale de Le Fort",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Traumatisme alvéolo-dentaire",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "Réanimation",
+   "entries": [
+    {
+     "items": [],
+     "chapter": "Approche du patient ayant une détresse vitale potentielle ou avérée",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "143"
+     ],
+     "chapter": "Réflexion éthique, limitation et arrêt des thérapeutiques en médecine intensive-réanimation",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "5"
+     ],
+     "chapter": "Erreur médicale, événement indésirable associé aux soins",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "359"
+     ],
+     "chapter": "Oxygénothérapie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "229"
+     ],
+     "chapter": "Abords veineux",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Solutés d'hydratation et de remplissage vasculaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Analgésie en soins critiques",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "329"
+     ],
+     "chapter": "Transfusion sanguine",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Transplantation d'organes",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "332"
+     ],
+     "chapter": "États de choc",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "332",
+      "158"
+     ],
+     "chapter": "Sepsis et choc septique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "332",
+      "234"
+     ],
+     "chapter": "Choc cardiogénique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "331"
+     ],
+     "chapter": "Arrêt cardiaque",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "226",
+      "330"
+     ],
+     "chapter": "Embolie pulmonaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "234"
+     ],
+     "chapter": "Insuffisance cardiaque et œdème aigu pulmonaire cardiogénique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "224"
+     ],
+     "chapter": "Hypertension artérielle de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "339"
+     ],
+     "chapter": "Syndromes coronariens aigus",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "332",
+      "334",
+      "355"
+     ],
+     "chapter": "Choc hémorragique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "338"
+     ],
+     "chapter": "Anaphylaxie",
+     "color": "orange"
+    },
+    {
+     "items": [],
+     "chapter": "PaO₂ et PaCO₂",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "359",
+      "203"
+     ],
+     "chapter": "Insuffisance respiratoire aiguë de l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "209",
+      "203",
+      "359"
+     ],
+     "chapter": "Insuffisance respiratoire aiguë du patient BPCO",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "188",
+      "203",
+      "359"
+     ],
+     "chapter": "Exacerbation sévère d'asthme",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "154"
+     ],
+     "chapter": "Pneumonie aiguë communautaire grave",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "205"
+     ],
+     "chapter": "Hémoptysie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "206",
+      "360"
+     ],
+     "chapter": "Épanchements pleuraux liquidiens et pneumothorax",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "336"
+     ],
+     "chapter": "Coma non traumatique de l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "108",
+      "334",
+      "336",
+      "340",
+      "341",
+      "343"
+     ],
+     "chapter": "Le scanner cérébral en soins critiques",
+     "color": "orange"
+    },
+    {
+     "items": [],
+     "chapter": "Agressions cérébrales secondaires d'origine systémique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "105",
+      "342"
+     ],
+     "chapter": "Convulsions et état de mal épileptique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "340"
+     ],
+     "chapter": "Accidents vasculaires cérébraux",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "341"
+     ],
+     "chapter": "Hémorragie sous-arachnoïdienne",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "97",
+      "98"
+     ],
+     "chapter": "Paralysies extensives",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "348",
+      "258"
+     ],
+     "chapter": "Insuffisance rénale aiguë de l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Gaz du sang et troubles de l'équilibre acidobasique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Étiologie des anomalies gazométriques d'origine métabolique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Désordres hydroélectrolytiques, anomalies du bilan de l'eau : dysnatrémies",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Désordres hydroélectrolytiques : dyskaliémies",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "268"
+     ],
+     "chapter": "Hypercalcémie aiguë sévère",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "247",
+      "267"
+     ],
+     "chapter": "Acidocétose diabétique et état hyperosmolaire",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "245"
+     ],
+     "chapter": "Insuffisance surrénalienne aiguë",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "177"
+     ],
+     "chapter": "Antibiothérapie d'urgence",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "4"
+     ],
+     "chapter": "Hygiène et infections nosocomiales",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "191"
+     ],
+     "chapter": "Fièvre chez l'immunodéprimé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "155"
+     ],
+     "chapter": "Infections cutanéomuqueuses sévères",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "151"
+     ],
+     "chapter": "Infections neuroméningées",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "151",
+      "215"
+     ],
+     "chapter": "Purpura fulminans",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "161"
+     ],
+     "chapter": "Sepsis urinaire grave",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "152"
+     ],
+     "chapter": "Endocardite infectieuse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "170"
+     ],
+     "chapter": "Paludisme grave",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "355",
+      "279"
+     ],
+     "chapter": "Hémorragie digestive",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "358"
+     ],
+     "chapter": "Pancréatite aiguë sévère",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "167",
+      "278",
+      "337"
+     ],
+     "chapter": "Insuffisance hépatique aiguë",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "279",
+      "280"
+     ],
+     "chapter": "Décompensation de cirrhose",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "333"
+     ],
+     "chapter": "Situations sanitaires exceptionnelles, afflux de victimes",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "337"
+     ],
+     "chapter": "Intoxications aiguës",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Traumatismes sévères",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Brûlures sévères",
+     "color": "orange"
+    },
+    {
+     "items": [],
+     "chapter": "Hypothermie",
+     "color": "gris"
+    },
+    {
+     "items": [],
+     "chapter": "Hyperthermie et coup de chaleur",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "344"
+     ],
+     "chapter": "Complications graves de la grossesse : pré-éclampsie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Accidents hémorragiques des anticoagulants",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "214",
+      "215"
+     ],
+     "chapter": "Thrombopénie en soins critiques",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Urgences",
+   "entries": [
+    {
+     "items": [
+      "331"
+     ],
+     "chapter": "Arrêt cardio-circulatoire",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "332"
+     ],
+     "chapter": "État de choc. Principales étiologies : hypovolémique, septique, cardiogénique, anaphylactique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "231"
+     ],
+     "chapter": "L'électrocardiogramme et la médecine d'urgence",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "230"
+     ],
+     "chapter": "Douleur thoracique aiguë",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "237"
+     ],
+     "chapter": "Palpitations",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "339"
+     ],
+     "chapter": "Syndromes coronaires aigus",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "234"
+     ],
+     "chapter": "Insuffisance cardiaque de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "235"
+     ],
+     "chapter": "Péricardite aiguë",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "203"
+     ],
+     "chapter": "Dyspnée aiguë et chronique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "359"
+     ],
+     "chapter": "Détresse et insuffisance respiratoire aiguë du nourrisson, de l'enfant et de l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "360"
+     ],
+     "chapter": "Pneumothorax",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "205"
+     ],
+     "chapter": "Hémoptysie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "209"
+     ],
+     "chapter": "Bronchopneumopathie chronique obstructive (BPCO) chez l'adulte et exacerbation de BPCO",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "336"
+     ],
+     "chapter": "Coma non traumatique chez l'adulte et chez l'enfant",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "343"
+     ],
+     "chapter": "État confusionnel et trouble de la conscience chez l'adulte et chez l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "342"
+     ],
+     "chapter": "Malaises, perte de connaissance, crise comitiale chez l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "91"
+     ],
+     "chapter": "Déficit neurologique récent",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "340"
+     ],
+     "chapter": "Accidents vasculaires cérébraux",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "341"
+     ],
+     "chapter": "Hémorragie méningée",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "103"
+     ],
+     "chapter": "Vertige",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "105"
+     ],
+     "chapter": "Épilepsie de l'adulte et de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "345",
+      "1"
+     ],
+     "chapter": "Malaise grave du nourrisson",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "345",
+      "2"
+     ],
+     "chapter": "Mort inattendue du nourrisson",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "346"
+     ],
+     "chapter": "Convulsions chez le nourrisson et chez l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "351"
+     ],
+     "chapter": "Agitation et délire aigu",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "352"
+     ],
+     "chapter": "Crise d'angoisse et attaque de panique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "353"
+     ],
+     "chapter": "Risque et conduites suicidaires chez l'enfant, l'adolescent et de l'adulte : identification et prise en charge",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "337"
+     ],
+     "chapter": "Principales intoxications aiguës",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "338"
+     ],
+     "chapter": "Œdème de Quincke et anaphylaxie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "355"
+     ],
+     "chapter": "Hémorragies digestives",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "354"
+     ],
+     "chapter": "Syndrome occlusif de l'adulte et de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "356"
+     ],
+     "chapter": "Appendicite aiguë de l'enfant et de l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "357"
+     ],
+     "chapter": "Péritonite aiguë chez l'enfant et chez l'adulte",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "358"
+     ],
+     "chapter": "Pancréatite aiguë",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "278"
+     ],
+     "chapter": "Ictère de l'adulte et de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "344"
+     ],
+     "chapter": "Prise en charge d'une patiente atteinte de pré-éclampsie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "347"
+     ],
+     "chapter": "Rétention aiguë d'urine",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "348"
+     ],
+     "chapter": "Insuffisance rénale aiguë. Anurie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "240"
+     ],
+     "chapter": "Hypoglycémie de l'adulte et de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Troubles de l'équilibre acido-basique et désordres hydro-électrolytiques : Troubles acido-basiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Troubles de l'équilibre acido-basique et désordres hydro-électrolytiques : Hyponatrémie - Hypernatrémie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Troubles de l'équilibre acido-basique et désordres hydro-électrolytiques : Dyskaliémies",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "268"
+     ],
+     "chapter": "Hypercalcémie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "147"
+     ],
+     "chapter": "Fièvre aiguë chez l'adulte et l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "349"
+     ],
+     "chapter": "Infections aiguës des parties molles (abcès, panaris, phlegmon des gaines)",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "350"
+     ],
+     "chapter": "Grosse jambe rouge aiguë",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "151"
+     ],
+     "chapter": "Méningite, méningo-encéphalite, abcès cérébral chez l'enfant et chez l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "158"
+     ],
+     "chapter": "Sepsis et choc septique chez l'enfant et l'adulte",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "161"
+     ],
+     "chapter": "Infection urinaire de l'adulte aux urgences",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "170"
+     ],
+     "chapter": "Paludisme",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "366"
+     ],
+     "chapter": "Exposition accidentelle aux liquides biologiques : conduite à tenir",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Polytraumatisé, traumatisé abdominal, traumatisé thoracique, traumatisé oculaire. Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Traumatisé du rachis et des membres. Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Brûlé, patient présentant une plaie des parties molles. Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "335"
+     ],
+     "chapter": "Orientation diagnostique et conduite à tenir devant un traumatisme crânio-facial",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "87"
+     ],
+     "chapter": "Épistaxis",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "361"
+     ],
+     "chapter": "Lésions péri-articulaires et ligamentaires du genou, de la cheville et de l'épaule",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "363"
+     ],
+     "chapter": "Fractures fréquentes de l'adulte et du sujet âgé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "329"
+     ],
+     "chapter": "Connaître les caractéristiques des produits sanguins labiles (PSL) et leur spécificité",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Thérapeutiques antalgiques, médicamenteuses et non médicamenteuses",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "333"
+     ],
+     "chapter": "Situations sanitaires exceptionnelles. Afflux de victimes",
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "name": "Douleur",
+   "entries": [
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Définition et bases neurophysiologiques de la douleur",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Reconnaître et évaluer une douleur aiguë et chronique chez l'adulte et la personne âgée/peu communicante",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Les douleurs par excès de nociception",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Douleurs neuropathiques : situations cliniques particulières, description clinique, étiologies",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Douleurs du cancer - Mécanismes et traitement",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Douleur de la personne âgée : évaluer et traiter",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "137"
+     ],
+     "chapter": "Douleur chez l'enfant : évaluation et traitements antalgiques",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "138"
+     ],
+     "chapter": "Douleur chez la personne vulnérable : bases psychopathologiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "138"
+     ],
+     "chapter": "Douleur chez la personne vulnérable : patient psychiatrique ou dyscommuniquant",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "135",
+      "330"
+     ],
+     "chapter": "Antalgiques de palier I, AINS et néfopam",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135",
+      "330"
+     ],
+     "chapter": "Antalgiques de palier II",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135",
+      "330"
+     ],
+     "chapter": "Antalgiques de palier III - Opioïdes forts",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135",
+      "330"
+     ],
+     "chapter": "Antidépresseurs à action antalgique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Les traitements antiépileptiques dans la douleur neuropathique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Autres médicaments à action antalgique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Les techniques de neurostimulation dans la prise en charge de la douleur",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "136"
+     ],
+     "chapter": "Anesthésie générale, loco-régionale et locale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Évaluation d'un traitement antalgique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Traitements de la douleur neuropathique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "100"
+     ],
+     "chapter": "Céphalée",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "99"
+     ],
+     "chapter": "Migraine",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "99"
+     ],
+     "chapter": "Algie vasculaire de la face",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "99"
+     ],
+     "chapter": "Névralgie faciale",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "100"
+     ],
+     "chapter": "Prise en charge d'une céphalée chronique quotidienne (CCQ)",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "199"
+     ],
+     "chapter": "Syndrome douloureux régional complexe (SDRC)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "94",
+      "95",
+      "134"
+     ],
+     "chapter": "Lombalgies et radiculalgies chroniques",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "72"
+     ],
+     "chapter": "La Fibromyalgie",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "40"
+     ],
+     "chapter": "Algies pelviennes chez la femme",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "139"
+     ],
+     "chapter": "Les principes fondamentaux des soins palliatifs",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "139"
+     ],
+     "chapter": "Identifier une situation relevant de soins palliatifs",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "139"
+     ],
+     "chapter": "Approches cliniques des grands syndromes en soins palliatifs (hors douleurs)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "139"
+     ],
+     "chapter": "L'organisation des soins palliatifs et le recours aux équipes ressources",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "140"
+     ],
+     "chapter": "Communication et accompagnement des personnes gravement malades et leurs proches",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "140"
+     ],
+     "chapter": "Savoir aborder les questions éthiques et participer à un processus décisionnel délibératif",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "140"
+     ],
+     "chapter": "Proportionnalité des traitements dans des situations spécifiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "140"
+     ],
+     "chapter": "Connaître les repères cliniques, relationnels et légaux lorsqu'un patient formule un refus de traitement",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "140",
+      "141"
+     ],
+     "chapter": "Connaître les repères cliniques, relationnels et légaux lorsqu'un patient exprime un souhait de mourir, une demande d'euthanasie ou de suicide assisté",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "141"
+     ],
+     "chapter": "Sédation pour détresse en phase terminale et dans des situations spécifiques et complexes en fin de vie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "139"
+     ],
+     "chapter": "Les derniers moments de la vie : phase terminale, phase agonique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "142"
+     ],
+     "chapter": "Médecine palliative pédiatrique et spécificités en périnatalogie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "139"
+     ],
+     "chapter": "Soins palliatifs et pathologies oncologiques, hématologiques malignes, maladies neurologiques dégénératives et insuffisances d'organe terminales",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "143"
+     ],
+     "chapter": "Aspects spécifiques des soins palliatifs en réanimation",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "Anesthésie",
+   "entries": [
+    {
+     "items": [
+      "4"
+     ],
+     "chapter": "Qualité et sécurité des soins. La sécurité du patient, la gestion des risques, les événements indésirables associés aux soins (EIAS). Démarche qualité et évaluation des pratiques professionnelles",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "9"
+     ],
+     "chapter": "Introduction à l'éthique médicale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "134"
+     ],
+     "chapter": "Bases neurophysiologiques, mécanismes physiopathologiques d'une douleur aiguë et d'une douleur chronique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "135"
+     ],
+     "chapter": "Thérapeutiques antalgiques médicamenteuses et non médicamenteuses",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "136"
+     ],
+     "chapter": "Anesthésie locale, locorégionale et générale",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "143"
+     ],
+     "chapter": "Connaître les aspects spécifiques des soins palliatifs en réanimation",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "157"
+     ],
+     "chapter": "Septicémie, Bactériémie, Fongémie de l'adulte et de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "155",
+      "349"
+     ],
+     "chapter": "Infections cutanéo-muqueuses et des phanères, bactériennes et mycosiques de l'adulte et de l'enfant – Infection aiguë des parties molles (abcès, panaris, phlegmon des gaines)",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "158"
+     ],
+     "chapter": "Sepsis et choc septique de l'adulte et de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "201"
+     ],
+     "chapter": "Transplantation d'organes : aspects épidémiologiques et immunologiques ; principes de traitement ; complications et pronostic ; aspects éthiques et légaux. Prélèvements d'organes et législation",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "229"
+     ],
+     "chapter": "Surveillance et complications des abords veineux",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "267"
+     ],
+     "chapter": "Troubles de l'équilibre acido-basique et désordres hydro-électrolytiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "La décision thérapeutique personnalisée : bon usage des situations à risque",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "329"
+     ],
+     "chapter": "Transfusion sanguine et produits dérivés du sang : indications, complications. Hémovigilance",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "331"
+     ],
+     "chapter": "Arrêt cardio-circulatoire",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "332"
+     ],
+     "chapter": "État de choc. Principales étiologies : hypovolémique, septique, cardiogénique, anaphylactique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "333"
+     ],
+     "chapter": "Situations sanitaires exceptionnelles : afflux de victimes",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications chez : un traumatisé sévère",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications chez : un traumatisé du thorax",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications chez : un traumatisé de l'abdomen et/ou du bassin",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications chez : un traumatisé du rachis ou vertébro-médullaire",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications chez : un traumatisé crânien ou crânio-encéphalique",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications chez : un traumatisé des membres",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "334"
+     ],
+     "chapter": "Prise en charge immédiate pré-hospitalière et à l'arrivée à l'hôpital, évaluation des complications chez : un brûlé",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "336"
+     ],
+     "chapter": "Coma non traumatique (chez l'adulte)",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "337"
+     ],
+     "chapter": "Principales intoxications aiguës",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "338"
+     ],
+     "chapter": "Œdème de Quincke et anaphylaxie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "341"
+     ],
+     "chapter": "Hémorragie méningée",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "344"
+     ],
+     "chapter": "Prise en charge d'une patiente atteinte de pré-éclampsie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "348"
+     ],
+     "chapter": "Insuffisance rénale aiguë. Anurie",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "355"
+     ],
+     "chapter": "Hémorragie digestive",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "357"
+     ],
+     "chapter": "Péritonite aiguë chez l'adulte et chez l'enfant",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "358"
+     ],
+     "chapter": "Pancréatite aiguë",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "359"
+     ],
+     "chapter": "Détresse et insuffisance respiratoire aiguë du nourrisson, de l'enfant et de l'adulte",
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "name": "Thérapeutique",
+   "entries": [
+    {
+     "items": [
+      "321"
+     ],
+     "chapter": "Définir et évaluer le bon usage du médicament en suivant l'Autorisation de Mise sur le Marché (AMM) et hors AMM",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "321"
+     ],
+     "chapter": "Définir les bases du suivi pharmacologique : quelle surveillance et quel rythme, pour quels médicaments ?",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "321"
+     ],
+     "chapter": "Étapes de la prise en charge médicamenteuse en ville et dans les établissements et acteurs de cette prise en charge",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "321"
+     ],
+     "chapter": "Détecter, déclarer et prendre en compte un effet indésirable",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Apport de la pharmacogénétique à la prescription médicamenteuse et à la médecine personnalisée",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Sujets obèses, femmes enceintes et allaitantes, enfants",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "La personne âgée",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "L'insuffisant rénal",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Le patient atteint de maladies du foie",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Argumenter une décision médicale partagée avec un malade et son entourage",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Argumenter une prescription médicamenteuse, les modalités de surveillance et d'arrêt du médicament",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Préciser la conduite à tenir pour le traitement médicamenteux en cas d'intervention chirurgicale ou de geste invasif programmé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Repérer, diagnostiquer et évaluer le retentissement d'une dépendance médicamenteuse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Indications et principes du sevrage médicamenteux",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "322"
+     ],
+     "chapter": "Interactions médicamenteuses",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "323"
+     ],
+     "chapter": "Analyser et utiliser les résultats des études cliniques dans la perspective du bon usage",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "324"
+     ],
+     "chapter": "Éducation thérapeutique du patient",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "324"
+     ],
+     "chapter": "Observance. Argumenter une prescription médicamenteuse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "324"
+     ],
+     "chapter": "Automédication",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "325"
+     ],
+     "chapter": "Identification et gestion des risques liés aux médicaments et aux biomatériaux, risque iatrogène, erreur médicamenteuse",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "326"
+     ],
+     "chapter": "Régulation par l'Agence nationale de sécurité du médicament et des produits de santé (ANSM), par la Haute Autorité de santé et par le ministère chargé de la santé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "326"
+     ],
+     "chapter": "Signification des indices de bénéfice clinique et d'intérêt thérapeutique : SMR, ASMR",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "326"
+     ],
+     "chapter": "Rapport bénéfice/risque et bénéfice net",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "326"
+     ],
+     "chapter": "Connaître le rôle des professionnels impliqués dans l'exécution d'une prescription, et leurs responsabilités légales et économiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "326"
+     ],
+     "chapter": "Modalités de prescription et délivrance",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "326"
+     ],
+     "chapter": "Développement professionnel continu sur le médicament",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "327"
+     ],
+     "chapter": "Utilité et risques des Interventions Non Médicamenteuses (INM) et des Thérapies Complémentaires (THC)",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "328"
+     ],
+     "chapter": "Thérapeutiques non médicamenteuses et dispositifs médicaux",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "328"
+     ],
+     "chapter": "Expliquer les modalités des cures thermales et en justifier la prescription",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "329"
+     ],
+     "chapter": "Transfusion sanguine et produits dérivés du sang : indications, complications. Hémovigilance",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "330",
+      "177"
+     ],
+     "chapter": "Principales classes d'antibiotiques, d'antiviraux, d'antifongiques et d'antiparasitaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Anti-inflammatoires stéroïdiens (AIS). Les corticoïdes",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Anti-inflammatoires non stéroïdiens (AINS)",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Les antihypertenseurs",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Antithrombotiques (1) : antiagrégants plaquettaires",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Antithrombotiques (2) : anticoagulants",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Les diurétiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Les psychotropes et antiépileptiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Les hypolipémiants",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Médicaments du diabète",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Les antalgiques",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Contraceptifs",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Ménopause : Traitement hormonal de la ménopause",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "330"
+     ],
+     "chapter": "Anticancéreux",
+     "color": "vert"
+    }
+   ]
+  },
+  {
+   "name": "Santé publique",
+   "entries": [
+    {
+     "items": [
+      "3"
+     ],
+     "chapter": "Le raisonnement et la décision en médecine. La médecine fondée sur les preuves. La décision médicale partagée. La controverse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "4"
+     ],
+     "chapter": "Infections associées aux soins",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "4"
+     ],
+     "chapter": "Qualité et sécurité des soins. La sécurité du patient. La gestion des risques. Les événements indésirables associés aux soins (EIAS). Démarche qualité et évaluation des pratiques professionnelles",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "5"
+     ],
+     "chapter": "Responsabilités médicales pénale, civile, administrative et disciplinaire. La gestion des erreurs et des plaintes. L'aléa thérapeutique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "6"
+     ],
+     "chapter": "L'organisation de l'exercice clinique et les méthodes qui permettent de sécuriser le parcours du patient",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "8"
+     ],
+     "chapter": "Discriminations et santé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "16"
+     ],
+     "chapter": "Organisation du système de soins, sa régulation. Les indicateurs. Le parcours de soins",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "17"
+     ],
+     "chapter": "Télémédecine, télésanté et téléservices en santé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "18"
+     ],
+     "chapter": "Santé numérique",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "19"
+     ],
+     "chapter": "Protection sociale. Consommation médicale et économie de la santé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "20"
+     ],
+     "chapter": "La méthode de la recherche en santé",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "21"
+     ],
+     "chapter": "Mesure de l'état de santé de la population",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "59"
+     ],
+     "chapter": "Sujets en situation de précarité",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "75"
+     ],
+     "chapter": "Addiction au tabac",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "76"
+     ],
+     "chapter": "Addiction à l'alcool",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "77"
+     ],
+     "chapter": "Addiction aux médicaments psychotropes (benzodiazépines et apparentés)",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "78"
+     ],
+     "chapter": "Addiction au cannabis, à la cocaïne, aux amphétamines, aux opiacés, aux drogues de synthèse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "79"
+     ],
+     "chapter": "Addictions comportementales",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "145"
+     ],
+     "chapter": "Surveillance des maladies infectieuses transmissibles",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "146"
+     ],
+     "chapter": "Vaccinations",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "179",
+      "176"
+     ],
+     "chapter": "Risques sanitaires liés à l'eau et à l'alimentation. Toxi-infections alimentaires / Diarrhées infectieuses de l'adulte et de l'enfant",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "181"
+     ],
+     "chapter": "La sécurité sanitaire des produits destinés à l'homme. La veille sanitaire",
+     "color": "orange"
+    },
+    {
+     "items": [
+      "221"
+     ],
+     "chapter": "Athérome : épidémiologie et physiopathologie. Le malade polyathéromateux",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "222"
+     ],
+     "chapter": "Facteurs de risque cardiovasculaire et prévention",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "290"
+     ],
+     "chapter": "Épidémiologie, facteurs de risque, prévention et dépistage des cancers",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "297"
+     ],
+     "chapter": "Cancer de l'enfant : particularités épidémiologiques",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "323"
+     ],
+     "chapter": "Analyser et utiliser les résultats des études cliniques dans la perspective du bon usage. Analyse critique, recherche clinique et niveaux de preuve",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "325"
+     ],
+     "chapter": "Identification et gestion des risques liés aux médicaments et aux biomatériaux, risque iatrogène, erreur médicamenteuse",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "367"
+     ],
+     "chapter": "Impact de l'environnement sur la santé",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Médecine légale et du travail",
+   "entries": [
+    {
+     "items": [
+      "5"
+     ],
+     "chapter": "Responsabilités médicales pénale, civile, administrative et disciplinaire. La gestion des erreurs et des plaintes ; aléa thérapeutique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "7"
+     ],
+     "chapter": "Les droits individuels et collectifs du patient",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "9"
+     ],
+     "chapter": "Introduction à l'éthique médicale",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "11"
+     ],
+     "chapter": "Violences et santé",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "12"
+     ],
+     "chapter": "Violences sexuelles",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "13"
+     ],
+     "chapter": "Certificats médicaux. Décès et législation",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "14"
+     ],
+     "chapter": "La mort",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "57"
+     ],
+     "chapter": "Maltraitance et enfants en danger. Protection maternelle et infantile",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "29"
+     ],
+     "chapter": "Grossesse et travail",
+     "color": "jaune"
+    },
+    {
+     "items": [
+      "180"
+     ],
+     "chapter": "Risques sanitaires liés aux irradiations. Radioprotection",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "182"
+     ],
+     "chapter": "Environnement professionnel et santé au travail",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "183"
+     ],
+     "chapter": "Missions et fonctionnement des services de santé au travail",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "184"
+     ],
+     "chapter": "Accidents du travail et maladies professionnelles",
+     "color": "vert"
+    },
+    {
+     "items": [
+      "186",
+      "187"
+     ],
+     "chapter": "Hypersensibilités et allergies cutanéomuqueuses chez l'enfant et l'adulte. Urticaire, dermatites atopiques et de contact, conjonctivite allergique",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "186",
+      "188"
+     ],
+     "chapter": "Asthme en relation avec le travail",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "290",
+      "291"
+     ],
+     "chapter": "Cancers",
+     "color": "gris"
+    },
+    {
+     "items": [
+      "367"
+     ],
+     "chapter": "Impact de l'environnement sur la santé",
+     "color": "gris"
+    }
+   ]
+  },
+  {
+   "name": "Anatomopathologie",
+   "entries": [
+    {
+     "items": [
+      "293"
+     ],
+     "chapter": "connaître les principes de réalisation, transmission et utilisation des prélèvements à visée sanitaire et de recherche",
+     "color": "vert"
+    }
+   ]
+  }
+ ]
+}

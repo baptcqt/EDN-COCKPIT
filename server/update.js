@@ -9,6 +9,7 @@
  * En cas d'échec pendant la copie, la version précédente est remise en place aussitôt.
  */
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const store = require('./store');
 const zip = require('./zip');
@@ -48,8 +49,21 @@ function status(current) {
   return { version: current, staged: s ? versionOf(s) : null, previous: fs.existsSync(PREV) ? versionOf(PREV) : null };
 }
 
-function stage(buf, current) {
+// expected : empreinte SHA-256 attendue (64 caractères hex, lue dans le SHA256SUMS de la release).
+// Fournie : l'archive est refusée si son empreinte diffère. Absente : mode dégradé, l'archive est
+// acceptée mais signalée « non vérifiée » (la page demande alors une confirmation explicite).
+function stage(buf, current, expected) {
   if (!buf || buf.length < 22) throw Object.assign(new Error('Fichier vide'), { status: 400 });
+  const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+  if (expected != null && expected !== '') {
+    const want = String(expected).trim().toLowerCase();
+    if (!/^[0-9a-f]{64}$/.test(want)) throw Object.assign(new Error('Empreinte SHA-256 attendue invalide'), { status: 400 });
+    if (want !== sha256) {
+      store.note(`Mise à jour refusée : empreinte SHA-256 différente (attendue ${want.slice(0, 12)}…, reçue ${sha256.slice(0, 12)}…)`);
+      throw Object.assign(new Error("L'empreinte SHA-256 de l'archive ne correspond pas à SHA256SUMS : fichier abîmé ou modifié. Retélécharge-le depuis la release."), { status: 400 });
+    }
+  }
+  const verified = expected != null && expected !== '';
   fs.rmSync(STAGE, { recursive: true, force: true });
   try {
     zip.extract(buf, STAGE);
@@ -70,8 +84,8 @@ function stage(buf, current) {
     }
   }
   const version = versionOf(root);
-  store.note(`Mise à jour préparée : v${current} → v${version}`);
-  return { ok: true, current, version };
+  store.note(`Mise à jour préparée : v${current} → v${version} (SHA-256 ${verified ? 'vérifiée' : 'non vérifiée'} : ${sha256.slice(0, 12)}…)`);
+  return { ok: true, current, version, sha256, verified };
 }
 
 function copyDir(src, dest) { fs.cpSync(src, dest, { recursive: true, force: true }); }

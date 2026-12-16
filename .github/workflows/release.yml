@@ -1,24 +1,29 @@
-# Publication automatique d'une version.
-# À chaque push sur main : si la version de package.json n'a pas encore de release,
-# les tests tournent, puis GitHub fabrique le zip et le setup Windows et crée la release vX.Y.Z.
-# Peut aussi être lancé à la main (onglet Actions › Publier une version › Run workflow).
+# Publication d'une version : sur tag vX.Y.Z, ou à la main (Actions › Publier une version › Run workflow).
+# Les tests complets passent d'abord ; seul le job de publication a le droit d'écrire dans le dépôt.
+# Livrables : zip de l'application, installateur Windows et SHA256SUMS (vérifié par la mise à jour intégrée).
 name: Publier une version
 
 on:
   push:
-    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 jobs:
-  release:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -28,47 +33,44 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if gh release view "v$VERSION" >/dev/null 2>&1; then
-            echo "La release v$VERSION existe déjà : rien à publier."
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$VERSION" ]; then
+            echo "::error::Le tag ${GITHUB_REF_NAME} ne correspond pas à la version de package.json (v$VERSION)"
+            exit 1
           fi
-
-      - uses: actions/setup-node@v4
-        if: steps.v.outputs.exists == 'false'
-        with:
-          node-version: 22
-
-      - name: Tests
-        if: steps.v.outputs.exists == 'false'
-        run: npm test
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "::error::La release v$VERSION existe déjà : incrémenter la version dans package.json"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Zip de l'application
-        if: steps.v.outputs.exists == 'false'
         run: |
           mkdir -p dist
           git archive --prefix=cockpit-edn/ -o "dist/cockpit-edn-v${{ steps.v.outputs.version }}.zip" HEAD
+          unzip -l "dist/cockpit-edn-v${{ steps.v.outputs.version }}.zip" | grep -q 'public/data/colleges.json'
 
-      - name: Setup Windows (Node intégré)
-        if: steps.v.outputs.exists == 'false'
+      - name: Installateur Windows (Node intégré)
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq nsis
           bash installateur/build-setup.sh dist
 
+      - name: Empreintes SHA-256
+        working-directory: dist
+        run: |
+          sha256sum *.zip *.exe > SHA256SUMS
+          cat SHA256SUMS
+
       - name: Créer la release
-        if: steps.v.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="${{ steps.v.outputs.version }}"
           {
-            echo "**Installer** : télécharge \`Cockpit-EDN-2027-Setup-$V.exe\` et double-clique dessus (Node.js inclus). Setup non signé : à l'écran « Windows a protégé votre ordinateur », *Informations complémentaires* puis *Exécuter quand même*."
+            echo "**Installer** : télécharger \`Cockpit-EDN-2027-Setup-$V.exe\` et l'exécuter (Node.js inclus). Installateur non signé : à l'avertissement SmartScreen, *Informations complémentaires* puis *Exécuter quand même*."
             echo
-            echo "**Mettre à jour** : télécharge \`cockpit-edn-v$V.zip\`, puis Réglages › À propos et diagnostic › Choisir le .zip."
+            echo "**Mettre à jour** : télécharger \`cockpit-edn-v$V.zip\` et \`SHA256SUMS\`, puis Réglages › À propos et diagnostic › Choisir le .zip (sélectionner les deux fichiers pour vérifier l'empreinte)."
             echo
             awk '/^## /{n++} n==1' CHANGELOG.md
           } > notes.md
-          gh release create "v$V" dist/*.zip dist/*.exe --target "$GITHUB_SHA" --title "Cockpit EDN 2027 v$V" --notes-file notes.md
+          gh release create "v$V" dist/*.zip dist/*.exe dist/SHA256SUMS --target "$GITHUB_SHA" --title "Cockpit EDN 2027 v$V" --notes-file notes.md
