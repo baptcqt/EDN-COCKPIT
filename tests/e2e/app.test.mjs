@@ -176,3 +176,27 @@ test('connecteur : une session edn.fr devient des erreurs du carnet (sans IA)', 
   assert.equal(errs[0].source, 'EDNi');
   assert.equal(String(errs[0].item), '146');
 });
+
+test('clé Gemini : « Lister les modèles » remplit la liste du champ Modèle', { skip }, async () => {
+  const p = await openPage(B, S.url);
+  await goSettings(p);
+  await click(p, '#s-key-add');
+  await p.waitForSelector('#k-form');
+  await p.$eval('#k-form', (f) => { f.provider.value = 'gemini'; f.provider.dispatchEvent(new Event('change')); f.key.value = 'cle-de-test'; f.requestSubmit(); });
+  await p.waitForSelector('[data-kedit]');
+  await p.setRequestInterception(true);
+  p.on('request', (r) => r.url().endsWith('/api/ai/models')
+    ? r.respond({ status: 200, contentType: 'application/json', body: JSON.stringify({ models: ['gemini-4-test', 'gemini-autre-test'] }) })
+    : r.continue());
+  await click(p, '[data-kedit]');
+  await p.waitForSelector('#k-models-btn');
+  await click(p, '#k-models-btn');
+  await p.waitForSelector('#k-pick optgroup option[value="gemini-4-test"]');
+  await p.select('#k-pick', 'gemini-4-test');
+  assert.equal(await p.$eval('#k-form', (f) => f.model.value), 'gemini-4-test');
+  await p.$eval('#k-form', (f) => f.requestSubmit());
+  await wait(800);
+  assert.equal((await state()).settings.apiKeys[0].model, 'gemini-4-test');
+  assert.deepEqual(p.errors, []);
+  await p.close();
+});

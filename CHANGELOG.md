@@ -4,6 +4,7 @@
 ### Corrigé
 - Le catalogue des items EDN et les sommaires des collèges (`public/data/`) étaient exclus du dépôt par `.gitignore`, donc absents du zip et de l'installateur de la 0.5.0. Ils sont de nouveau livrés, et un test vérifie leur présence.
 - Un échec de chargement de ces fichiers est désormais signalé à l'écran et noté dans le journal, au lieu d'être ignoré.
+- Clé Gemini : les modèles trouvés par « Lister les modèles » apparaissent maintenant dans la liste du champ Modèle (ils n'étaient proposés qu'en saisie libre).
 
 ### Sécurité
 - Mise à jour intégrée : l'empreinte SHA-256 du zip est vérifiée avec le fichier `SHA256SUMS` publié dans chaque release. Une archive dont l'empreinte diffère est refusée ; sans `SHA256SUMS`, l'archive est signalée « non vérifiée » et l'installation demande une confirmation explicite.

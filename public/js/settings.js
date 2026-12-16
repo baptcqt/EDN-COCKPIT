@@ -296,6 +296,13 @@ function editKey(k) {
     try {
       const r = await api.post('/api/ai/models', { keyId: k.id });
       m.querySelector('#k-models').innerHTML = r.models.map((x) => `<option value="${esc(x)}">`).join('');
+      if (f.provider.value === 'gemini') {
+        pick.querySelector('optgroup')?.remove();
+        const cur = f.model.value;
+        pick.insertAdjacentHTML('beforeend', `<optgroup label="Modèles de cette clé (${r.models.length})">${r.models.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</optgroup>`);
+        if (cur && r.models.includes(cur)) pick.value = cur;
+        syncPick();
+      }
       toast(`${r.models.length} modèles disponibles : choisis dans la liste du champ Modèle`);
     } catch (err) { toast(err.message, { bad: true }); }
     e.target.disabled = false;
