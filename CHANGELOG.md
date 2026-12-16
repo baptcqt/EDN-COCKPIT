@@ -1,5 +1,19 @@
 # Historique des versions
 
+## 0.5.2
+### Sécurité
+- Content-Security-Policy stricte sur la page principale : seuls les scripts du Cockpit peuvent s'exécuter.
+- Réglages : liste blanche des clés modifiables, types vérifiés et valeurs bornées (au moins 5 sauvegardes gardées, sauvegarde automatique toutes les 5 min au plus souvent, port entre 1024 et 65535). Les clés refusées sont notées dans le journal.
+- Mise à jour : la décompression d'un fichier du zip est plafonnée à sa taille annoncée ; une archive qui ment sur cette taille est refusée.
+
+### Corrigé
+- Analyse IA manuelle d'un import : le carnet est relu après la réponse de l'IA, si bien qu'une erreur enregistrée pendant l'appel n'est plus écrasée.
+- Mots clés en rouge dans « Ton erreur » : la recherche se fait sur le texte brut, un mot clé ne peut plus casser l'affichage d'un caractère spécial (`<`, `&`…).
+- Le journal du lancement précédent est gardé dans `cockpit.prev.log`.
+
+### Modifié
+- Code mort retiré du carnet d'erreurs.
+
 ## 0.5.1
 ### Corrigé
 - Le catalogue des items EDN et les sommaires des collèges (`public/data/`) étaient exclus du dépôt par `.gitignore`, donc absents du zip et de l'installateur de la 0.5.0. Ils sont de nouveau livrés, et un test vérifie leur présence.

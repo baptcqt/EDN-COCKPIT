@@ -39,3 +39,17 @@ test('un fichier qui n\'est pas un zip est refusé', () => {
 test('crc32 connu', () => {
   assert.equal(zip.crc32(Buffer.from('123456789')), 0xcbf43926);
 });
+
+test('archive qui ment sur la taille décompressée (« zip bomb ») refusée sans tout décompresser', () => {
+  const buf = Buffer.from(zip.create([['bombe.bin', Buffer.alloc(64 * 1024 * 1024)]]));
+  // Taille décompressée annoncée ramenée à 1 Ko (en-tête local + répertoire central)
+  for (let i = 0; i < buf.length - 4; i++) {
+    const sig = buf.readUInt32LE(i);
+    if (sig === 0x04034b50) buf.writeUInt32LE(1024, i + 22);
+    if (sig === 0x02014b50) buf.writeUInt32LE(1024, i + 24);
+  }
+  assert.equal(zip.entries(buf)[0].usize, 1024);
+  const before = process.memoryUsage().arrayBuffers;
+  assert.throws(() => zip.extract(buf, tmp()), /abîmé/);
+  assert.ok(process.memoryUsage().arrayBuffers - before < 32 * 1024 * 1024, 'décompression arrêtée tôt');
+});

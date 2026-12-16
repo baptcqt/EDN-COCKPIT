@@ -73,6 +73,12 @@ If Not Running() Then
   sh.CurrentDirectory = root
   ' Lance par le raccourci : le serveur s'arrete seul quand la fenetre est fermee
   If mode <> "/serveur" Then sh.Environment("PROCESS")("COCKPIT_AUTOSTOP") = "1"
+  ' Le journal du lancement precedent est garde dans cockpit.prev.log (sortie d'un plantage)
+  If fso.FileExists(root & "\cockpit.log") Then
+    On Error Resume Next
+    fso.CopyFile root & "\cockpit.log", root & "\cockpit.prev.log", True
+    On Error GoTo 0
+  End If
   ' Serveur cache ; son journal va dans cockpit.log (utile en cas de souci)
   sh.Run "cmd /c """ & nodeExe & " server\server.js > cockpit.log 2>&1""", 0, False
   For i = 1 To 60

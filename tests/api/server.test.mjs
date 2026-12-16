@@ -151,3 +151,12 @@ test('backup puis restauration', async () => {
   assert.equal(r.status, 200);
   assert.deepEqual((await S.api('/api/state')).data.tasks.tasks.map((t) => t.id), ['importee']);
 });
+
+test('page principale servie avec une Content-Security-Policy stricte', async () => {
+  const r = await raw('/');
+  const csp = r.headers.get('content-security-policy') || '';
+  assert.match(csp, /default-src 'self'/);
+  assert.match(csp, /script-src 'self'(;|$)/);
+  assert.doesNotMatch(csp, /script-src[^;]*unsafe/);
+  await r.text();
+});

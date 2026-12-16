@@ -4,6 +4,7 @@ import { matiereOptions, sourceOptions } from './overview.js';
 import { api } from './api.js';
 import { $, $$, esc, openModal, closeModal, toast, fmtDate } from './ui.js';
 import { celebrateCenter } from './track.js';
+import { markKeywords } from './keywords.js';
 import { openItemStats } from './stats.js';
 
 let mode = 'review'; // le carnet s'ouvre en relecture rapide (le listing complet n'est plus proposé)
@@ -58,12 +59,6 @@ export function renderErrors() {
   const out = $('#errors-out');
   const list = filteredErrors();
   return renderReview(out, list); // le carnet = la relecture rapide
-  const counts = notionCounts();
-  out.innerHTML = list.length
-    ? `<p class="hint">${list.length} erreur${(list.length) > 1 ? 's' : ''} affichée${(list.length) > 1 ? 's' : ''} sur ${errs().length}</p><div class="err-list">${list.map((e) => errorCard(e, counts)).join('')}</div>`
-    : `<div class="empty glass" style="border-radius:var(--radius)"><p>${errs().length ? 'Aucune erreur pour ces filtres.' : 'Le carnet est vide. Les erreurs arrivent via le connecteur (Réglages › Connecteur) ou le bouton « + Erreur ».'}</p></div>`;
-  bindCards(out);
-  syncSelection();
 }
 
 function syncSelection() {
@@ -333,16 +328,7 @@ function bindAuto(box) {
 
 // ---- Fiche courte (IA) et question complète --------------------------------
 // « Ton erreur » est écrit par le Cockpit à partir des coches (sans lettres, sans IA)
-// Mots clés (choisis par l'IA, copiés de la proposition) en rouge gras ; le reste en couleur normale
-function markKeywords(text, kws) {
-  let html = esc(text);
-  for (const k of [].concat(kws || []).filter(Boolean).map(String).sort((a, b) => b.length - a.length)) {
-    const re = new RegExp(esc(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-    html = html.replace(re, (m) => `<b class="kw">${m}</b>`);
-  }
-  return html;
-}
-
+// Mots clés (choisis par l'IA, copiés de la proposition) en rouge gras : voir keywords.js
 function mistakeText(e) {
   const P = e.propositions || [];
   const kw = e.fiche?.motscles || {};

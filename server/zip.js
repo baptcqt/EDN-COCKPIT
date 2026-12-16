@@ -81,7 +81,11 @@ function extract(buf, dest) {
     const data = buf.subarray(start, start + e.csize);
     let out;
     if (e.method === 0) out = data;
-    else if (e.method === 8) out = zlib.inflateRawSync(data);
+    else if (e.method === 8) {
+      // Taille de sortie plafonnée à la taille annoncée : une archive qui ment (« zip bomb ») est refusée
+      // sans jamais décompresser plus que prévu en mémoire.
+      try { out = zlib.inflateRawSync(data, { maxOutputLength: Math.max(1, e.usize) }); } catch (_) { throw new Error('Fichier abîmé dans l\'archive : ' + e.name); }
+    }
     else throw new Error(`Méthode de compression ${e.method} non prise en charge (${e.name})`);
     if (out.length !== e.usize || crc32(out) !== e.crc) throw new Error('Fichier abîmé dans l\'archive : ' + e.name);
     fs.mkdirSync(path.dirname(target), { recursive: true });

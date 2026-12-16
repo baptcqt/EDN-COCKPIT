@@ -2,9 +2,8 @@
 export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
-export function esc(v) {
-  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
+import { esc } from './escape.js';
+export { esc };
 
 export function toast(text, { action, onAction, bad = false, ms = 4000 } = {}) {
   const box = $('#toasts');

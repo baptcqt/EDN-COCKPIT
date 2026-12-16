@@ -19,7 +19,7 @@ const WORK = path.join(store.DATA_DIR, 'maj');
 const STAGE = path.join(WORK, 'nouvelle');
 const PREV = path.join(WORK, 'precedente');
 // Jamais remplacés : données, Node intégré par l'installateur, journaux, dépôt git
-const KEEP = new Set(['data', 'node', 'node_modules', '.git', 'cockpit.log', 'installe-par-setup.txt', 'desinstaller.exe']);
+const KEEP = new Set(['data', 'node', 'node_modules', '.git', 'cockpit.log', 'cockpit.prev.log', 'installe-par-setup.txt', 'desinstaller.exe']);
 const REQUIRED = ['server/server.js', 'server/store.js', 'public/index.html', 'public/js/app.js', 'package.json'];
 
 const versionOf = (dir) => { try { return JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).version || '?'; } catch (_) { return null; } };

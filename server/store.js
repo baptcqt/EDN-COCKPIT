@@ -332,7 +332,7 @@ function backup(reason = 'auto') {
 }
 
 function prune() {
-  const keep = Number(cache.settings?.backupKeep) || 50;
+  const keep = Math.max(5, Number(cache.settings?.backupKeep) || 50); // jamais moins de 5 sauvegardes, même avec un réglage erroné
   const all = listBackups();
   for (const b of all.slice(keep)) {
     fs.rmSync(path.join(BACKUP_DIR, b), { recursive: true, force: true });
@@ -355,7 +355,7 @@ function restore(backupName) {
 
 function startAutoBackup() {
   setInterval(() => {
-    const every = (Number(cache.settings?.backupEveryMinutes) || 30) * 60000;
+    const every = Math.max(5, Number(cache.settings?.backupEveryMinutes) || 30) * 60000;
     const last = listBackups()[0];
     const lastTime = last ? fs.statSync(path.join(BACKUP_DIR, last)).mtimeMs : 0;
     if (dirty && Date.now() - lastTime >= every) {

@@ -47,7 +47,7 @@ Détails : [connector/README.md](connector/README.md).
 
 ## Dépannage
 - Réglages › À propos et diagnostic affiche la version, les dossiers et le journal. **Préparer un rapport** produit un fichier texte de diagnostic, sans clé API ni contenu du carnet.
-- `depannage\Lancer-Cockpit.bat` démarre le serveur dans une console pour voir ses messages ; `cockpit.log` contient ceux du lancement en arrière-plan.
+- `depannage\Lancer-Cockpit.bat` démarre le serveur dans une console pour voir ses messages ; `cockpit.log` contient ceux du lancement en arrière-plan (ceux du lancement précédent sont dans `cockpit.prev.log`).
 
 ## Version zip (sans installateur)
 Nécessite Node.js 20 ou plus récent (LTS conseillée). Après extraction, `depannage\Installer-Application.bat` crée les raccourcis. Les données sont alors dans le dossier `data` du programme. `depannage\Arreter-Cockpit.bat` arrête le serveur.

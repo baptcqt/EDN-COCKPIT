@@ -12,6 +12,7 @@ const store = require('./store');
 const ai = require('./ai');
 const auto = require('./autoerrors');
 const update = require('./update');
+const settingsRules = require('./settings');
 
 const VERSION = (() => { try { return require('../package.json').version; } catch (_) { return '?'; } })();
 const STARTED_AT = new Date().toISOString();
@@ -137,12 +138,11 @@ function publicSettings() {
 
 function updateSettings(patch) {
   const cur = store.get('settings');
-  const next = { ...cur };
-  for (const [k, v] of Object.entries(patch || {})) {
-    if (['providers', 'dataDir', 'schemaVersion', 'apiKeys', 'errorRulesDefault', 'importToken', 'rev'].includes(k)) continue;
-    next[k] = v;
-  }
-  if (Array.isArray(patch.apiKeys)) {
+  const { clean, rejected } = settingsRules.sanitizePatch(patch);
+  const next = { ...cur, ...clean };
+  const ignored = rejected.filter((k) => !['providers', 'dataDir', 'schemaVersion', 'errorRulesDefault', 'importToken', 'rev'].includes(k));
+  if (ignored.length) store.note('Réglages ignorés (clé inconnue ou valeur invalide) : ' + ignored.join(', '));
+  if (Array.isArray(patch?.apiKeys)) {
     next.apiKeys = patch.apiKeys.map((k) => {
       const old = (cur.apiKeys || []).find((o) => o.id === k.id) || {};
       return {
@@ -537,12 +537,16 @@ async function api(req, res, url) {
         return send(res, 200, { models: await ai.listModels(k) });
       }
       if (p === '/api/ai/classify') {
+        const found = (store.get('errors').imports || []).find((b) => b.id === body.importId);
+        if (!found) return send(res, 404, { error: 'Import introuvable' });
+        const result = await ai.classify(settings, found);
+        // Relecture du fichier après l'appel IA : la page a pu enregistrer entre-temps
         const doc = store.get('errors');
         const batch = (doc.imports || []).find((b) => b.id === body.importId);
-        if (!batch) return send(res, 404, { error: 'Import introuvable' });
-        const result = await ai.classify(settings, batch);
+        if (!batch) return send(res, 404, { error: 'Import supprimé pendant l\'analyse' });
         batch.ai = { ...result, at: new Date().toISOString() };
         store.save('errors', doc);
+        bumpRev();
         return send(res, 200, batch.ai);
       }
     } catch (e) {
@@ -583,7 +587,10 @@ function serveStatic(req, res, url) {
       const zoom = z !== 100 && z >= 50 && z <= 200 ? ` style="zoom:${z / 100}"` : '';
       buf = Buffer.from(buf.toString('utf8').replace('data-theme="dark"', `data-theme="${theme}"${zoom}`));
     }
-    const extra = baseDir === PUBLIC_DIR ? {} : { 'Content-Security-Policy': 'sandbox', 'X-Content-Type-Options': 'nosniff' };
+    // Page principale : seuls les scripts du Cockpit peuvent s'exécuter (aucun script en ligne ni venu d'ailleurs)
+    const CSP_PAGE = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'";
+    const extra = baseDir !== PUBLIC_DIR ? { 'Content-Security-Policy': 'sandbox', 'X-Content-Type-Options': 'nosniff' }
+      : file.endsWith('index.html') ? { 'Content-Security-Policy': CSP_PAGE } : {};
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...extra });
     res.end(buf);
   });

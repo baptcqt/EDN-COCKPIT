@@ -1,5 +1,6 @@
 /data/
 cockpit.log
+cockpit.prev.log
 node_modules
 *.zip
 dist/
