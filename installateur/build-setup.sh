@@ -5,6 +5,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
 OUT="${1:-$ROOT/dist}"
+mkdir -p "$OUT" && OUT="$(cd "$OUT" && pwd)" # chemin absolu : makensis résout les chemins relatifs depuis installateur/
 NODE_VERSION="${NODE_VERSION:-v26.15.0}"
 VERSION="$(node -p "require('$ROOT/package.json').version")"
 WORK="$(mktemp -d)"
