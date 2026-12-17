@@ -13,10 +13,12 @@ body {
   overflow-x: hidden;
 }
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.blob { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
-.b1 { width: 60vw; height: 60vw; left: -15vw; top: -25vw; background: var(--bg-blob-1); }
-.b2 { width: 50vw; height: 50vw; right: -15vw; top: 10vh; background: var(--bg-blob-2); }
-.b3 { width: 45vw; height: 45vw; left: 25vw; bottom: -30vw; background: var(--bg-blob-3); }
+.blob { position: absolute; border-radius: 50%; }
+/* Halo flou dessiné par un dégradé radial : même rendu doux qu'un filter: blur(90px), sans le calcul de flou
+   sur trois grandes surfaces (très coûteux pour le GPU sur un écran haute densité). */
+.b1 { width: 60vw; height: 60vw; left: -15vw; top: -25vw; background: radial-gradient(closest-side, var(--bg-blob-1), transparent); }
+.b2 { width: 50vw; height: 50vw; right: -15vw; top: 10vh; background: radial-gradient(closest-side, var(--bg-blob-2), transparent); }
+.b3 { width: 45vw; height: 45vw; left: 25vw; bottom: -30vw; background: radial-gradient(closest-side, var(--bg-blob-3), transparent); }
 
 .glass {
   background: var(--glass);
@@ -108,6 +110,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 
 @keyframes fade { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(6px); } }
+/* Fenêtre du Cockpit en arrière-plan : les animations en boucle (halo, voyant du timer) se mettent en pause */
+.app-blurred *, .app-blurred *::before, .app-blurred *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 .stars:focus-visible, .stars:focus { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 4px; border-radius: 8px; }
 a.btn { text-decoration: none; color: inherit; display: inline-block; }
