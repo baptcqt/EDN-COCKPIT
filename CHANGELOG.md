@@ -7,6 +7,10 @@
 - Recherche du carnet : le carnet est reconstruit après une courte pause de frappe, et non à chaque touche.
 - Les animations en boucle (halo de la tâche active, voyant du timer) se mettent en pause quand la fenêtre du Cockpit n'est pas au premier plan.
 
+### Raccourci
+- Plusieurs clics rapprochés sur le raccourci n'ouvrent qu'une seule fenêtre.
+- Si une fenêtre du Cockpit est déjà ouverte (même réduite), le raccourci la remet au premier plan au lieu d'en ouvrir une autre.
+
 ## 0.5.3
 ### Corrigé
 - Création automatique des erreurs : les grosses sessions dépassaient le délai de réponse de l'IA. Seules les questions ratées (ou au score inconnu) sont maintenant envoyées à l'IA, et le délai passe de 90 s à 5 min. Une session entièrement réussie ne fait plus d'appel à l'IA.
