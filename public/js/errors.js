@@ -538,7 +538,9 @@ export const pendingImportList = pendingImports;
 export function initErrors() {
   const old = errs().filter((e) => e.source === 'EDN');
   if (old.length) { old.forEach((e) => (e.source = 'EDNi')); saveErrors(); }
-  ['#er-search', '#er-item'].forEach((s) => ($(s).oninput = renderErrors));
+  // Recherche : le carnet entier est reconstruit à chaque rendu, on attend donc une courte pause de frappe
+  let typing = null;
+  ['#er-search', '#er-item'].forEach((s) => ($(s).oninput = () => { clearTimeout(typing); typing = setTimeout(renderErrors, 200); }));
   ['#er-matiere', '#er-statut', '#er-sort'].forEach((s) => ($(s).onchange = renderErrors));
   $('#er-all').onchange = (e) => { filteredErrors().forEach((x) => (e.target.checked ? selected.add(x.id) : selected.delete(x.id))); renderErrors(); };
   $('#er-batch-edit').onclick = batchEdit;

@@ -216,16 +216,17 @@ function notify(title, body) {
   if (Notification.permission === 'granted') new Notification(title, { body, silent: true });
 }
 
+// Appelé 4 fois par seconde : on n'écrit dans la page que ce qui a changé, sinon chaque appel
+// relance un recalcul des styles et de la mise en page de toute la vue (coûteux sur un carnet chargé).
+const setIf = (el, key, v) => { if (el && el[key] !== v) el[key] = v; };
 function paint() {
   const ms = liveMs();
   const text = fmtDuration(ms, { seconds: true });
-  const mini = $('#mini-timer');
-  $('#mini-timer-text').textContent = text;
-  mini.className = 'mini-timer' + (T.running ? (T.phase === 'rest' ? ' rest running' : ' running') : T.phaseElapsed || T.freeMs ? ' paused' : '');
-  const disp = $('#timer-display');
-  if (disp) disp.textContent = text;
+  setIf($('#mini-timer-text'), 'textContent', text);
+  setIf($('#mini-timer'), 'className', 'mini-timer' + (T.running ? (T.phase === 'rest' ? ' rest running' : ' running') : T.phaseElapsed || T.freeMs ? ' paused' : ''));
+  setIf($('#timer-display'), 'textContent', text);
   const bar = $('#timer-bar');
-  if (bar) bar.style.width = T.mode === 'minuteur' ? `${Math.min(100, ((T.phaseElapsed + seg()) / phaseDuration()) * 100)}%` : '0%';
+  if (bar) setIf(bar.style, 'width', T.mode === 'minuteur' ? `${Math.min(100, ((T.phaseElapsed + seg()) / phaseDuration()) * 100)}%` : '0%');
 }
 
 export function renderTimer() {
