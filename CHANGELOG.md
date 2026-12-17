@@ -6,6 +6,15 @@
 - Le timer n'écrit plus dans la page 4 fois par seconde au repos, seulement quand l'affichage change.
 - Recherche du carnet : le carnet est reconstruit après une courte pause de frappe, et non à chaque touche.
 - Les animations en boucle (halo de la tâche active, voyant du timer) se mettent en pause quand la fenêtre du Cockpit est réduite ou masquée. Elles continuent quand le Cockpit reste visible sans avoir le focus (double écran).
+- Plus aucun flou d'arrière-plan : les tuiles passent en « faux verre » (teinte translucide, reflet, liseré clair). Le flou était recalculé à chaque image tant que le halo ou le voyant bougeaient, d'où la chauffe du GPU.
+
+### Interface
+- La barre du haut reste visible en haut de l'écran sur toutes les pages ; dans Réglages, la barre des sections s'empile juste en dessous.
+- Piste de progression : formes opaques, la ligne ne transparaît plus à travers.
+- Barre de défilement fine et discrète, absente quand la page tient à l'écran.
+- Listes déroulantes ouvertes aux couleurs de l'application (navigateurs récents).
+- Thème clair : champs de formulaire plus contrastés.
+- Bulle de l'assistant masquée.
 
 ### Raccourci
 - Plusieurs clics rapprochés sur le raccourci n'ouvrent qu'une seule fenêtre.
