@@ -5,7 +5,7 @@
 - Moins de travail pour le GPU et le processeur : plus de flou d'arrière-plan sur chaque fiche du carnet, halos du fond dessinés par dégradé au lieu d'un flou, fiches hors écran ni mises en page ni dessinées.
 - Le timer n'écrit plus dans la page 4 fois par seconde au repos, seulement quand l'affichage change.
 - Recherche du carnet : le carnet est reconstruit après une courte pause de frappe, et non à chaque touche.
-- Les animations en boucle (halo de la tâche active, voyant du timer) se mettent en pause quand la fenêtre du Cockpit n'est pas au premier plan.
+- Les animations en boucle (halo de la tâche active, voyant du timer) se mettent en pause quand la fenêtre du Cockpit est réduite ou masquée. Elles continuent quand le Cockpit reste visible sans avoir le focus (double écran).
 
 ### Raccourci
 - Plusieurs clics rapprochés sur le raccourci n'ouvrent qu'une seule fenêtre.

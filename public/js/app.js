@@ -123,11 +123,11 @@ function loadDemo() {
 window.cockpit = { goto, addItem, editTasks, loadDemo, toggleTheme, toggleSound };
 
 function bindUi() {
-  // Fenêtre en arrière-plan : pause des animations en boucle (moins de travail GPU pendant les autres tâches)
-  const syncFocus = () => document.documentElement.classList.toggle('app-blurred', !document.hasFocus());
-  window.addEventListener('focus', syncFocus);
-  window.addEventListener('blur', syncFocus);
-  syncFocus();
+  // Fenêtre réduite ou masquée : pause des animations en boucle (moins de travail GPU).
+  // Pas sur une simple perte de focus : en double écran, le Cockpit reste visible pendant qu'on travaille ailleurs.
+  const syncVisibility = () => document.documentElement.classList.toggle('app-hidden', document.hidden);
+  document.addEventListener('visibilitychange', syncVisibility);
+  syncVisibility();
   $$('.pill').forEach((p) => (p.onclick = () => goto(p.dataset.view)));
   $$('#prog-mode .seg-btn').forEach((b) => (b.onclick = () => setProgMode(b.dataset.mode)));
   $('#focus-mat').onchange = (e) => setFocusMat(e.target.value);

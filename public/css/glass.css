@@ -110,8 +110,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 
 @keyframes fade { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(6px); } }
-/* Fenêtre du Cockpit en arrière-plan : les animations en boucle (halo, voyant du timer) se mettent en pause */
-.app-blurred *, .app-blurred *::before, .app-blurred *::after { animation-play-state: paused !important; }
+/* Fenêtre du Cockpit réduite ou masquée : les animations en boucle (halo, voyant du timer) se mettent en pause */
+.app-hidden *, .app-hidden *::before, .app-hidden *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 .stars:focus-visible, .stars:focus { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 4px; border-radius: 8px; }
 a.btn { text-decoration: none; color: inherit; display: inline-block; }
