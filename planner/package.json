@@ -11,6 +11,7 @@
     "tutos": "node scripts/tutos/record.mjs"
   },
   "dependencies": {
+    "@fontsource/opendyslexic": "^5.3.1",
     "date-fns": "^4.4.0",
     "dexie": "^4.4.7",
     "framer-motion": "^14.14.0",

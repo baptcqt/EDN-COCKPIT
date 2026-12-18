@@ -21,6 +21,12 @@ export interface FocusStatus {
   phase?: string;
 }
 
+let vieShown = true;
+/** Vrai quand PlannerOS est réellement à l'écran (fenêtre visible et espace Vie affiché dans le Cockpit) */
+export function plannerOnScreen() {
+  return document.visibilityState === 'visible' && (!embedded || vieShown);
+}
+
 let lastFocus = '';
 /** Minuteur Focus : état affiché en haut à droite du Cockpit (les deux minuteurs sont indépendants) */
 export function publishFocus(status: FocusStatus) {
@@ -47,6 +53,7 @@ export function initDesktopBridge() {
     if (e.origin !== window.location.origin || e.source !== window.parent) return;
     const m = e.data || {};
     if (m.type === 'planner:open-settings') useAppStore.getState().setActiveTab('settings');
+    if (m.type === 'cockpit:shown') vieShown = !!m.vie;
     // Onglets de PlannerOS affichés dans la barre commune du Cockpit
     if (m.type === 'planner:tab' && TABS.includes(m.tab)) useAppStore.getState().setActiveTab(m.tab);
     if (m.type === 'planner:new') quickAdd();

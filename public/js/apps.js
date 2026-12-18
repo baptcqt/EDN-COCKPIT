@@ -16,6 +16,7 @@ function ensureFrame() {
   frame.id = 'planner-frame';
   frame.title = 'PlannerOS';
   frame.src = '/planner/';
+  frame.addEventListener('load', () => frame.contentWindow?.postMessage({ type: 'cockpit:shown', vie: app === 'vie' }, location.origin));
   $('#planner-host').append(frame);
 }
 
@@ -33,6 +34,8 @@ export function setApp(next) {
   $('#vie-pills').hidden = app !== 'vie';
   $('#vie-new').hidden = app !== 'vie';
   if (app === 'vie') frame.focus();
+  // PlannerOS sait s'il est à l'écran : sinon ses rappels passent en notification Windows
+  frame?.contentWindow?.postMessage({ type: 'cockpit:shown', vie: app === 'vie' }, location.origin);
   paintTimers();
 }
 

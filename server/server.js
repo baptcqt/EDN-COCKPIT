@@ -392,6 +392,32 @@ function restoreExport(data) {
 }
 
 // --- Routes ---------------------------------------------------------------
+// ---------- PlannerOS (version bureau) ----------
+// Calendriers .ics (iCloud, Google…) lus par le Cockpit pour contourner le CORS, comme le fait
+// le service en ligne de PlannerOS. Les autres services (synchro, Hevy, Garmin) arrivent ensuite.
+const ICS_MAX = 5_000_000;
+async function plannerApi(req, res, url) {
+  if (url.pathname === '/planner-api/ics-proxy' && req.method === 'GET') {
+    let target;
+    try { target = new URL(String(url.searchParams.get('url') || '').trim().replace(/^webcal:\/\//i, 'https://')); }
+    catch { return send(res, 400, { error: 'URL invalide' }); }
+    if (target.protocol !== 'https:' && target.protocol !== 'http:') return send(res, 400, { error: 'Protocole non supporté' });
+    // Pas d'accès au réseau local depuis ce relais
+    if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.|\[?::1\]?$|\[?f[cd])/i.test(target.hostname)) return send(res, 400, { error: 'Adresse non autorisée' });
+    let up;
+    try {
+      up = await fetch(target, { headers: { 'User-Agent': 'PlannerOS/1.0 CalendarSync', Accept: 'text/calendar, text/plain, */*' }, redirect: 'follow', signal: AbortSignal.timeout(10_000) });
+    } catch { return send(res, 502, { error: 'Calendrier injoignable' }); }
+    if (!up.ok) return send(res, 502, { error: `Erreur distante ${up.status}` });
+    const body = await up.text();
+    if (body.length > ICS_MAX) return send(res, 413, { error: 'Calendrier trop volumineux' });
+    if (!body.includes('BEGIN:VCALENDAR')) return send(res, 422, { error: "Ce lien n'est pas un calendrier .ics" });
+    res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(body);
+  }
+  send(res, 503, { error: 'Service en ligne de PlannerOS pas encore branché sur la version bureau' });
+}
+
 async function api(req, res, url) {
   const p = url.pathname;
   const m = req.method;
@@ -617,7 +643,10 @@ function serveStatic(req, res, url) {
     // Page principale : seuls les scripts du Cockpit peuvent s'exécuter (aucun script en ligne ni venu d'ailleurs)
     const CSP_PAGE = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'";
     const extra = baseDir !== PUBLIC_DIR ? { 'Content-Security-Policy': 'sandbox', 'X-Content-Type-Options': 'nosniff' }
-      : file.endsWith('index.html') ? { 'Content-Security-Policy': CSP_PAGE } : {};
+      // PlannerOS : son assistant IA appelle directement OpenAI ou Gemini avec la clé de l'utilisateur
+      : file.endsWith('index.html') ? { 'Content-Security-Policy': file.startsWith(path.join(PUBLIC_DIR, 'planner') + path.sep)
+        ? CSP_PAGE + "; connect-src 'self' https://api.openai.com https://generativelanguage.googleapis.com; media-src 'self' blob:"
+        : CSP_PAGE } : {};
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...extra });
     res.end(buf);
   });
@@ -644,8 +673,7 @@ function start() {
     if (url.pathname !== '/api/bye' && url.pathname !== '/api/ping') lastHit = Date.now();
     try {
       if (url.pathname.startsWith('/api/')) await api(req, res, url);
-      // Services en ligne de PlannerOS (synchro, sport, budget, calendriers) : branchés dans une étape suivante
-      else if (url.pathname.startsWith('/planner-api/')) send(res, 503, { error: 'Service en ligne de PlannerOS pas encore branché sur la version bureau' });
+      else if (url.pathname.startsWith('/planner-api/')) await plannerApi(req, res, url);
       else serveStatic(req, res, url);
     } catch (e) {
       store.note('Erreur ' + req.method + ' ' + url.pathname + ' : ' + e.message);

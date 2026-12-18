@@ -9,6 +9,8 @@ import { useAppStore } from '@/store/useAppStore';
 import { computeReminders, type Reminder } from '@/lib/reminders';
 import { playNotificationSound } from '@/lib/audio';
 import { syncPushReminders } from '@/lib/push';
+import { plannerOnScreen } from '@/lib/desktopBridge';
+import { isEmbedded } from '@/lib/embedded';
 
 const FIRED_KEY = 'planneros.firedReminders';
 const CHECK_INTERVAL_MS = 15_000;
@@ -44,7 +46,7 @@ async function showSystemNotification(reminder: Reminder): Promise<void> {
     data: { url: '/' },
   };
   try {
-    const registration = await navigator.serviceWorker?.getRegistration();
+    const registration = isEmbedded ? undefined : await navigator.serviceWorker?.getRegistration();
     if (registration) {
       await registration.showNotification(reminder.title, options);
       return;
@@ -73,7 +75,7 @@ export function ReminderCenter() {
   // Push : renvoie les rappels au serveur après chaque modification des tâches
   // (avec un délai pour regrouper les modifications) et au retour sur l'app.
   useEffect(() => {
-    if (!settings.pushEnabled) return;
+    if (!settings.pushEnabled || isEmbedded) return;
     const options = { overdueRemindersEnabled, morningPlanEnabled, morningPlanTime, rescheduleReminderTime, trainConfirmReminderEnabled };
     const sync = () => void syncPushReminders(tasks, options).catch(() => undefined);
     const timer = window.setTimeout(sync, 2000);
@@ -106,14 +108,16 @@ export function ReminderCenter() {
       for (const r of fresh) fired[r.id] = r.fireAt;
       saveFired(fired);
 
-      if (document.visibilityState === 'visible') {
+      // Version bureau : si le Cockpit montre la Révision, le rappel part aussi en notification Windows
+      if (isEmbedded && !plannerOnScreen()) for (const r of fresh) void showSystemNotification(r);
+      if (plannerOnScreen() || (isEmbedded && document.visibilityState === 'visible')) {
         setToasts(prev => [...prev.filter(t => !fresh.some(f => f.id === t.id)), ...fresh]);
         if (settings.soundEnabled) playNotificationSound(settings.soundPreset);
         if (settings.hapticsEnabled && 'vibrate' in navigator) navigator.vibrate([80, 60, 80]);
         for (const r of fresh) {
           window.setTimeout(() => dismiss(r.id), TOAST_DURATION_MS);
         }
-      } else {
+      } else if (!isEmbedded) {
         for (const r of fresh) void showSystemNotification(r);
       }
     };

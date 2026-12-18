@@ -22,6 +22,9 @@ import { getCyclePhase, toLocalDateStr, generateId, getTasksForDate } from '@/li
 import { guessIcon, guessColor } from '@/lib/nlp';
 import { PresentationPreview } from './PresentationPreview';
 import { PushSettingsCard } from './PushSettingsCard';
+import { DesktopNotifCard } from './DesktopNotifCard';
+import { useWide } from '@/hooks/useWide';
+import { isEmbedded } from '@/lib/embedded';
 import { SyncSettingsCard } from './SyncSettingsCard';
 import { CalendarFeedCard } from './CalendarFeedCard';
 import { HevyCard } from './HevyCard';
@@ -153,6 +156,7 @@ export function SettingsScreen() {
 
   const { vibrateLight, vibrateSuccess, vibrateError } = useHaptics();
   const [subPage, setSubPage] = useState<SubPage>(null);
+  const wide = useWide(1000);
   const [budgetSheet, setBudgetSheet] = useState<BudgetSettingsWhich>(null);
   const { budgetSyncing, budgetSyncError } = useBudgetStore(useShallow(s => ({ budgetSyncing: s.syncing, budgetSyncError: s.syncError })));
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -347,24 +351,7 @@ export function SettingsScreen() {
     </div>
   );
 
-  return (
-    <div className="flex h-full flex-col relative" style={{ backgroundColor: 'var(--bg-app)' }}>
-      {/* Notification toast */}
-      <AnimatePresence>
-        {statusMsg && (
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            className="fixed top-safe left-4 right-4 z-50 mx-auto max-w-md rounded-2xl px-4 py-3 text-sm font-medium text-white shadow-xl"
-            style={{ backgroundColor: settings.accentColor }}
-          >
-            {statusMsg}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {subPage === null ? (
+  const listPane = (
         <>
           <div className="flex-shrink-0 px-4 pt-safe pt-3 pb-3 text-center">
             <h1 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -527,7 +514,8 @@ export function SettingsScreen() {
             </section>
           </div>
         </>
-      ) : (
+  );
+  const subPane = (
         <div className="flex h-full flex-col">
           {/* === SOUS-PAGE : SYNCHRONISATION === */}
           {subPage === 'sync' && (
@@ -575,7 +563,7 @@ export function SettingsScreen() {
             <>
               {renderSubHeader('Notifications et rappels')}
               <div className="flex-1 overflow-y-auto px-4 pb-32 space-y-4">
-                <PushSettingsCard onStatus={flashStatus} />
+                {isEmbedded ? <DesktopNotifCard onStatus={flashStatus} /> : <PushSettingsCard onStatus={flashStatus} />}
 
                 <div className="rounded-2xl p-4 space-y-3" style={{ backgroundColor: 'var(--bg-card)' }}>
                   <h4 className="text-xs font-semibold uppercase" style={{ color: 'var(--text-secondary)' }}>
@@ -1424,7 +1412,36 @@ export function SettingsScreen() {
             </>
           )}
         </div>
-      )}
+  );
+
+  return (
+    <div className="flex h-full flex-col relative" style={{ backgroundColor: 'var(--bg-app)' }}>
+      {/* Notification toast */}
+      <AnimatePresence>
+        {statusMsg && (
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            className="fixed top-safe left-4 right-4 z-50 mx-auto max-w-md rounded-2xl px-4 py-3 text-sm font-medium text-white shadow-xl"
+            style={{ backgroundColor: settings.accentColor }}
+          >
+            {statusMsg}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {wide ? (
+        // Version bureau : la liste à gauche, le réglage choisi à droite
+        <div className="grid min-h-0 flex-1 grid-cols-[400px_minmax(0,1fr)] gap-4">
+          <div className="flex min-h-0 flex-col">{listPane}</div>
+          <div className="flex min-h-0 flex-col overflow-hidden rounded-3xl" style={{ boxShadow: 'inset 0 0 0 1px var(--border-subtle)' }}>
+            {subPage === null
+              ? <p className="m-auto text-[15px]" style={{ color: 'var(--text-secondary)' }}>Choisis un réglage dans la liste.</p>
+              : subPane}
+          </div>
+        </div>
+      ) : subPage === null ? listPane : subPane}
       <BudgetSettingsHost which={budgetSheet} onClose={() => setBudgetSheet(null)} />
     </div>
   );
