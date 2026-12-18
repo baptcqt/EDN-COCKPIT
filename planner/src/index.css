@@ -118,3 +118,23 @@ html.app-hidden *::after {
   border-radius: 24px !important;
   box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
 }
+
+/* Multitâche (fenêtre large) : le panneau devient une tuile façon Cockpit, à droite, sur 1/4 de la place ;
+   le reste de l'app se décale à gauche et reste utilisable (pas de voile). */
+@media (min-width: 1000px) {
+  :root { --dock-w: clamp(340px, 25vw, 460px); }
+  html.dock-open .app-shell {
+    right: calc(var(--dock-w) + 24px) !important;
+    width: auto !important;
+  }
+  .app-shell { transition: right .22s ease; }
+  html.dock-open .desk-veil { background: transparent !important; pointer-events: none !important; }
+  html.dock-open .desk-sheet {
+    top: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    width: var(--dock-w) !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 0 0 1px var(--border-subtle) !important;
+  }
+}

@@ -30,7 +30,17 @@ export function publishFocus(status: FocusStatus) {
   post({ type: 'planner:focus', focus: status });
 }
 
+/** Multitâche : quand un panneau (tâche, ajout, détail…) est ouvert, il se range en tuile à droite
+ *  et pousse le contenu au lieu de le recouvrir (classe dock-open, voir index.css). */
+function watchDock() {
+  const root = document.documentElement;
+  const sync = () => root.classList.toggle('dock-open', !!document.querySelector('.desk-sheet'));
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  sync();
+}
+
 export function initDesktopBridge() {
+  watchDock();
   if (!embedded) return;
   // Bouton Réglages du Cockpit, quand PlannerOS est affiché : ouvre les réglages de PlannerOS
   window.addEventListener('message', (e) => {

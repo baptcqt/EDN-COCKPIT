@@ -191,7 +191,7 @@ export function App() {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 w-full mx-auto max-w-[1200px] overflow-hidden flex flex-col"
+      className="app-shell fixed top-0 left-0 right-0 w-full mx-auto max-w-[1200px] overflow-hidden flex flex-col"
       style={{ backgroundColor: 'var(--bg-app)', height: '100%' }}
     >
       <main className="flex-1 h-full overflow-hidden">
