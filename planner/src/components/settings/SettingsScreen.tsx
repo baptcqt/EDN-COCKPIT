@@ -23,6 +23,7 @@ import { guessIcon, guessColor } from '@/lib/nlp';
 import { PresentationPreview } from './PresentationPreview';
 import { PushSettingsCard } from './PushSettingsCard';
 import { DesktopNotifCard } from './DesktopNotifCard';
+import { DesktopLinkCard } from './DesktopLinkCard';
 import { useWide } from '@/hooks/useWide';
 import { isEmbedded } from '@/lib/embedded';
 import { SyncSettingsCard } from './SyncSettingsCard';
@@ -528,6 +529,7 @@ export function SettingsScreen() {
                   </p>
                 </div>
 
+                {isEmbedded && <DesktopLinkCard onStatus={flashStatus} />}
                 <SyncSettingsCard onStatus={flashStatus} />
 
                 <input ref={jsonInputRef} type="file" accept=".json" onChange={handleImportJSON} className="hidden" />

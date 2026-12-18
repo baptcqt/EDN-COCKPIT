@@ -1,6 +1,7 @@
 // Synchro des tâches entre appareils via un code secret partagé (/api/sync).
 // Chaque tâche porte updatedAt ; les suppressions laissent une trace (table
 // deletions). Le serveur garde la version la plus récente de chaque tâche.
+import { backupBeforeSync } from '@/lib/desktopBackup';
 import { db } from './db';
 import type { TaskItem } from '@/types';
 
@@ -104,6 +105,7 @@ async function runSync(code: string): Promise<SyncResult> {
       .map(d => ({ id: d.id, updatedAt: d.deletedAt, task: null })),
   ];
 
+  await backupBeforeSync(); // version bureau : copie locale avant l'échange
   const res = await fetch('/planner-api/sync', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

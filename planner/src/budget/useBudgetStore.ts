@@ -1,5 +1,6 @@
 // Données du Budget : enregistrées sur l'appareil et synchronisées avec le code de synchro.
 // Chaque élément (mouvement, catégories, cartes…) porte sa date de modification : la plus récente gagne.
+import { backupBeforeSync } from '@/lib/desktopBackup';
 import { primeKeyboard } from '@/lib/keyboard';
 import { create } from 'zustand';
 import { generateId } from '@/lib/dateUtils';
@@ -111,6 +112,7 @@ export const useBudgetStore = create<BudgetState>((set, get) => ({
     const sent = get().dirty;
     const changes = Object.fromEntries(sent.map(k => [k, get().items[k]]).filter(([, v]) => v));
     try {
+      await backupBeforeSync(); // version bureau : copie locale avant l'échange
       const res = await fetch('/planner-api/budget/sync', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

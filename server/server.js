@@ -394,7 +394,8 @@ function restoreExport(data) {
 // --- Routes ---------------------------------------------------------------
 // ---------- PlannerOS (version bureau) ----------
 // Calendriers .ics (iCloud, Google…) lus par le Cockpit pour contourner le CORS, comme le fait
-// le service en ligne de PlannerOS. Les autres services (synchro, Hevy, Garmin) arrivent ensuite.
+// le service en ligne de PlannerOS. Les autres services (synchro, Hevy, Garmin) passent par le
+// service en ligne de l'app iPhone, seulement si l'utilisateur a activé le lien.
 const ICS_MAX = 5_000_000;
 async function plannerApi(req, res, url) {
   if (url.pathname === '/planner-api/ics-proxy' && req.method === 'GET') {
@@ -415,7 +416,63 @@ async function plannerApi(req, res, url) {
     res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
     return res.end(body);
   }
-  send(res, 503, { error: 'Service en ligne de PlannerOS pas encore branché sur la version bureau' });
+  // Réglage du lien avec le service en ligne (celui de l'app iPhone) : coupé par défaut
+  if (url.pathname === '/planner-api/_link') {
+    if (req.method === 'GET') return send(res, 200, plannerLink());
+    if (req.method === 'POST') {
+      if (!plannerSameOrigin(req)) return send(res, 403, { error: 'Origine refusée' });
+      const body = await readBody(req, 4096);
+      const cur = plannerLink();
+      const next = { on: typeof body.on === 'boolean' ? body.on : cur.on, url: cur.url };
+      if (typeof body.url === 'string' && /^https:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(body.url.trim())) next.url = body.url.trim().replace(/\/$/, '');
+      fs.writeFileSync(PLANNER_LINK_FILE, JSON.stringify(next, null, 2));
+      store.note(`PlannerOS : lien avec le service en ligne ${next.on ? 'activé' : 'coupé'} (${next.url})`);
+      return send(res, 200, next);
+    }
+  }
+  // Sauvegarde locale des données de PlannerOS (avant chaque synchro et une fois par jour)
+  if (url.pathname === '/planner-api/_backup' && req.method === 'POST') {
+    if (!plannerSameOrigin(req)) return send(res, 403, { error: 'Origine refusée' });
+    const raw = await readRaw(req, 60 * 1024 * 1024);
+    try { JSON.parse(raw.toString('utf8')); } catch { return send(res, 400, { error: 'JSON invalide' }); }
+    const why = String(url.searchParams.get('why') || 'auto').replace(/[^a-z-]/gi, '').slice(0, 30) || 'auto';
+    fs.mkdirSync(PLANNER_BACKUP_DIR, { recursive: true });
+    const name = `planner-${new Date().toISOString().replace(/[:.]/g, '-')}-${why}.json`;
+    fs.writeFileSync(path.join(PLANNER_BACKUP_DIR, name), raw);
+    const files = fs.readdirSync(PLANNER_BACKUP_DIR).filter((f) => f.endsWith('.json')).sort();
+    for (const f of files.slice(0, Math.max(0, files.length - PLANNER_BACKUP_KEEP))) fs.rmSync(path.join(PLANNER_BACKUP_DIR, f), { force: true });
+    return send(res, 200, { ok: true, name });
+  }
+  // Tout le reste (synchro des tâches, budget, Hevy, Garmin) part vers le service en ligne, s'il est activé
+  const link = plannerLink();
+  if (!link.on) return send(res, 503, { error: "Synchro avec l'iPhone désactivée : active-la dans Réglages › Sauvegarde et synchro" });
+  if (!plannerSameOrigin(req)) return send(res, 403, { error: 'Origine refusée' });
+  if (req.method !== 'GET' && req.method !== 'POST') return send(res, 405, { error: 'Méthode refusée' });
+  const target = link.url + '/api/' + url.pathname.slice('/planner-api/'.length) + url.search;
+  const body = req.method === 'POST' ? await readRaw(req, 20 * 1024 * 1024) : undefined;
+  let up;
+  try {
+    up = await fetch(target, { method: req.method, headers: { 'Content-Type': req.headers['content-type'] || 'application/json' }, body, signal: AbortSignal.timeout(30_000) });
+  } catch { return send(res, 502, { error: 'Service en ligne injoignable (connexion internet ?)' }); }
+  const text = await up.text();
+  res.writeHead(up.status, { 'Content-Type': up.headers.get('content-type') || 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.end(text);
+}
+
+const PLANNER_LINK_FILE = path.join(store.DATA_DIR, 'planner-link.json');
+const PLANNER_BACKUP_DIR = path.join(store.DATA_DIR, 'planner-backups');
+const PLANNER_BACKUP_KEEP = 30;
+const PLANNER_DEFAULT_URL = 'https://planner-os-zeta.vercel.app';
+function plannerLink() {
+  try {
+    const j = JSON.parse(fs.readFileSync(PLANNER_LINK_FILE, 'utf8'));
+    return { on: j.on === true, url: typeof j.url === 'string' && j.url ? j.url : PLANNER_DEFAULT_URL };
+  } catch { return { on: false, url: PLANNER_DEFAULT_URL }; }
+}
+// Écritures acceptées seulement depuis les pages du Cockpit (pas depuis un autre site)
+function plannerSameOrigin(req) {
+  const o = req.headers.origin;
+  return !o || o === `http://${req.headers.host}`;
 }
 
 async function api(req, res, url) {

@@ -4,6 +4,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { isEmbedded } from '@/lib/embedded';
 import { quickAdd } from '@/lib/quickAdd';
 import { escapeOpen } from '@/hooks/useEscape';
+import { startDailyBackup } from '@/lib/desktopBackup';
 import type { TabId } from '@/types';
 
 const embedded = isEmbedded;
@@ -48,6 +49,7 @@ function watchDock() {
 export function initDesktopBridge() {
   watchDock();
   if (!embedded) return;
+  startDailyBackup();
   // Bouton Réglages du Cockpit, quand PlannerOS est affiché : ouvre les réglages de PlannerOS
   window.addEventListener('message', (e) => {
     if (e.origin !== window.location.origin || e.source !== window.parent) return;

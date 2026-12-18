@@ -2,6 +2,7 @@
 // - cfg:feeds : abonnements aux calendriers .ics (iCloud, Google…)
 // - ev:<id>   : choix sur un événement importé (masqué, icône, fait, TGV Max confirmé)
 // Chaque élément porte sa date de modification : la plus récente gagne (comme le Budget).
+import { backupBeforeSync } from '@/lib/desktopBackup';
 import { create } from 'zustand';
 import type { CalendarFeed } from '@/types';
 
@@ -76,6 +77,7 @@ export const usePrefs = create<PrefsState>((set, get) => ({
     const sent = get().dirty;
     const changes = Object.fromEntries(sent.map(k => [k, get().items[k]]).filter(([, v]) => v));
     try {
+      await backupBeforeSync(); // version bureau : copie locale avant l'échange
       const res = await fetch('/planner-api/budget/sync', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, changes, scope: 'prefs' }),
       });
