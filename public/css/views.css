@@ -548,8 +548,10 @@ details.more > .form-grid { margin-top: 10px; }
 .app-switch .seg-btn[data-app="vie"].active { background: var(--vie); color: #fff; }
 body[data-app="vie"] { overflow: hidden; }
 body[data-app="vie"] main,
-body[data-app="vie"] .topbar .pills { display: none; }
-body[data-app="vie"] .topbar .app-switch { margin-right: auto; }
+body[data-app="vie"] .topbar .pills:not(.vie-pills) { display: none; }
+.vie-pills[hidden], .vie-new[hidden] { display: none; }
+body[data-app="vie"] .vie-pills .pill.active { background: var(--vie); color: #fff; }
+.vie-new { background: var(--vie); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
 .planner-host { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--topbar-bottom, 70px) + 8px); z-index: 5; background: #000; }
 .planner-host[hidden] { display: none; }
 .planner-host iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }

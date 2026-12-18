@@ -1,8 +1,13 @@
 // Version bureau : PlannerOS s'affiche dans le Cockpit EDN (même origine, 127.0.0.1).
 // Ce pont lui transmet la bascule clavier Ctrl+1 / Ctrl+2 et la couleur de l'espace Vie.
 import { useAppStore } from '@/store/useAppStore';
+import { isEmbedded } from '@/lib/embedded';
+import { quickAdd } from '@/lib/quickAdd';
+import { escapeOpen } from '@/hooks/useEscape';
+import type { TabId } from '@/types';
 
-const embedded = window.parent !== window;
+const embedded = isEmbedded;
+const TABS: TabId[] = ['inbox', 'agenda', 'sport', 'budget', 'ai', 'settings'];
 
 function post(message: Record<string, unknown>) {
   if (embedded) window.parent.postMessage(message, window.location.origin);
@@ -30,7 +35,11 @@ export function initDesktopBridge() {
   // Bouton Réglages du Cockpit, quand PlannerOS est affiché : ouvre les réglages de PlannerOS
   window.addEventListener('message', (e) => {
     if (e.origin !== window.location.origin || e.source !== window.parent) return;
-    if (e.data?.type === 'planner:open-settings') useAppStore.getState().setActiveTab('settings');
+    const m = e.data || {};
+    if (m.type === 'planner:open-settings') useAppStore.getState().setActiveTab('settings');
+    // Onglets de PlannerOS affichés dans la barre commune du Cockpit
+    if (m.type === 'planner:tab' && TABS.includes(m.tab)) useAppStore.getState().setActiveTab(m.tab);
+    if (m.type === 'planner:new') quickAdd();
   });
   document.addEventListener('keydown', (e) => {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
@@ -39,6 +48,26 @@ export function initDesktopBridge() {
       post({ type: 'cockpit:app', app: e.key === '1' ? 'revision' : 'vie' });
     }
   });
+  // Touche N : nouvelle tâche (ou dépense, ou activité selon l'onglet), hors saisie et hors fenêtre ouverte
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() !== 'n' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target as HTMLElement | null;
+    if (t?.closest('input, textarea, select, [contenteditable="true"]') || escapeOpen()) return;
+    if (useAppStore.getState().taskModalOpen) return;
+    e.preventDefault();
+    quickAdd();
+  });
+  // Onglet affiché : la barre commune le met en avant
+  let lastTab = '';
+  const sendTab = () => {
+    const { activeTab, settings } = useAppStore.getState();
+    const key = activeTab + (settings.labsEnabled ? '+ia' : '');
+    if (key === lastTab) return;
+    lastTab = key;
+    post({ type: 'planner:tabs', active: activeTab, ai: !!settings.labsEnabled });
+  };
+  sendTab();
+  useAppStore.subscribe(sendTab);
   let lastAccent = '';
   const sendAccent = () => {
     const color = useAppStore.getState().settings.accentColor;

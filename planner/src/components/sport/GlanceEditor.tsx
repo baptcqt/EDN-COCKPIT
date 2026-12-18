@@ -2,6 +2,7 @@
 // Maintenir une tuile puis la glisser : la ranger ailleurs, ou la poser sur le banc pour la retirer.
 // Toucher une tuile du banc : l'ajouter. Le reste de l'écran défile normalement.
 import { useEffect, useRef, useState } from 'react';
+import { useEscape } from '@/hooks/useEscape';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
@@ -24,6 +25,7 @@ export function GlanceEditor({ open, onClose, ctx }: { open: boolean; onClose: (
   const { glance, updatePlan } = useSportStore(useShallow(s => ({ glance: s.plan.glance, updatePlan: s.updatePlan })));
   const { vibrateLight, vibrateMedium } = useHaptics();
   const press = useRef<Press | null>(null);
+  useEscape(open, onClose);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number; dx: number; dy: number; w: number; h: number } | null>(null);
   const [target, setTarget] = useState<Target>(null);
   const tileRefs = useRef(new Map<string, HTMLDivElement>());
@@ -120,7 +122,7 @@ export function GlanceEditor({ open, onClose, ctx }: { open: boolean; onClose: (
           ref={rootRef}
           initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
           transition={{ type: 'spring', stiffness: 400, damping: 38 }}
-          className="fixed inset-0 z-[60] mx-auto flex max-w-md flex-col"
+          className="fixed inset-0 z-[60] mx-auto flex max-w-3xl flex-col"
           style={{ backgroundColor: 'var(--bg-app)' }}
         >
           <div className="flex flex-shrink-0 items-center justify-between px-4 pt-safe pt-4 pb-2">

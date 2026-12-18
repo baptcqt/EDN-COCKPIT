@@ -1,5 +1,6 @@
 // Modale de création/édition de tâches (bottom sheet 2 étapes, fidèle aux captures Structured)
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
+import { useEscape } from '@/hooks/useEscape';
 import { useState, useEffect, useRef } from 'react';
 import {
   X, ChevronRight, ChevronLeft, Bell, Repeat, Zap,
@@ -90,6 +91,7 @@ export function TaskModal() {
       updateSettings: state.updateSettings,
     }))
   );
+  useEscape(taskModalOpen, closeModal);
 
   const { vibrateMedium } = useHaptics();
   const dragControls = useDragControls();
@@ -332,7 +334,7 @@ export function TaskModal() {
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.7 }}
             onDragEnd={(_, info) => { if (info.offset.y > 110 || info.velocity.y > 600) closeModal(); }}
-            className="fixed bottom-0 left-0 right-0 z-50 overflow-hidden rounded-t-3xl pb-safe mx-auto max-w-md flex flex-col"
+            className="desk-sheet fixed bottom-0 left-0 right-0 z-50 overflow-hidden rounded-t-3xl pb-safe mx-auto max-w-md flex flex-col"
             style={{ backgroundColor: 'var(--bg-card)', height: SHEET_LARGE }}
           >
             {/* En-tête plein couleur : on le tire vers le bas pour fermer (sauf l'icône et le titre) */}

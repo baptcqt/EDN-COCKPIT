@@ -9,7 +9,7 @@
   --text-primary: #FFFFFF;
   --text-secondary: #8E8E93;
   --nav-pill-bg: rgba(28, 28, 30, 0.88);
-  --font-app: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-app: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
 }
 
 html[data-theme="light"] {
@@ -72,9 +72,10 @@ select {
 }
 
 /* Scrollbar discrète */
-::-webkit-scrollbar {
-  width: 0px;
-  height: 0px;
+/* Version bureau : barres de défilement fines et visibles (on fait défiler à la souris) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(142, 142, 147, .45) transparent;
 }
 
 /* Support accessibilité animation réduite */
@@ -101,4 +102,19 @@ html.app-hidden *,
 html.app-hidden *::before,
 html.app-hidden *::after {
   animation-play-state: paused !important;
+}
+
+/* Version bureau : les feuilles qui montaient du bas deviennent un panneau à droite */
+.desk-sheet {
+  top: 16px !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  left: auto !important;
+  width: min(480px, calc(100% - 32px)) !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
 }

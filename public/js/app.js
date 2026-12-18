@@ -24,7 +24,7 @@ let progMode = 'focus';
 
 function goto(v) {
   view = v;
-  $$('.pill').forEach((p) => p.classList.toggle('active', p.dataset.view === v));
+  $$('.pill[data-view]').forEach((p) => p.classList.toggle('active', p.dataset.view === v));
   $$('.view').forEach((s) => s.classList.toggle('active', s.id === 'view-' + v));
   renderView();
 }
@@ -129,7 +129,7 @@ function bindUi() {
   const syncVisibility = () => document.documentElement.classList.toggle('app-hidden', document.hidden);
   document.addEventListener('visibilitychange', syncVisibility);
   syncVisibility();
-  $$('.pill').forEach((p) => (p.onclick = () => goto(p.dataset.view)));
+  $$('.pill[data-view]').forEach((p) => (p.onclick = () => goto(p.dataset.view)));
   $$('#prog-mode .seg-btn').forEach((b) => (b.onclick = () => setProgMode(b.dataset.mode)));
   $('#focus-mat').onchange = (e) => setFocusMat(e.target.value);
   $('#btn-theme').onclick = toggleTheme;

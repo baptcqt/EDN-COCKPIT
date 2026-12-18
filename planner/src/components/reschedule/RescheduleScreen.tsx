@@ -1,5 +1,6 @@
 // Interface Replanifier – swipe cards + boutons rapides pour les tâches passées non terminées
 import { useState, useMemo } from 'react';
+import { useEscape } from '@/hooks/useEscape';
 import { format, isToday, isTomorrow, parseISO } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { motion, useMotionValue, useTransform, useMotionValueEvent, AnimatePresence } from 'framer-motion';
@@ -230,6 +231,7 @@ export function RescheduleScreen({ onClose }: { onClose: () => void }) {
       selectedDate: state.selectedDate,
     }))
   );
+  useEscape(true, onClose);
 
   const { vibrateMedium } = useHaptics();
 
@@ -293,7 +295,7 @@ export function RescheduleScreen({ onClose }: { onClose: () => void }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 20 }}
-      className="fixed inset-0 z-50 flex flex-col mx-auto max-w-md"
+      className="fixed inset-0 z-50 flex flex-col mx-auto max-w-3xl"
       style={{ backgroundColor: 'var(--bg-app)' }}
     >
       {/* En-tête */}

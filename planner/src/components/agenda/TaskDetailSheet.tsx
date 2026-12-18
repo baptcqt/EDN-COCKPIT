@@ -1,5 +1,6 @@
 // Fiche détaillée d'une tâche (bottom sheet avec ajustement rapide -15/+15m, Focus, sous-tâches)
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
+import { useEscape } from '@/hooks/useEscape';
 import { useState, useEffect } from 'react';
 import { addDays, parseISO } from 'date-fns';
 import {
@@ -70,6 +71,7 @@ export function TaskDetailSheet({ task, date, onClose, onReplace }: TaskDetailSh
       updateSettings: state.updateSettings,
     }))
   );
+  useEscape(!!task, onClose);
   const { vibrateMedium, vibrateError, vibrateSuccess } = useHaptics();
   const [editingSub, setEditingSub] = useState<string | null>(null);
   const openOverflow = useOverflow(s => s.open);
@@ -292,7 +294,7 @@ export function TaskDetailSheet({ task, date, onClose, onReplace }: TaskDetailSh
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.7 }}
             onDragEnd={(_, info) => { if (info.offset.y > 110 || info.velocity.y > 600) onClose(); }}
-            className="fixed bottom-0 left-0 right-0 z-50 flex flex-col overflow-hidden rounded-t-3xl pb-safe mx-auto max-w-md"
+            className="desk-sheet fixed bottom-0 left-0 right-0 z-50 flex flex-col overflow-hidden rounded-t-3xl pb-safe mx-auto max-w-md"
             style={{ backgroundColor: 'var(--bg-card)', height: SHEET_LARGE }}
           >
             {/* En-tête coloré : on le tire vers le bas pour fermer */}

@@ -1,6 +1,7 @@
 // Feuille qui monte du bas, même allure que la feuille de l'Agenda (coins arrondis, poignée).
 // Se ferme en glissant la poignée vers le bas, ou en touchant le fond.
 import { useEffect, useState, type ReactNode } from 'react';
+import { useEscape } from '@/hooks/useEscape';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 
@@ -21,6 +22,7 @@ export function BottomSheet({ open, onClose, children, header, size = 'large', z
   const controls = useDragControls();
   const height = size === 'compact' ? SHEET_COMPACT : SHEET_LARGE;
   const kb = useKeyboardInset(open);
+  useEscape(open, onClose);
   // Rendu à la racine de la page : rien (défilement, barre d'onglets) ne peut la couper
   return createPortal(
     <AnimatePresence>
@@ -37,7 +39,7 @@ export function BottomSheet({ open, onClose, children, header, size = 'large', z
             drag="y" dragListener={false} dragControls={controls}
             dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.9 }}
             onDragEnd={(_, info) => { if (info.offset.y > 110 || info.velocity.y > 600) onClose(); }}
-            className="fixed bottom-0 left-0 right-0 mx-auto max-w-md flex flex-col overflow-hidden rounded-t-[28px]"
+            className="desk-sheet fixed bottom-0 left-0 right-0 mx-auto max-w-md flex flex-col overflow-hidden rounded-t-[28px]"
             style={{
               backgroundColor: 'var(--bg-card)', zIndex: z + 1,
               // Clavier ouvert : la feuille se pose juste au-dessus et rétrécit (sans pousser la page vers le haut)

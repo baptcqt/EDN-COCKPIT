@@ -26,7 +26,15 @@
       <button class="pill" data-view="carnet">Carnet d'erreurs<span class="badge" id="badge-imports" hidden></span></button>
       <button class="pill" data-view="stats">Statistiques</button>
     </nav>
+    <nav class="pills vie-pills" id="vie-pills" role="tablist" aria-label="Onglets de PlannerOS" hidden>
+      <button class="pill" data-tab="inbox">Boîte</button>
+      <button class="pill active" data-tab="agenda">Agenda</button>
+      <button class="pill" data-tab="sport">Sport</button>
+      <button class="pill" data-tab="budget">Budget</button>
+      <button class="pill" data-tab="ai" hidden>IA</button>
+    </nav>
     <div class="top-actions">
+      <button class="btn primary vie-new" id="vie-new" title="Nouveau (N)" hidden>+ Nouveau</button>
       <button class="mini-timer" id="mini-timer" title="Timer">
         <span class="mt-dot"></span><span class="mt-label">Révision</span><span id="mini-timer-text">00:00</span>
       </button>

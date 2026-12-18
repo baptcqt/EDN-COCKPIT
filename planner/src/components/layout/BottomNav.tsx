@@ -2,12 +2,12 @@
 import type { ComponentType, CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { Inbox, Settings, ListTodo, Plus, Dumbbell, Wallet } from 'lucide-react';
-import { useBudgetStore } from '@/budget/useBudgetStore';
-import { useSportStore } from '@/sport/useSportStore';
 import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
 import type { TabId } from '@/types';
 import { useHaptics } from '@/hooks/useHaptics';
+import { isEmbedded } from '@/lib/embedded';
+import { quickAdd } from '@/lib/quickAdd';
 
 interface TabConfig {
   id: TabId;
@@ -45,16 +45,11 @@ export function BottomNav() {
 
   const handleFabPress = () => {
     vibrateMedium();
-    if (activeTab === 'budget') {
-      useBudgetStore.getState().openEditor({ type: 'expense' });
-    } else if (activeTab === 'sport') {
-      useSportStore.getState().openActivityForm(null);
-    } else if (activeTab === 'inbox') {
-      openCreateModal({ date: null, startTime: null });
-    } else {
-      openCreateModal({ date: selectedDate });
-    }
+    quickAdd();
   };
+
+  // Dans le Cockpit, la barre commune du haut remplace cette barre
+  if (isEmbedded) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 pointer-events-none flex justify-center pb-safe">

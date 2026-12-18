@@ -30,6 +30,8 @@ export function setApp(next) {
     b.setAttribute('aria-selected', String(on));
   });
   $('#planner-host').hidden = app !== 'vie';
+  $('#vie-pills').hidden = app !== 'vie';
+  $('#vie-new').hidden = app !== 'vie';
   if (app === 'vie') frame.focus();
   paintTimers();
 }
@@ -77,6 +79,10 @@ export function initApps() {
     if (app === 'vie' && e.target.closest?.('#mini-timer')) { e.stopImmediatePropagation(); e.preventDefault(); setApp('revision'); window.cockpit.goto('progression'); }
   }, true);
   $('#mini-focus').onclick = () => setApp('vie');
+  // Onglets et bouton « Nouveau » de PlannerOS dans la barre commune
+  const toPlanner = (msg) => frame?.contentWindow?.postMessage(msg, location.origin);
+  $$('#vie-pills .pill').forEach((b) => (b.onclick = () => { toPlanner({ type: 'planner:tab', tab: b.dataset.tab }); frame?.focus(); }));
+  $('#vie-new').onclick = () => { toPlanner({ type: 'planner:new' }); frame?.focus(); };
   // Le minuteur de la Révision change d'état (démarré, en pause, arrêté) : la zone des minuteurs suit
   new MutationObserver(paintTimers).observe($('#mini-timer'), { attributes: true, attributeFilter: ['class'] });
   // Messages de PlannerOS (même origine uniquement) : bascule au clavier, couleur de l'espace Vie
@@ -84,6 +90,10 @@ export function initApps() {
     if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
     const m = e.data || {};
     if (m.type === 'cockpit:app') setApp(m.app);
+    if (m.type === 'planner:tabs') {
+      $$('#vie-pills .pill').forEach((b) => b.classList.toggle('active', b.dataset.tab === m.active));
+      $('#vie-pills [data-tab="ai"]').hidden = !m.ai;
+    }
     if (m.type === 'planner:focus') { focus = m.focus && typeof m.focus === 'object' ? m.focus : { active: false }; paintTimers(); }
     if (m.type === 'planner:accent' && /^#[0-9a-f]{3,8}$/i.test(m.color || '')) document.documentElement.style.setProperty('--vie', m.color);
   });
