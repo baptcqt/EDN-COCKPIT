@@ -5,6 +5,8 @@ import { useShallow } from 'zustand/react/shallow';
 import type { FreeTimeSlot } from '@/types';
 import { useAppStore } from '@/store/useAppStore';
 import { formatDuration } from '@/lib/dateUtils';
+import { useState } from 'react';
+import { draggedTaskId, isTaskDrag } from '@/components/desktop/dnd';
 
 interface FreeTimeGapProps {
   slot: FreeTimeSlot;
@@ -14,13 +16,16 @@ interface FreeTimeGapProps {
 }
 
 export function FreeTimeGap({ slot, density, current = false }: FreeTimeGapProps) {
-  const { openCreateModal, selectedDate, settings } = useAppStore(
+  const { openCreateModal, selectedDate, settings, rescheduleTask } = useAppStore(
     useShallow(state => ({
       openCreateModal: state.openCreateModal,
       selectedDate: state.selectedDate,
       settings: state.settings,
+      rescheduleTask: state.rescheduleTask,
     }))
   );
+  // Version bureau : on dépose ici une tâche glissée depuis la Boîte (elle commence au début du créneau)
+  const [over, setOver] = useState(false);
 
   // Minimaliste : pas de temps libre affiché
   if (density === 'minimal') return null;
@@ -38,7 +43,17 @@ export function FreeTimeGap({ slot, density, current = false }: FreeTimeGapProps
   // Complet et simplifié : une fine ligne cliquable
   {
     return (
-      <div className="relative z-[1] flex items-center gap-2 px-2 py-0.5" data-tl-start={slot.startMinutes} data-tl-end={slot.endMinutes} data-tl-kind="free">
+      <div className="relative z-[1] flex items-center gap-2 rounded-xl px-2 py-0.5" data-tl-start={slot.startMinutes} data-tl-end={slot.endMinutes} data-tl-kind="free"
+        style={over ? { outline: `2px dashed ${settings.accentColor}`, outlineOffset: -2 } : undefined}
+        onDragOver={e => { if (isTaskDrag(e)) { e.preventDefault(); setOver(true); } }}
+        onDragLeave={() => setOver(false)}
+        onDrop={e => {
+          setOver(false);
+          const id = draggedTaskId(e);
+          if (!id) return;
+          e.preventDefault();
+          void rescheduleTask(id, selectedDate, slot.startTime);
+        }}>
         <div className="w-[38px] flex-shrink-0 text-right">
           {/* Heure de début en vue complète (sauf créneau en cours : l'heure actuelle l'affiche) */}
           {density === 'complete' && !current && (

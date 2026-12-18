@@ -7,8 +7,8 @@ import { useEffect, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '@/store/useAppStore';
-import { AgendaScreen } from '@/components/agenda/AgendaScreen';
 import { InboxScreen } from '@/components/inbox/InboxScreen';
+import { DesktopAgenda } from '@/components/desktop/DesktopAgenda';
 // Écrans secondaires chargés à la demande : l'agenda s'affiche plus vite.
 // Après une mise à jour, l'app encore ouverte peut réclamer un ancien fichier
 // qui n'existe plus : on recharge alors une fois pour prendre la nouvelle version.
@@ -196,7 +196,8 @@ export function App() {
     >
       <main className="flex-1 h-full overflow-hidden">
         {activeTab === 'inbox' && <InboxScreen />}
-        {activeTab === 'agenda' && <AgendaScreen />}
+        {/* Version bureau : Boîte à gauche, vue Jour ou Semaine */}
+        {activeTab === 'agenda' && <DesktopAgenda />}
         <Suspense fallback={null}>
           {activeTab === 'sport' && <SportScreen />}
           {activeTab === 'budget' && <BudgetScreen />}
