@@ -13,6 +13,7 @@ import { getEstimationStats, isSignificant, formatRatio } from '@/lib/estimation
 import { useHaptics } from '@/hooks/useHaptics';
 import { closeFocusLog, heartbeatFocusLog, pauseFocusLog, resumeFocusLog, startFocusLog } from '@/lib/focusLogs';
 import { DynamicIcon } from '@/components/common/DynamicIcon';
+import { publishFocus } from '@/lib/desktopBridge';
 
 type FocusPhase = 'choose' | 'breathing' | 'running' | 'done';
 type FocusMode = 'remaining' | 'full';
@@ -154,6 +155,13 @@ export function FocusTimer() {
   const elapsedSeconds = Math.max(0, Math.floor(elapsedMs / 1000));
   const remainingSeconds = plannedSeconds - elapsedSeconds;
   const isOvertime = phase === 'running' && remainingSeconds < 0;
+
+  // Version bureau : le Cockpit affiche ce minuteur en haut à droite
+  useEffect(() => {
+    publishFocus(focusTaskId && phase !== 'done'
+      ? { active: true, title: task?.title, remaining: remainingSeconds, paused: !!pausedAt, phase }
+      : { active: false });
+  }, [focusTaskId, phase, remainingSeconds, pausedAt, task?.title]);
   const breathLeft = Math.max(0, BREATH_SECONDS - Math.floor((now - phaseStartedAt) / 1000));
 
   // Fin de la respiration

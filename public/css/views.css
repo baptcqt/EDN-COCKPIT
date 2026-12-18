@@ -553,3 +553,11 @@ body[data-app="vie"] .topbar .app-switch { margin-right: auto; }
 .planner-host { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--topbar-bottom, 70px) + 8px); z-index: 5; background: #000; }
 .planner-host[hidden] { display: none; }
 .planner-host iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+
+/* Zone des minuteurs : nom visible seulement quand les deux sont affichés ; celui de l’app affichée en premier */
+.mt-label { display: none; font-weight: 500; color: var(--text-2); }
+body.two-timers .mt-label { display: inline; }
+.mini-timer[hidden] { display: none; }
+.mini-focus.running .mt-dot { background: var(--vie); box-shadow: 0 0 8px var(--vie); }
+body[data-app="vie"] .mini-focus { order: -1; }
+body[data-app="vie"] .mini-focus, body[data-app="revision"] #mini-timer { border-color: var(--text-3); }

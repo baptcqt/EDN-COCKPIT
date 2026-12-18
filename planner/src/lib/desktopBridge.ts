@@ -8,8 +8,30 @@ function post(message: Record<string, unknown>) {
   if (embedded) window.parent.postMessage(message, window.location.origin);
 }
 
+export interface FocusStatus {
+  active: boolean;
+  title?: string;
+  remaining?: number; // secondes restantes (négatif : dépassement)
+  paused?: boolean;
+  phase?: string;
+}
+
+let lastFocus = '';
+/** Minuteur Focus : état affiché en haut à droite du Cockpit (les deux minuteurs sont indépendants) */
+export function publishFocus(status: FocusStatus) {
+  const key = JSON.stringify(status);
+  if (key === lastFocus) return;
+  lastFocus = key;
+  post({ type: 'planner:focus', focus: status });
+}
+
 export function initDesktopBridge() {
   if (!embedded) return;
+  // Bouton Réglages du Cockpit, quand PlannerOS est affiché : ouvre les réglages de PlannerOS
+  window.addEventListener('message', (e) => {
+    if (e.origin !== window.location.origin || e.source !== window.parent) return;
+    if (e.data?.type === 'planner:open-settings') useAppStore.getState().setActiveTab('settings');
+  });
   document.addEventListener('keydown', (e) => {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
     if (e.key === '1' || e.key === '2') {
@@ -27,4 +49,8 @@ export function initDesktopBridge() {
   };
   sendAccent();
   useAppStore.subscribe(sendAccent);
+  // Focus fermé (minuteur démonté) : plus rien à afficher
+  useAppStore.subscribe((st, prev) => {
+    if (prev.focusTaskId && !st.focusTaskId) publishFocus({ active: false });
+  });
 }

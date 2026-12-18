@@ -13,7 +13,7 @@ before(async () => { if (skip) return; S = await startServer(); B = await launch
 after(async () => { await B?.close(); await S?.stop(); if (S) fs.rmSync(S.dataDir, { recursive: true, force: true }); });
 
 const state = async () => (await S.api('/api/state')).data;
-const goSettings = async (p) => { await click(p, '.pill[data-view="reglages"]'); await p.waitForSelector('#set-about'); };
+const goSettings = async (p) => { await click(p, '#btn-settings'); await p.waitForSelector('#set-about'); };
 
 test('démarrage sans erreur, puis lancement d\'un tour depuis les Réglages', { skip }, async () => {
   const p = await openPage(B, S.url);

@@ -5,6 +5,8 @@ import { $, $$ } from './ui.js';
 
 let app = 'revision';
 let frame = null;
+// Focus de PlannerOS tel que PlannerOS le décrit : { active, title, remaining (s), paused, phase }
+let focus = { active: false };
 
 export const currentApp = () => app;
 
@@ -29,6 +31,32 @@ export function setApp(next) {
   });
   $('#planner-host').hidden = app !== 'vie';
   if (app === 'vie') frame.focus();
+  paintTimers();
+}
+
+const clock = (sec) => {
+  const a = Math.abs(sec), h = Math.floor(a / 3600), m = Math.floor((a % 3600) / 60), s = a % 60;
+  return (sec < 0 ? '+' : '') + (h ? `${h}:${String(m).padStart(2, '0')}` : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0');
+};
+
+// Les deux minuteurs sont indépendants. En haut à droite, selon le contexte :
+// - celui de l'app affichée vient en premier ; celui de l'autre app n'apparaît que s'il tourne ou est en pause ;
+// - quand les deux sont visibles, chacun porte son nom (Révision / Focus) ;
+// - un clic sur le minuteur de l'autre app ouvre cette app.
+function paintTimers() {
+  const rev = $('#mini-timer'), foc = $('#mini-focus');
+  const revBusy = /running|paused/.test(rev.className);
+  const showRev = app === 'revision' || revBusy;
+  const showFoc = !!focus.active; // le Focus en cours reste visible dans les deux apps
+  rev.hidden = !showRev;
+  foc.hidden = !showFoc;
+  if (showFoc) {
+    $('#mini-focus-text').textContent = focus.phase === 'breathing' ? 'Respire' : clock(Math.round(focus.remaining || 0));
+    foc.classList.toggle('running', !focus.paused && focus.phase !== 'done');
+    foc.classList.toggle('paused', !!focus.paused);
+    foc.title = 'Focus de PlannerOS' + (focus.title ? ' : ' + focus.title : '');
+  }
+  document.body.classList.toggle('two-timers', showRev && showFoc);
 }
 
 function onKey(e) {
@@ -39,11 +67,24 @@ function onKey(e) {
 export function initApps() {
   $$('#app-switch .seg-btn').forEach((b) => (b.onclick = () => setApp(b.dataset.app)));
   document.addEventListener('keydown', onKey);
+  // Bouton Réglages commun : ouvre les réglages de l'app affichée
+  $('#btn-settings').onclick = () => {
+    if (app === 'vie') frame?.contentWindow?.postMessage({ type: 'planner:open-settings' }, location.origin);
+    else window.cockpit.goto('reglages');
+  };
+  // Minuteur de la Révision vu depuis la Vie : un clic ramène à la Révision (sans démarrer ni arrêter)
+  document.addEventListener('click', (e) => {
+    if (app === 'vie' && e.target.closest?.('#mini-timer')) { e.stopImmediatePropagation(); e.preventDefault(); setApp('revision'); window.cockpit.goto('progression'); }
+  }, true);
+  $('#mini-focus').onclick = () => setApp('vie');
+  // Le minuteur de la Révision change d'état (démarré, en pause, arrêté) : la zone des minuteurs suit
+  new MutationObserver(paintTimers).observe($('#mini-timer'), { attributes: true, attributeFilter: ['class'] });
   // Messages de PlannerOS (même origine uniquement) : bascule au clavier, couleur de l'espace Vie
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
     const m = e.data || {};
     if (m.type === 'cockpit:app') setApp(m.app);
+    if (m.type === 'planner:focus') { focus = m.focus && typeof m.focus === 'object' ? m.focus : { active: false }; paintTimers(); }
     if (m.type === 'planner:accent' && /^#[0-9a-f]{3,8}$/i.test(m.color || '')) document.documentElement.style.setProperty('--vie', m.color);
   });
   // Hauteur de la barre du haut : PlannerOS occupe tout l'espace dessous
