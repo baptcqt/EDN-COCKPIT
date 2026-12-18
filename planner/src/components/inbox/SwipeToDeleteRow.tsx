@@ -46,10 +46,27 @@ export function SwipeToDeleteRow({ id, openId, setOpenId, disabled, onDelete, on
     });
   }), [x, vibrateMedium]);
 
+  // Version bureau : clic droit révèle « Supprimer » ; touche Suppr sur la ligne survolée la supprime
+  const hoverRef = useRef(false);
+  const removeRef = useRef<() => void>(() => undefined);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (disabled || !hoverRef.current || (e.key !== 'Delete' && e.key !== 'Backspace')) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      removeRef.current();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [disabled]);
+
   const remove = () => {
     const width = rowRef.current?.offsetWidth ?? 360;
     animate(x, -width - 40, { duration: 0.18, ease: 'easeIn' }).then(() => onDelete());
   };
+
+  removeRef.current = remove;
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     window.setTimeout(() => { draggedRef.current = false; }, 0);
@@ -69,7 +86,9 @@ export function SwipeToDeleteRow({ id, openId, setOpenId, disabled, onDelete, on
   };
 
   return (
-    <div ref={rowRef} className="relative overflow-hidden rounded-2xl">
+    <div ref={rowRef} className="relative overflow-hidden rounded-2xl"
+      onMouseEnter={() => { hoverRef.current = true; }} onMouseLeave={() => { hoverRef.current = false; }}
+      title={disabled ? undefined : 'Clic droit ou Suppr : supprimer'}>
       {/* Action révélée derrière la ligne */}
       <motion.div
         className="absolute inset-0 flex justify-end rounded-2xl"
@@ -102,6 +121,12 @@ export function SwipeToDeleteRow({ id, openId, setOpenId, disabled, onDelete, on
         dragMomentum={false}
         onDragStart={() => { draggedRef.current = true; }}
         onDragEnd={handleDragEnd}
+        onContextMenu={(e) => {
+          if (disabled) return;
+          e.preventDefault();
+          animate(x, -ACTION_WIDTH, SPRING);
+          setOpenId(id);
+        }}
         onClick={() => {
           if (draggedRef.current) return;
           if (openId === id) { animate(x, 0, SPRING); setOpenId(null); return; }

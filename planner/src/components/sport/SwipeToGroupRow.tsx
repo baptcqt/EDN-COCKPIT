@@ -84,6 +84,13 @@ export function SwipeToGroupRow({ id, openId, setOpenId, disabled, color, onTrig
         dragMomentum={false}
         onDragStart={() => { draggedRef.current = true; }}
         onDragEnd={handleDragEnd}
+        // Version bureau : clic droit révèle l'action (comme le glissement au doigt)
+        onContextMenu={(e) => {
+          if (disabled) return;
+          e.preventDefault();
+          animate(x, ACTION_WIDTH, SPRING);
+          setOpenId(id);
+        }}
         onClick={() => {
           if (draggedRef.current) return;
           if (openId === id) { animate(x, 0, SPRING); setOpenId(null); return; }

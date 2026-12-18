@@ -1,6 +1,7 @@
 // Écran principal Agenda – timeline heure par heure avec Drag & Drop et sélecteur mensuel
 import { useState, useRef, useEffect, useMemo, useCallback, forwardRef, Fragment } from 'react';
 import { useDaySwipe } from '@/hooks/useDaySwipe';
+import { escapeOpen } from '@/hooks/useEscape';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   format, parseISO, startOfMonth, endOfMonth, startOfWeek,
@@ -200,6 +201,18 @@ export function AgendaScreen() {
     timelineRef.current?.scrollTo({ top: 0 });
   }, [setSelectedDate]);
   useDaySwipe(timelineRef, handleDaySwipe);
+  // Version bureau : flèches ← → pour changer de jour (hors saisie et hors fenêtre ouverte)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.ctrlKey || e.metaKey || e.altKey || escapeOpen()) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      handleDaySwipe(e.key === 'ArrowRight' ? 1 : -1);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [handleDaySwipe]);
   const now = useNow();
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const isTodaySelectedEarly = selectedDate === toLocalDateStr(now);
