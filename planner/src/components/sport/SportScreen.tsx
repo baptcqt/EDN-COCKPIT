@@ -37,6 +37,7 @@ import { BottomSheet } from './BottomSheet';
 import { planSession } from './sportActions';
 import { ActivitySheet } from './ActivitySheet';
 import { FlameCalendar } from './FlameCalendar';
+import { useWide } from '@/hooks/useWide';
 
 const GREEN = '#30D158';
 const RED = '#F27979';
@@ -186,7 +187,9 @@ export function SportScreen() {
   const [openWorkout, setOpenWorkout] = useState<HevyWorkout | null>(null);
   const [tileOpen, setTileOpen] = useState<string | null>(null);
   const [planOpen, setPlanOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
+  // Version bureau : deux colonnes et toutes les tuiles visibles d'emblée
+  const wide = useWide(1000);
+  const [moreOpen, setMoreOpen] = useState(() => window.matchMedia('(min-width: 1000px)').matches);
   const [editorOpen, setEditorOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [syncOpen, setSyncOpen] = useState(false);
@@ -426,10 +429,12 @@ export function SportScreen() {
         }} />
       </div>
 
-      <div className="flex-1 overflow-y-auto scroll-touch px-4 pt-2 pb-32 space-y-4">
+      {/* Version bureau : coup d'œil à gauche, séances et statistiques à droite, chacun défile seul */}
+      <div className={wide ? 'grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 px-4 pt-2' : 'flex-1 overflow-y-auto scroll-touch px-4 pt-2 pb-32 space-y-4'}>
         {/* Coup d'œil */}
-        <div>
-          <div className="grid grid-cols-3 gap-2">
+        <div className={wide ? 'min-h-0 overflow-y-auto pb-8' : undefined}>
+          {wide && <p className="px-1 pb-2 text-[13px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>Coup d'œil</p>}
+          <div className={`grid gap-2 ${wide ? 'grid-cols-4' : 'grid-cols-3'}`}>
             {top.map(id => <GlanceTileView key={id} id={id} ctx={ctx} onPress={openTile} />)}
           </div>
           {moreOpen && (
@@ -439,7 +444,7 @@ export function SportScreen() {
                   <p className="flex items-center gap-1.5 px-1 pb-1.5 text-[11px] font-semibold uppercase" style={{ color: g.color }}>
                     <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: g.color }} />{g.label}
                   </p>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className={`grid gap-2 ${wide ? 'grid-cols-4' : 'grid-cols-3'}`}>
                     {ids.map(id => <GlanceTileView key={id} id={id} ctx={ctx} onPress={openTile} />)}
                   </div>
                 </div>
@@ -459,8 +464,10 @@ export function SportScreen() {
           </button>
         </div>
 
+        <div className={wide ? 'min-h-0 space-y-4 overflow-y-auto pb-8' : 'space-y-4'}>
         {/* Séances */}
         <div className="space-y-2">
+          {wide && <p className="px-1 pb-0 text-[13px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>Séances de la semaine</p>}
           {sessions.length ? sessions.map(s => {
             const w = s.workout;
             if (selecting) {
@@ -495,6 +502,7 @@ export function SportScreen() {
         </div>
 
         <ExerciseStats exercises={exercises} openKey={exerciseKey} onOpen={setExerciseKey} />
+        </div>
       </div>
 
       <GlanceDetail id={tileOpen} ctx={ctx} onClose={() => setTileOpen(null)}
