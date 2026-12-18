@@ -17,6 +17,10 @@
 
   <header class="topbar glass">
     <div class="brand"><span class="brand-dot"></span>Cockpit <b>EDN 2027</b></div>
+    <div class="seg app-switch" id="app-switch" role="tablist" aria-label="Application">
+      <button class="seg-btn active" data-app="revision" title="Révision (Ctrl+1)">Révision</button>
+      <button class="seg-btn" data-app="vie" title="PlannerOS (Ctrl+2)">Vie</button>
+    </div>
     <nav class="pills" role="tablist">
       <button class="pill active" data-view="progression">Progression</button>
       <button class="pill" data-view="carnet">Carnet d'erreurs<span class="badge" id="badge-imports" hidden></span></button>
@@ -155,6 +159,9 @@
       <button class="btn primary">Envoyer</button>
     </form>
   </div>
+
+  <!-- PLANNEROS (version bureau) : chargé au premier passage sur « Vie », puis gardé ouvert -->
+  <div class="planner-host" id="planner-host" hidden></div>
 
   <div class="modal-layer" id="modal-layer" hidden><div class="modal glass" id="modal"></div></div>
   <div class="toasts" id="toasts"></div>

@@ -539,3 +539,17 @@ details.more > .form-grid { margin-top: 10px; }
 .ab-log { margin-top: 16px; }
 .ab-pre { max-height: 260px; overflow: auto; margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--field); border: 1px solid var(--field-border); font: 11.5px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Deux applications dans une : Révision (Cockpit) | Vie (PlannerOS) ---------- */
+:root { --vie: #3b82f6; } /* remplacée par la couleur choisie dans PlannerOS */
+.app-switch { flex: none; }
+.app-switch .seg-btn { font-weight: 600; }
+.app-switch .seg-btn[data-app="revision"].active { background: var(--accent); color: #fff; }
+.app-switch .seg-btn[data-app="vie"].active { background: var(--vie); color: #fff; }
+body[data-app="vie"] { overflow: hidden; }
+body[data-app="vie"] main,
+body[data-app="vie"] .topbar .pills { display: none; }
+body[data-app="vie"] .topbar .app-switch { margin-right: auto; }
+.planner-host { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--topbar-bottom, 70px) + 8px); z-index: 5; background: #000; }
+.planner-host[hidden] { display: none; }
+.planner-host iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }

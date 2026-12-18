@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --accent-color: #3B82F6;
+  --bg-app: #000000;
+  --bg-card: #1C1C1E;
+  --bg-secondary: #2C2C2E;
+  --border-subtle: #38383A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #8E8E93;
+  --nav-pill-bg: rgba(28, 28, 30, 0.88);
+  --font-app: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+}
+
+html[data-theme="light"] {
+  --bg-app: #F2F2F7;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #E5E5EA;
+  --border-subtle: #D1D1D6;
+  --text-primary: #000000;
+  --text-secondary: #6E6E73;
+  --nav-pill-bg: rgba(255, 255, 255, 0.88);
+}
+
+html[data-font="opendyslexic"] {
+  --font-app: "OpenDyslexic", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+/* Empêche le zoom automatique de Safari iOS sur les champs de saisie */
+input,
+textarea,
+select {
+  font-size: 16px;
+  font-family: inherit;
+}
+
+/* Safe areas iOS */
+.pt-safe {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.top-safe {
+  top: max(16px, env(safe-area-inset-top));
+}
+
+/* Défilement tactile fluide */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Support accessibilité animation réduite */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Défilement horizontal sans barre ni indicateur (rangées de filtres) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Agenda : l'heure fixe qui est exactement l'heure actuelle passe dans la couleur d'accent */
+[data-tl-now='1'] { color: var(--tl-accent) !important; opacity: 1 !important; font-weight: 700; }
+
+/* Version bureau : rien ne tourne quand la fenêtre est masquée */
+html.app-hidden *,
+html.app-hidden *::before,
+html.app-hidden *::after {
+  animation-play-state: paused !important;
+}

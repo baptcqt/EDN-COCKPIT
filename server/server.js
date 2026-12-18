@@ -37,6 +37,11 @@ const MIME = {
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.mp4': 'video/mp4',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/plain; charset=utf-8'
 };
@@ -582,6 +587,8 @@ const CONNECTOR_DIR = path.resolve(__dirname, '..', 'connector');
 function serveStatic(req, res, url) {
   let rel = decodeURIComponent(url.pathname);
   if (rel === '/') rel = '/index.html';
+  if (rel === '/planner') { res.writeHead(301, { Location: '/planner/' }); return res.end(); }
+  if (rel.endsWith('/')) rel += 'index.html'; // PlannerOS (version bureau) : /planner/ → public/planner/index.html
   let baseDir = PUBLIC_DIR;
   if (rel.startsWith('/connector/')) { baseDir = CONNECTOR_DIR; rel = rel.slice('/connector'.length); }
   if (rel.startsWith('/imports/')) { baseDir = path.join(store.DATA_DIR, 'imports'); rel = rel.slice('/imports'.length); }
@@ -608,7 +615,7 @@ function serveStatic(req, res, url) {
       buf = Buffer.from(buf.toString('utf8').replace('data-theme="dark"', `data-theme="${theme}"${zoom}`));
     }
     // Page principale : seuls les scripts du Cockpit peuvent s'exécuter (aucun script en ligne ni venu d'ailleurs)
-    const CSP_PAGE = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'";
+    const CSP_PAGE = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'";
     const extra = baseDir !== PUBLIC_DIR ? { 'Content-Security-Policy': 'sandbox', 'X-Content-Type-Options': 'nosniff' }
       : file.endsWith('index.html') ? { 'Content-Security-Policy': CSP_PAGE } : {};
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...extra });
@@ -637,6 +644,8 @@ function start() {
     if (url.pathname !== '/api/bye' && url.pathname !== '/api/ping') lastHit = Date.now();
     try {
       if (url.pathname.startsWith('/api/')) await api(req, res, url);
+      // Services en ligne de PlannerOS (synchro, sport, budget, calendriers) : branchés dans une étape suivante
+      else if (url.pathname.startsWith('/planner-api/')) send(res, 503, { error: 'Service en ligne de PlannerOS pas encore branché sur la version bureau' });
       else serveStatic(req, res, url);
     } catch (e) {
       store.note('Erreur ' + req.method + ' ' + url.pathname + ' : ' + e.message);
