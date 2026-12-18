@@ -1,5 +1,5 @@
 // Interface Replanifier – swipe cards + boutons rapides pour les tâches passées non terminées
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useEscape } from '@/hooks/useEscape';
 import { format, isToday, isTomorrow, parseISO } from 'date-fns';
 import { fr } from 'date-fns/locale';
@@ -232,6 +232,13 @@ export function RescheduleScreen({ onClose }: { onClose: () => void }) {
     }))
   );
   useEscape(true, onClose);
+  // Version bureau : flèches et Suppr = les quatre gestes de la carte
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => undefined);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => keyRef.current(e);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
 
   const { vibrateMedium } = useHaptics();
 
@@ -284,6 +291,13 @@ export function RescheduleScreen({ onClose }: { onClose: () => void }) {
   };
 
   const currentTask = pendingTasks[0];
+  keyRef.current = (e: KeyboardEvent) => {
+    if (!currentTask || e.ctrlKey || e.metaKey || e.altKey) return;
+    const act = { ArrowRight: handleSwipeRight, ArrowLeft: handleSwipeLeft, ArrowUp: handleSwipeUp, Delete: handleSwipeDown }[e.key];
+    if (!act) return;
+    e.preventDefault();
+    void act(currentTask);
+  };
   const nextSlot = useMemo(
     () => (currentTask ? findNextSlot(tasks, [], currentTask.durationMinutes) : null),
     [currentTask, tasks]
@@ -375,6 +389,13 @@ export function RescheduleScreen({ onClose }: { onClose: () => void }) {
                 {handledIds.size + 1} / {totalCount}
               </span>
             </div>
+
+            {/* Version bureau : la carte se glisse aussi à la souris, ou au clavier */}
+            {currentTask && (
+              <p className="mt-3 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
+                Clavier : → terminée · ← Boîte · ↑ replanifier · Suppr supprimer
+              </p>
+            )}
 
             {/* 4 boutons d'action directs */}
             {currentTask && (

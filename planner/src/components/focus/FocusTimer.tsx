@@ -232,6 +232,20 @@ export function FocusTimer() {
     await updateTask(task.id, { focusSessions: [...(task.focusSessions ?? []), session].slice(-50) });
   }, [task, focusDate, actualMinutes, plannedMinutes, updateTask]);
 
+  // Version bureau : Espace met en pause / reprend, Entrée termine la session
+  useEffect(() => {
+    if (!focusTaskId || phase !== 'running') return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (e.code === 'Space') { e.preventDefault(); togglePause(); }
+      else if (e.key === 'Enter') { e.preventDefault(); finish(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  });
+
   const handleComplete = async () => {
     if (!task) return;
     await saveSession();
