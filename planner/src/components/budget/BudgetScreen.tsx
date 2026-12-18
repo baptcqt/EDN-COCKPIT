@@ -9,6 +9,8 @@ import { useAppStore } from '@/store/useAppStore';
 import { useBudgetStore } from '@/budget/useBudgetStore';
 import { useBudgetData } from '@/budget/useBudgetData';
 import { useHaptics } from '@/hooks/useHaptics';
+import { useWide } from '@/hooks/useWide';
+import { escapeOpen } from '@/hooks/useEscape';
 import { PlanWizard } from './PlanWizard';
 import { SwipePages } from './SwipePages';
 import { BudgetView } from './BudgetView';
@@ -32,6 +34,8 @@ export function BudgetScreen() {
   const [month, setMonth] = useState(thisMonth);
   const [view, setView] = useState(() => { try { return Math.min(2, Math.max(0, Number(localStorage.getItem(VIEW_KEY) ?? 0))); } catch { return 0; } });
   const [wizard, setWizard] = useState<number | null>(null);
+  // Version bureau : les trois vues côte à côte quand la fenêtre est large
+  const wide = useWide(1000);
   const data = useBudgetData(month);
 
   // Synchro automatique : à l'ouverture, puis peu après chaque modification
@@ -59,6 +63,20 @@ export function BudgetScreen() {
   const [picker, setPicker] = useState(false);
   const [pickYear, setPickYear] = useState(() => Number(thisMonth.slice(0, 4)));
 
+  // Version bureau : ← → changent de mois (pas pendant la saisie ni avec une feuille ouverte)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.ctrlKey || e.metaKey || e.altKey || escapeOpen() || wizard != null || picker) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault();
+      if (e.key === 'ArrowLeft') shift(-1); else if (canNext) shift(1);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  });
+
   return (
     <div className="flex h-full flex-col" style={{ backgroundColor: 'var(--bg-app)' }}>
       <div className="flex-shrink-0 px-4 pt-safe pb-2">
@@ -79,7 +97,7 @@ export function BudgetScreen() {
             </div>
             <button type="button" onClick={() => canNext && shift(1)} disabled={!canNext} className="flex h-11 w-7 flex-shrink-0 items-center justify-center disabled:opacity-30" style={{ color: accent }} aria-label="Mois suivant"><ChevronRight size={24} strokeWidth={2.5} /></button>
           </div>
-          <div className="flex flex-shrink-0 items-center gap-1 rounded-full p-1" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+          {!wide && <div className="flex flex-shrink-0 items-center gap-1 rounded-full p-1" style={{ backgroundColor: 'var(--bg-secondary)' }}>
             {VIEWS.map(({ id, label, Icon }, i) => (
               <button key={id} type="button" onClick={() => go(i)} aria-label={label} aria-pressed={view === i}
                 className="flex h-10 w-11 items-center justify-center rounded-full transition-colors"
@@ -87,15 +105,33 @@ export function BudgetScreen() {
                 <Icon size={20} />
               </button>
             ))}
-          </div>
+          </div>}
+          {wide && <span className="hidden text-[12px] lg:block" style={{ color: 'var(--text-secondary)' }}>← → pour changer de mois</span>}
         </div>
       </div>
 
-      <SwipePages index={view} onChange={go}>
-        <BudgetView data={data} month={month} accent={accent} onPlan={(step = 0) => setWizard(step)} />
-        <AccountsView data={data} accent={accent} />
-        <TransactionsView data={data} month={month} accent={accent} />
-      </SwipePages>
+      {wide ? (
+        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] gap-3 px-2 pb-4">
+          {VIEWS.map(({ id, label, Icon }) => (
+            <section key={id} aria-label={label} className="flex min-h-0 flex-col overflow-hidden rounded-3xl" style={{ boxShadow: 'inset 0 0 0 1px var(--border-subtle)' }}>
+              <h2 className="flex flex-shrink-0 items-center gap-2 px-5 pb-1 pt-4 text-[13px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                <Icon size={16} style={{ color: accent }} />{label}
+              </h2>
+              <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden [&>*]:!pb-8">
+                {id === 'budget' && <BudgetView data={data} month={month} accent={accent} onPlan={(step = 0) => setWizard(step)} />}
+                {id === 'accounts' && <AccountsView data={data} accent={accent} />}
+                {id === 'tx' && <TransactionsView data={data} month={month} accent={accent} />}
+              </div>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <SwipePages index={view} onChange={go}>
+          <BudgetView data={data} month={month} accent={accent} onPlan={(step = 0) => setWizard(step)} />
+          <AccountsView data={data} accent={accent} />
+          <TransactionsView data={data} month={month} accent={accent} />
+        </SwipePages>
+      )}
 
       <BudgetSheets data={data} onPlan={() => setWizard(0)} />
       <BottomSheet open={picker} onClose={() => setPicker(false)} z={80}>

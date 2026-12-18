@@ -1,5 +1,6 @@
 // Vue 1 — Budget : en haut 2 pages (budget du jour, mois réel vs budget), puis le tableau de bord des
 // catégories (mini-jauges, 3 par ligne) ; chaque élément s'ouvre pour le détail.
+import { isEmbedded } from '@/lib/embedded';
 import { createElement, useEffect, useMemo, useRef, useState } from 'react';
 import { animate, motion, useMotionValue } from 'framer-motion';
 import { AlertTriangle, CalendarCheck, ChevronDown, ChevronLeft, ChevronRight, HandCoins, Lock, Pencil } from 'lucide-react';
@@ -147,7 +148,7 @@ export function BudgetView({ data, month, accent, onPlan }: { data: Data; month:
 
       <CategoryBoard data={data} month={month} accent={accent} />
       {!res && list.length === 0 && (
-        <p className="py-6 text-center text-[15px]" style={{ color: 'var(--text-secondary)' }}>Touche + pour noter une dépense.</p>
+        <p className="py-6 text-center text-[15px]" style={{ color: 'var(--text-secondary)' }}>{isEmbedded ? <>Appuie sur N ou « + Nouveau » pour noter une dépense.</> : <>Touche + pour noter une dépense.</>}</p>
       )}
     </div>
   );
