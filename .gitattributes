@@ -1,0 +1,2 @@
+# Le zip de mise à jour embarque PlannerOS déjà construit (public/planner) : pas besoin de ses sources
+planner export-ignore

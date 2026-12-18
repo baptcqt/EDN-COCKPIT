@@ -32,3 +32,25 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           echo "Navigateur : $CHROME_PATH"
           npm run test:e2e
+
+  # PlannerOS (espace Vie) est servi déjà construit depuis public/planner : on vérifie que ce dossier
+  # correspond bien aux sources de planner/ (sinon : cd planner && npm run build, puis commit).
+  planner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Construction de PlannerOS
+        working-directory: planner
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: public/planner à jour
+        run: |
+          git status --porcelain public/planner
+          test -z "$(git status --porcelain public/planner)" || { echo "::error::public/planner n'est pas à jour : lancer cd planner && npm run build"; exit 1; }
