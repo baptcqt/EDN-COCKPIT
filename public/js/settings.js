@@ -8,6 +8,32 @@ import { play } from './sound.js';
 import { aboutHtml, bindAbout, bindImportBackup } from './about.js';
 
 let matsFolded = false; // tuile Matières repliée (le temps de la session)
+// Réglages façon PlannerOS : la liste à gauche, le réglage choisi à droite (ouvert d'office sur Matières)
+let curSec = 'set-mat';
+const SET_GROUPS = [
+  ['Révision', [['set-mat', 'Matières', '#3B82F6', 'book'], ['set-types', 'Types de tâche', '#8B5CF6', 'shapes'], ['set-src', 'Sources', '#0EA5E9', 'library'], ['set-loop', 'Ma boucle', '#10B981', 'loop'], ['set-rec', 'Activités récurrentes', '#F59E0B', 'cal']]],
+  ['Outils', [['set-timer', 'Timer', '#EF4444', 'timer'], ['set-carnet', 'Carnet et IA', '#EC4899', 'spark']]],
+  ['Application', [['set-app', 'Application', '#64748B', 'sliders'], ['set-backup', 'Sauvegardes', '#14B8A6', 'save'], ['set-about', 'À propos', '#6366F1', 'info']]],
+];
+const SL_PATHS = {
+  book: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  shapes: '<rect x="3" y="3" width="7" height="7" rx="1"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M6.5 13.5l4 7h-8z"/><rect x="14" y="14" width="7" height="7" rx="3.5"/>',
+  library: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  loop: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',
+  spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  save: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+};
+const slIcon = (k) => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SL_PATHS[k] || ''}</svg>`;
+function showSec(id) {
+  if (!$('#' + id)) id = 'set-mat';
+  curSec = id;
+  $$('#settings .set-pane > .set-card').forEach((c) => (c.hidden = c.id !== id));
+  $$('#settings .sl-row').forEach((a) => a.classList.toggle('on', a.dataset.go === id));
+}
 export async function renderSettings() {
   if (!$('#view-reglages').classList.contains('active')) return;
   const s = state.settings;
@@ -23,7 +49,14 @@ export async function renderSettings() {
   const mstats = matiereStats();
   const nTours = (s.matieres || []).filter((m) => tourState(m).active).length;
   box.innerHTML = `
-    <nav class="set-nav glass wide">${[['set-mat', 'Matières'], ['set-types', 'Types de tâche'], ['set-src', 'Sources'], ['set-loop', 'Ma boucle'], ['set-rec', 'Activités récurrentes'], ['set-app', 'Application'], ['set-timer', 'Timer'], ['set-backup', 'Sauvegardes'], ['set-carnet', 'Carnet et IA'], ['set-about', 'À propos']].map(([id, l]) => `<a href="#${id}" data-go="${id}">${l}</a>`).join('')}</nav>
+    <nav class="set-list glass" aria-label="Réglages">
+      <h2 class="sl-title">Paramètres</h2>
+      ${SET_GROUPS.map(([g, rows]) => `<p class="sl-group">${g}</p><div class="sl-well">${rows.map(([id, l, color, icon]) => {
+        const v = id === 'set-mat' ? String((s.matieres || []).length) : id === 'set-types' ? String(types.length) : '';
+        return `<a href="#${id}" data-go="${id}" class="sl-row${id === curSec ? ' on' : ''}"><span class="sl-ico" style="background:${color}">${slIcon(icon)}</span><span class="sl-label">${l}</span>${v ? `<span class="sl-val">${v}</span>` : ''}<span class="sl-chev" aria-hidden="true">›</span></a>`;
+      }).join('')}</div>`).join('')}
+    </nav>
+    <div class="set-pane">
     <div class="set-card glass wide" id="set-mat">
       <div class="set-head"><h3>Matières <span class="muted">· ${(s.matieres || []).length} · ${nTours} tour${nTours > 1 ? 's' : ''} en cours</span></h3><button class="btn ghost" id="s-mat-fold">${matsFolded ? '▸ Déplier' : '▾ Replier'}</button></div>
       ${matsFolded ? '' : `<p class="hint" style="margin-top:0"><b>▸ Items</b> ouvre la base de la matière : ajoute, modifie (clic sur le nom), réordonne (glisser ⋮⋮), marque <b>★ Important</b> (passe devant les items de sa matière), masque ou retire ses items. La base ne crée aucune tâche : <b>Lancer un tour</b> crée la boucle de tous ses items. Pendant un tour, tes changements de la base restent en attente : rien ne bouge dans la file tant que tu n'as pas cliqué <b>Appliquer au tour en cours</b>.</p>
@@ -158,12 +191,14 @@ export async function renderSettings() {
         </section>
       </div>
     </div>
-    ${aboutHtml()}`;
+    ${aboutHtml()}
+    </div>`;
+  showSec(curSec);
 
   bindMethod(renderSettings);
   bindAbout(box);
   bindImportBackup(box);
-  $$('.set-nav [data-go]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); $('#' + a.dataset.go)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $$('.set-list [data-go]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); showSec(a.dataset.go); window.scrollTo({ top: 0 }); }));
   $('#s-mat-fold').onclick = () => { matsFolded = !matsFolded; renderSettings(); };
   armSaveButtons(box);
   // Application : son, thème, zoom (appliqués et enregistrés tout de suite)

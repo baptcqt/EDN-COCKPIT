@@ -48,6 +48,7 @@ jobs:
           mkdir -p dist
           git archive --prefix=cockpit-edn/ -o "dist/cockpit-edn-v${{ steps.v.outputs.version }}.zip" HEAD
           unzip -l "dist/cockpit-edn-v${{ steps.v.outputs.version }}.zip" | grep -q 'public/data/colleges.json'
+          unzip -l "dist/cockpit-edn-v${{ steps.v.outputs.version }}.zip" | grep -q 'public/planner/index.html'
 
       - name: Installateur Windows (Node intégré)
         run: |

@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --accent-color: #3B82F6;
+  --bg-app: #000000;
+  --bg-card: #1C1C1E;
+  --bg-secondary: #2C2C2E;
+  --border-subtle: #38383A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #8E8E93;
+  --nav-pill-bg: rgba(28, 28, 30, 0.88);
+  --font-app: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+}
+
+html[data-theme="light"] {
+  --bg-app: #F2F2F7;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #E5E5EA;
+  --border-subtle: #D1D1D6;
+  --text-primary: #000000;
+  --text-secondary: #6E6E73;
+  --nav-pill-bg: rgba(255, 255, 255, 0.88);
+}
+
+/* Dans le Cockpit : même fond, mêmes tuiles et mêmes encarts que la Révision (recette « faux verre »
+   du Cockpit, sans aucun flou). Les grandes zones sont des tuiles (.ck-tile) ; les cartes à l'intérieur
+   sont des encarts discrets, comme « Dernières performances » dans la Révision. */
+:root {
+  --tile-bg: rgba(28, 30, 38, 0.62);
+  --tile-sheen: rgba(255, 255, 255, 0.055);
+  --tile-border: rgba(255, 255, 255, 0.09);
+  --tile-edge: rgba(255, 255, 255, 0.07);
+  --tile-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="light"] {
+  --tile-bg: rgba(255, 255, 255, 0.74);
+  --tile-sheen: rgba(255, 255, 255, 0.55);
+  --tile-border: rgba(255, 255, 255, 0.75);
+  --tile-edge: rgba(255, 255, 255, 0.9);
+  --tile-shadow: 0 10px 34px rgba(30, 40, 80, 0.12);
+}
+.ck-tile {
+  background-color: var(--tile-bg);
+  background-image: linear-gradient(180deg, var(--tile-sheen), transparent 38%);
+  border: 1px solid var(--tile-border);
+  box-shadow: var(--tile-shadow), inset 0 1px 0 var(--tile-edge);
+  border-radius: 24px;
+}
+html.in-cockpit {
+  color-scheme: dark; /* même réglage que le Cockpit, sinon le navigateur peint un fond opaque derrière le cadre */
+  --bg-app: transparent;
+  --bg-card: rgba(255, 255, 255, 0.06);       /* encart : --field du Cockpit */
+  --bg-secondary: rgba(255, 255, 255, 0.07);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --nav-pill-bg: rgba(30, 32, 40, 0.9);
+  --sheet-bg: rgb(34, 36, 46);                /* --surface du Cockpit */
+  --bg-solid: rgb(33, 35, 42);               /* fond plein des bulles d'icône (le rail ne passe pas au travers) */
+  background: transparent !important;
+}
+html.in-cockpit[data-theme="light"] {
+  color-scheme: light;
+  --bg-card: rgba(232, 236, 244, 0.95);
+  --bg-secondary: rgba(20, 30, 60, 0.06);
+  --border-subtle: rgba(20, 30, 60, 0.13);
+  --nav-pill-bg: rgba(255, 255, 255, 0.9);
+  --sheet-bg: rgb(250, 251, 253);
+  --bg-solid: rgb(234, 238, 245);
+}
+html.in-cockpit body, html.in-cockpit #root { background: transparent !important; }
+/* Même largeur que la Révision (1280 px de tuiles + les marges de 12 px) */
+html.in-cockpit .app-shell { max-width: 1304px !important; }
+/* Encarts : liseré fin comme ceux du Cockpit */
+html.in-cockpit [style*="var(--bg-card)"] { box-shadow: inset 0 0 0 1px var(--border-subtle); }
+/* Les panneaux de droite sont des tuiles pleines (comme les fenêtres du Cockpit) : lisibles même empilés */
+html.in-cockpit .desk-sheet {
+  background-color: var(--sheet-bg) !important;
+  border: 1px solid var(--tile-border);
+  box-shadow: var(--tile-shadow), inset 0 1px 0 var(--tile-edge) !important;
+}
+
+html[data-font="opendyslexic"] {
+  --font-app: "OpenDyslexic", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+/* Empêche le zoom automatique de Safari iOS sur les champs de saisie */
+input,
+textarea,
+select {
+  font-size: 16px;
+  font-family: inherit;
+}
+
+/* Safe areas iOS */
+.pt-safe {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.top-safe {
+  top: max(16px, env(safe-area-inset-top));
+}
+
+/* Défilement tactile fluide */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollbar discrète */
+/* Version bureau : barres de défilement fines et visibles (on fait défiler à la souris) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(142, 142, 147, .45) transparent;
+}
+
+/* Support accessibilité animation réduite */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Défilement horizontal sans barre ni indicateur (rangées de filtres) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Agenda : l'heure fixe qui est exactement l'heure actuelle passe dans la couleur d'accent */
+[data-tl-now='1'] { color: var(--tl-accent) !important; opacity: 1 !important; font-weight: 700; }
+
+/* Version bureau : rien ne tourne quand la fenêtre est masquée */
+html.app-hidden *,
+html.app-hidden *::before,
+html.app-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* Version bureau : les feuilles qui montaient du bas deviennent un panneau à droite */
+.desk-sheet {
+  top: 16px !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  left: auto !important;
+  width: min(480px, calc(100% - 32px)) !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+}
+
+/* Multitâche (fenêtre large) : le panneau devient une tuile façon Cockpit, à droite, sur 1/4 de la place ;
+   le reste de l'app se décale à gauche et reste utilisable (pas de voile). */
+@media (min-width: 1000px) {
+  :root { --dock-w: clamp(340px, 25vw, 460px); }
+  html.dock-open .app-shell {
+    right: calc(var(--dock-w) + 24px) !important;
+    width: auto !important;
+  }
+  .app-shell { transition: right .22s ease; }
+  html.dock-open .desk-veil { background: transparent !important; pointer-events: none !important; }
+  html.dock-open .desk-sheet {
+    top: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    width: var(--dock-w) !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 0 0 1px var(--border-subtle) !important;
+  }
+}

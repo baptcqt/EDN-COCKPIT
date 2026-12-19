@@ -10,6 +10,7 @@ import { renderSettings } from './settings.js';
 import { initChatbot, updateKeyLabel } from './chatbot.js';
 import { play } from './sound.js';
 import { api } from './api.js';
+import { initApps, currentApp } from './apps.js';
 
 const ICONS = {
   sun: '<svg viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>',
@@ -23,7 +24,7 @@ let progMode = 'focus';
 
 function goto(v) {
   view = v;
-  $$('.pill').forEach((p) => p.classList.toggle('active', p.dataset.view === v));
+  $$('.pill[data-view]').forEach((p) => p.classList.toggle('active', p.dataset.view === v));
   $$('.view').forEach((s) => s.classList.toggle('active', s.id === 'view-' + v));
   renderView();
 }
@@ -128,7 +129,7 @@ function bindUi() {
   const syncVisibility = () => document.documentElement.classList.toggle('app-hidden', document.hidden);
   document.addEventListener('visibilitychange', syncVisibility);
   syncVisibility();
-  $$('.pill').forEach((p) => (p.onclick = () => goto(p.dataset.view)));
+  $$('.pill[data-view]').forEach((p) => (p.onclick = () => goto(p.dataset.view)));
   $$('#prog-mode .seg-btn').forEach((b) => (b.onclick = () => setProgMode(b.dataset.mode)));
   $('#focus-mat').onchange = (e) => setFocusMat(e.target.value);
   $('#btn-theme').onclick = toggleTheme;
@@ -143,6 +144,7 @@ function bindUi() {
     const typing = e.target.matches('input, textarea, select, [contenteditable]');
     if (e.key === 'Escape' && modalOpen()) { closeModal(); return; }
     if (typing || modalOpen()) return;
+    if (currentApp() !== 'revision') return; // raccourcis de la révision seulement quand elle est affichée
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoLast(); return; }
     if (view !== 'progression' || progMode !== 'focus') return;
     if (e.code === 'Space') { e.preventDefault(); toggleTimer(); }
@@ -264,6 +266,7 @@ async function boot() {
   if (purgeOrphans()) { saveSessions(); saveTasks(); }
   paintTopButtons();
   bindUi();
+  initApps();
   initTimer();
   initOverview();
   initErrors();

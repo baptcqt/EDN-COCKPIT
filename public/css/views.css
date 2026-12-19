@@ -492,10 +492,24 @@ details.more > .form-grid { margin-top: 10px; }
 .ov-toolbar select, .ov-toolbar input, .ov-toolbar .btn { min-height: 36px; }
 /* v0.4.21 : Réglages */
 /* Empilée juste sous la barre du haut (10 px + ~58 px de haut + 8 px d'écart), sans la chevaucher */
-.set-nav { grid-column: 1 / -1; position: sticky; top: 76px; z-index: 20; background-color: var(--bar); display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 999px; }
-.set-nav a { padding: 5px 12px; border-radius: 999px; color: var(--text-2); text-decoration: none; font-size: 13px; }
-.set-nav a:hover { background: var(--glass-hi); color: var(--text); }
-.set-card { scroll-margin-top: 132px; } /* titre de section visible sous les deux barres */
+/* Réglages façon PlannerOS : la liste à gauche (même largeur que dans Vie), le réglage choisi à droite */
+.settings-grid { grid-template-columns: 400px minmax(0, 1fr); gap: 16px; align-items: start; }
+.set-list { position: sticky; top: 88px; height: calc(100vh - 100px); overflow-y: auto; padding: 14px 16px 18px; border-radius: var(--radius-l); scrollbar-width: thin; }
+.sl-title { margin: 2px 0 6px; text-align: center; font-size: 18px; font-weight: 700; }
+.sl-group { margin: 16px 8px 8px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+.sl-well { background: var(--field); border: 1px solid var(--field-border); border-radius: var(--radius); overflow: hidden; }
+.sl-row { display: flex; align-items: center; gap: 12px; padding: 11px 14px; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; }
+.sl-row + .sl-row { border-top: 1px solid var(--field-border); }
+.sl-row:hover { background: var(--glass-hi); }
+.sl-row.on { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.sl-row.on .sl-label { color: var(--accent); font-weight: 600; }
+.sl-ico { flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; }
+.sl-label { flex: 1; min-width: 0; }
+.sl-val { color: var(--text-2); font-size: 14px; }
+.sl-chev { color: var(--text-2); font-size: 20px; line-height: 1; }
+.set-pane { min-width: 0; }
+.set-pane > .set-card { min-height: calc(100vh - 100px); border-radius: var(--radius-l); }
+@media (max-width: 900px) { .settings-grid { grid-template-columns: 1fr; } .set-list { position: static; height: auto; } }
 .set-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .set-head h3 { margin: 0 0 12px; }
 .set-head h3 .muted { font-weight: 400; font-size: 13px; }
@@ -539,3 +553,27 @@ details.more > .form-grid { margin-top: 10px; }
 .ab-log { margin-top: 16px; }
 .ab-pre { max-height: 260px; overflow: auto; margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--field); border: 1px solid var(--field-border); font: 11.5px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Deux applications dans une : Révision (Cockpit) | Vie (PlannerOS) ---------- */
+:root { --vie: #3b82f6; } /* remplacée par la couleur choisie dans PlannerOS */
+.app-switch { flex: none; }
+.app-switch .seg-btn { font-weight: 600; }
+.app-switch .seg-btn[data-app="revision"].active { background: var(--accent); color: #fff; }
+.app-switch .seg-btn[data-app="vie"].active { background: var(--vie); color: #fff; }
+body[data-app="vie"] { overflow: hidden; }
+body[data-app="vie"] main,
+body[data-app="vie"] .topbar .pills:not(.vie-pills) { display: none; }
+.vie-pills[hidden], .vie-new[hidden] { display: none; }
+body[data-app="vie"] .vie-pills .pill.active { background: var(--vie); color: #fff; }
+.vie-new { background: var(--vie); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+.planner-host { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--topbar-bottom, 70px) + 8px); z-index: 5; background: transparent; }
+.planner-host[hidden] { display: none; }
+.planner-host iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+
+/* Zone des minuteurs : nom visible seulement quand les deux sont affichés ; celui de l’app affichée en premier */
+.mt-label { display: none; font-weight: 500; color: var(--text-2); }
+body.two-timers .mt-label { display: inline; }
+.mini-timer[hidden] { display: none; }
+.mini-focus.running .mt-dot { background: var(--vie); box-shadow: 0 0 8px var(--vie); }
+body[data-app="vie"] .mini-focus { order: -1; }
+body[data-app="vie"] .mini-focus, body[data-app="revision"] #mini-timer { border-color: var(--text-3); }

@@ -37,6 +37,11 @@ const MIME = {
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.mp4': 'video/mp4',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/plain; charset=utf-8'
 };
@@ -387,6 +392,89 @@ function restoreExport(data) {
 }
 
 // --- Routes ---------------------------------------------------------------
+// ---------- PlannerOS (version bureau) ----------
+// Calendriers .ics (iCloud, Google…) lus par le Cockpit pour contourner le CORS, comme le fait
+// le service en ligne de PlannerOS. Les autres services (synchro, Hevy, Garmin) passent par le
+// service en ligne de l'app iPhone, seulement si l'utilisateur a activé le lien.
+const ICS_MAX = 5_000_000;
+async function plannerApi(req, res, url) {
+  if (url.pathname === '/planner-api/ics-proxy' && req.method === 'GET') {
+    let target;
+    try { target = new URL(String(url.searchParams.get('url') || '').trim().replace(/^webcal:\/\//i, 'https://')); }
+    catch { return send(res, 400, { error: 'URL invalide' }); }
+    if (target.protocol !== 'https:' && target.protocol !== 'http:') return send(res, 400, { error: 'Protocole non supporté' });
+    // Pas d'accès au réseau local depuis ce relais
+    if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.|\[?::1\]?$|\[?f[cd])/i.test(target.hostname)) return send(res, 400, { error: 'Adresse non autorisée' });
+    let up;
+    try {
+      up = await fetch(target, { headers: { 'User-Agent': 'PlannerOS/1.0 CalendarSync', Accept: 'text/calendar, text/plain, */*' }, redirect: 'follow', signal: AbortSignal.timeout(10_000) });
+    } catch { return send(res, 502, { error: 'Calendrier injoignable' }); }
+    if (!up.ok) return send(res, 502, { error: `Erreur distante ${up.status}` });
+    const body = await up.text();
+    if (body.length > ICS_MAX) return send(res, 413, { error: 'Calendrier trop volumineux' });
+    if (!body.includes('BEGIN:VCALENDAR')) return send(res, 422, { error: "Ce lien n'est pas un calendrier .ics" });
+    res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(body);
+  }
+  // Réglage du lien avec le service en ligne (celui de l'app iPhone) : coupé par défaut
+  if (url.pathname === '/planner-api/_link') {
+    if (req.method === 'GET') return send(res, 200, plannerLink());
+    if (req.method === 'POST') {
+      if (!plannerSameOrigin(req)) return send(res, 403, { error: 'Origine refusée' });
+      const body = await readBody(req, 4096);
+      const cur = plannerLink();
+      const next = { on: typeof body.on === 'boolean' ? body.on : cur.on, url: cur.url };
+      if (typeof body.url === 'string' && /^https:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(body.url.trim())) next.url = body.url.trim().replace(/\/$/, '');
+      fs.writeFileSync(PLANNER_LINK_FILE, JSON.stringify(next, null, 2));
+      store.note(`PlannerOS : lien avec le service en ligne ${next.on ? 'activé' : 'coupé'} (${next.url})`);
+      return send(res, 200, next);
+    }
+  }
+  // Sauvegarde locale des données de PlannerOS (avant chaque synchro et une fois par jour)
+  if (url.pathname === '/planner-api/_backup' && req.method === 'POST') {
+    if (!plannerSameOrigin(req)) return send(res, 403, { error: 'Origine refusée' });
+    const raw = await readRaw(req, 60 * 1024 * 1024);
+    try { JSON.parse(raw.toString('utf8')); } catch { return send(res, 400, { error: 'JSON invalide' }); }
+    const why = String(url.searchParams.get('why') || 'auto').replace(/[^a-z-]/gi, '').slice(0, 30) || 'auto';
+    fs.mkdirSync(PLANNER_BACKUP_DIR, { recursive: true });
+    const name = `planner-${new Date().toISOString().replace(/[:.]/g, '-')}-${why}.json`;
+    fs.writeFileSync(path.join(PLANNER_BACKUP_DIR, name), raw);
+    const files = fs.readdirSync(PLANNER_BACKUP_DIR).filter((f) => f.endsWith('.json')).sort();
+    for (const f of files.slice(0, Math.max(0, files.length - PLANNER_BACKUP_KEEP))) fs.rmSync(path.join(PLANNER_BACKUP_DIR, f), { force: true });
+    return send(res, 200, { ok: true, name });
+  }
+  // Tout le reste (synchro des tâches, budget, Hevy, Garmin) part vers le service en ligne, s'il est activé
+  const link = plannerLink();
+  if (!link.on) return send(res, 503, { error: "Synchro avec l'iPhone désactivée : active-la dans Réglages › Sauvegarde et synchro" });
+  if (!plannerSameOrigin(req)) return send(res, 403, { error: 'Origine refusée' });
+  if (req.method !== 'GET' && req.method !== 'POST') return send(res, 405, { error: 'Méthode refusée' });
+  const target = link.url + '/api/' + url.pathname.slice('/planner-api/'.length) + url.search;
+  const body = req.method === 'POST' ? await readRaw(req, 20 * 1024 * 1024) : undefined;
+  let up;
+  try {
+    up = await fetch(target, { method: req.method, headers: { 'Content-Type': req.headers['content-type'] || 'application/json' }, body, signal: AbortSignal.timeout(30_000) });
+  } catch { return send(res, 502, { error: 'Service en ligne injoignable (connexion internet ?)' }); }
+  const text = await up.text();
+  res.writeHead(up.status, { 'Content-Type': up.headers.get('content-type') || 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.end(text);
+}
+
+const PLANNER_LINK_FILE = path.join(store.DATA_DIR, 'planner-link.json');
+const PLANNER_BACKUP_DIR = path.join(store.DATA_DIR, 'planner-backups');
+const PLANNER_BACKUP_KEEP = 30;
+const PLANNER_DEFAULT_URL = 'https://planner-os-zeta.vercel.app';
+function plannerLink() {
+  try {
+    const j = JSON.parse(fs.readFileSync(PLANNER_LINK_FILE, 'utf8'));
+    return { on: j.on === true, url: typeof j.url === 'string' && j.url ? j.url : PLANNER_DEFAULT_URL };
+  } catch { return { on: false, url: PLANNER_DEFAULT_URL }; }
+}
+// Écritures acceptées seulement depuis les pages du Cockpit (pas depuis un autre site)
+function plannerSameOrigin(req) {
+  const o = req.headers.origin;
+  return !o || o === `http://${req.headers.host}`;
+}
+
 async function api(req, res, url) {
   const p = url.pathname;
   const m = req.method;
@@ -582,6 +670,8 @@ const CONNECTOR_DIR = path.resolve(__dirname, '..', 'connector');
 function serveStatic(req, res, url) {
   let rel = decodeURIComponent(url.pathname);
   if (rel === '/') rel = '/index.html';
+  if (rel === '/planner') { res.writeHead(301, { Location: '/planner/' }); return res.end(); }
+  if (rel.endsWith('/')) rel += 'index.html'; // PlannerOS (version bureau) : /planner/ → public/planner/index.html
   let baseDir = PUBLIC_DIR;
   if (rel.startsWith('/connector/')) { baseDir = CONNECTOR_DIR; rel = rel.slice('/connector'.length); }
   if (rel.startsWith('/imports/')) { baseDir = path.join(store.DATA_DIR, 'imports'); rel = rel.slice('/imports'.length); }
@@ -608,9 +698,12 @@ function serveStatic(req, res, url) {
       buf = Buffer.from(buf.toString('utf8').replace('data-theme="dark"', `data-theme="${theme}"${zoom}`));
     }
     // Page principale : seuls les scripts du Cockpit peuvent s'exécuter (aucun script en ligne ni venu d'ailleurs)
-    const CSP_PAGE = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'";
+    const CSP_PAGE = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'";
     const extra = baseDir !== PUBLIC_DIR ? { 'Content-Security-Policy': 'sandbox', 'X-Content-Type-Options': 'nosniff' }
-      : file.endsWith('index.html') ? { 'Content-Security-Policy': CSP_PAGE } : {};
+      // PlannerOS : son assistant IA appelle directement OpenAI ou Gemini avec la clé de l'utilisateur
+      : file.endsWith('index.html') ? { 'Content-Security-Policy': file.startsWith(path.join(PUBLIC_DIR, 'planner') + path.sep)
+        ? CSP_PAGE + "; connect-src 'self' https://api.openai.com https://generativelanguage.googleapis.com; media-src 'self' blob:"
+        : CSP_PAGE } : {};
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...extra });
     res.end(buf);
   });
@@ -637,6 +730,7 @@ function start() {
     if (url.pathname !== '/api/bye' && url.pathname !== '/api/ping') lastHit = Date.now();
     try {
       if (url.pathname.startsWith('/api/')) await api(req, res, url);
+      else if (url.pathname.startsWith('/planner-api/')) await plannerApi(req, res, url);
       else serveStatic(req, res, url);
     } catch (e) {
       store.note('Erreur ' + req.method + ' ' + url.pathname + ' : ' + e.message);

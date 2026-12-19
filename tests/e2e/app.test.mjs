@@ -13,7 +13,8 @@ before(async () => { if (skip) return; S = await startServer(); B = await launch
 after(async () => { await B?.close(); await S?.stop(); if (S) fs.rmSync(S.dataDir, { recursive: true, force: true }); });
 
 const state = async () => (await S.api('/api/state')).data;
-const goSettings = async (p) => { await click(p, '.pill[data-view="reglages"]'); await p.waitForSelector('#set-about'); };
+// Réglages : la liste à gauche, une section à la fois à droite (Matières par défaut)
+const goSettings = async (p, sec) => { await click(p, '#btn-settings'); await p.waitForSelector('#set-mat'); if (sec) { await click(p, `.set-list [data-go="${sec}"]`); await p.waitForSelector('#' + sec); } };
 
 test('démarrage sans erreur, puis lancement d\'un tour depuis les Réglages', { skip }, async () => {
   const p = await openPage(B, S.url);
@@ -58,7 +59,7 @@ test('tâches faites et leurs sessions jamais perdues : arrêt puis relance du t
 
 test('Réglages › À propos : version, dossier de données, journal', { skip }, async () => {
   const p = await openPage(B, S.url);
-  await goSettings(p);
+  await goSettings(p, 'set-about');
   await p.waitForFunction(() => /v\d+\.\d+\.\d+/.test(document.querySelector('#ab-info')?.textContent || ''));
   const info = await p.$eval('#ab-info', (e) => e.textContent);
   assert.ok(info.includes(S.dataDir));
@@ -179,7 +180,7 @@ test('connecteur : une session edn.fr devient des erreurs du carnet (sans IA)', 
 
 test('clé Gemini : « Lister les modèles » remplit la liste du champ Modèle', { skip }, async () => {
   const p = await openPage(B, S.url);
-  await goSettings(p);
+  await goSettings(p, 'set-carnet');
   await click(p, '#s-key-add');
   await p.waitForSelector('#k-form');
   await p.$eval('#k-form', (f) => { f.provider.value = 'gemini'; f.provider.dispatchEvent(new Event('change')); f.key.value = 'cle-de-test'; f.requestSubmit(); });
@@ -218,4 +219,30 @@ test('carnet : « Annuler » retire un import en échec sans créer d\'erreur', 
   assert.deepEqual(p.errors, []);
   await S.api('/api/settings', { apiKeys: [] });
   await p.close();
+});
+
+test('espace Vie : PlannerOS s\'ouvre dans le Cockpit, Réglages contextuels, retour à la Révision', { skip }, async () => {
+  const p = await openPage(B, S.url);
+  await p.keyboard.down('Control'); await p.keyboard.press('2'); await p.keyboard.up('Control');
+  await p.waitForSelector('#planner-host:not([hidden]) iframe');
+  let frame;
+  for (let i = 0; i < 50 && !frame; i++) { frame = p.frames().find((f) => f.url().includes('/planner/')); await wait(100); }
+  assert.ok(frame, 'PlannerOS chargé dans le cadre');
+  await frame.waitForSelector('main', { timeout: 10000 });
+  assert.equal(await p.$eval('#vie-pills', (e) => e.hidden), false, 'onglets de PlannerOS dans la barre');
+  await click(p, '#btn-settings');
+  await frame.waitForFunction(() => document.body.innerText.includes('Paramètres'), { timeout: 5000 });
+  await p.keyboard.down('Control'); await p.keyboard.press('1'); await p.keyboard.up('Control');
+  await wait(300);
+  assert.equal(await p.$eval('#planner-host', (e) => e.hidden), true, 'retour à la Révision');
+  assert.deepEqual(p.errors, []);
+  await p.close();
+});
+
+test('espace Vie : le lien avec l\'iPhone est coupé par défaut et protégé', { skip }, async () => {
+  const off = await S.api('/planner-api/sync', { code: 'x', since: 0, changes: [] });
+  assert.equal(off.status, 503);
+  const res = await fetch(S.url + '/planner-api/_link', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://exemple.invalid' }, body: '{"on":true}' });
+  assert.equal(res.status, 403);
+  assert.equal((await S.api('/planner-api/_link')).data.on, false);
 });
