@@ -33,12 +33,15 @@ const phaseDuration = () => (T.phase === 'work' ? T.workMin : T.restMin) * 60000
 function fold() {
   if (!T.running) return;
   const s = seg();
+  // Minuteur : un bloc de travail ne compte jamais plus que sa durée, même si le PC s'est mis en veille
+  // ou si Edge a ralenti la page (fenêtre réduite) : le surplus appartient au repos, pas à la tâche.
+  const w = T.mode === 'minuteur' && T.phase === 'work' ? Math.min(s, Math.max(0, phaseDuration() - T.phaseElapsed)) : s;
   T.phaseElapsed += s;
   if (T.phase === 'work') {
-    T.runMs += s;
-    if (T.attached && T.taskId) T.sessMs += s;
-    if (T.attached && T.taskId) T.pendingTaskMs += s;
-    else T.freeMs += s;
+    T.runMs += w;
+    if (T.attached && T.taskId) T.sessMs += w;
+    if (T.attached && T.taskId) T.pendingTaskMs += w;
+    else T.freeMs += w;
   }
   T.segStart = Date.now();
 }
@@ -189,18 +192,24 @@ function tick() {
   if (T.running && T.mode === 'minuteur' && T.phaseElapsed + seg() >= phaseDuration()) {
     commit();
     play('phase');
-    if (T.phase === 'work') {
-      T.phase = 'rest';
-      T.phaseElapsed = 0;
-      toast(`Bloc de ${T.workMin} min terminé : pause de ${T.restMin} min`);
-      notify('Pause !', `Bloc de ${T.workMin} min terminé.`);
-    } else {
+    // Temps écoulé au-delà de la fin de la phase (veille, page ralentie) : le repos part de la vraie fin du bloc
+    const over = Math.max(0, T.phaseElapsed - phaseDuration());
+    const endRest = (msg) => {
       T.phase = 'work';
       T.phaseElapsed = 0;
-      T.running = false;
-      toast('Pause terminée : relance quand tu es prêt');
+      T.running = false; // garde-fou : le travail ne reprend jamais tout seul
+      toast(msg);
       notify('Au travail', 'La pause est terminée.');
-    }
+    };
+    if (T.phase === 'work') {
+      T.phase = 'rest';
+      T.phaseElapsed = over;
+      if (over >= phaseDuration()) endRest(`Bloc de ${T.workMin} min et pause terminés pendant ton absence : relance quand tu es prêt`);
+      else {
+        toast(`Bloc de ${T.workMin} min terminé : pause de ${T.restMin} min`);
+        notify('Pause !', `Bloc de ${T.workMin} min terminé.`);
+      }
+    } else endRest('Pause terminée : relance quand tu es prêt');
     renderTimer();
   }
   if (T.running && !T.alerting) {
