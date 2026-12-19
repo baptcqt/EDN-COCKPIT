@@ -38,7 +38,7 @@ export function DesktopAgenda() {
   return (
     <div className="flex h-full">
       <InboxPanel />
-      <div className="relative flex min-w-0 flex-1 flex-col">
+      <div className="ck-tile relative m-3 flex min-w-0 flex-1 flex-col overflow-hidden">
         <div className="flex flex-shrink-0 justify-center pt-2">
           <div className="inline-flex rounded-full p-0.5" style={{ backgroundColor: 'var(--bg-card)' }} role="tablist" aria-label="Vue de l'agenda">
             {([['day', 'Jour', 'J'], ['week', 'Semaine', 'S']] as const).map(([v, label, key]) => (

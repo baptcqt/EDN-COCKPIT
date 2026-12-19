@@ -22,6 +22,62 @@ html[data-theme="light"] {
   --nav-pill-bg: rgba(255, 255, 255, 0.88);
 }
 
+/* Dans le Cockpit : même fond, mêmes tuiles et mêmes encarts que la Révision (recette « faux verre »
+   du Cockpit, sans aucun flou). Les grandes zones sont des tuiles (.ck-tile) ; les cartes à l'intérieur
+   sont des encarts discrets, comme « Dernières performances » dans la Révision. */
+:root {
+  --tile-bg: rgba(28, 30, 38, 0.62);
+  --tile-sheen: rgba(255, 255, 255, 0.055);
+  --tile-border: rgba(255, 255, 255, 0.09);
+  --tile-edge: rgba(255, 255, 255, 0.07);
+  --tile-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="light"] {
+  --tile-bg: rgba(255, 255, 255, 0.74);
+  --tile-sheen: rgba(255, 255, 255, 0.55);
+  --tile-border: rgba(255, 255, 255, 0.75);
+  --tile-edge: rgba(255, 255, 255, 0.9);
+  --tile-shadow: 0 10px 34px rgba(30, 40, 80, 0.12);
+}
+.ck-tile {
+  background-color: var(--tile-bg);
+  background-image: linear-gradient(180deg, var(--tile-sheen), transparent 38%);
+  border: 1px solid var(--tile-border);
+  box-shadow: var(--tile-shadow), inset 0 1px 0 var(--tile-edge);
+  border-radius: 24px;
+}
+html.in-cockpit {
+  color-scheme: dark; /* même réglage que le Cockpit, sinon le navigateur peint un fond opaque derrière le cadre */
+  --bg-app: transparent;
+  --bg-card: rgba(255, 255, 255, 0.06);       /* encart : --field du Cockpit */
+  --bg-secondary: rgba(255, 255, 255, 0.07);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --nav-pill-bg: rgba(30, 32, 40, 0.9);
+  --sheet-bg: rgb(34, 36, 46);                /* --surface du Cockpit */
+  --bg-solid: rgb(33, 35, 42);               /* fond plein des bulles d'icône (le rail ne passe pas au travers) */
+  background: transparent !important;
+}
+html.in-cockpit[data-theme="light"] {
+  color-scheme: light;
+  --bg-card: rgba(232, 236, 244, 0.95);
+  --bg-secondary: rgba(20, 30, 60, 0.06);
+  --border-subtle: rgba(20, 30, 60, 0.13);
+  --nav-pill-bg: rgba(255, 255, 255, 0.9);
+  --sheet-bg: rgb(250, 251, 253);
+  --bg-solid: rgb(234, 238, 245);
+}
+html.in-cockpit body, html.in-cockpit #root { background: transparent !important; }
+/* Même largeur que la Révision (1280 px de tuiles + les marges de 12 px) */
+html.in-cockpit .app-shell { max-width: 1304px !important; }
+/* Encarts : liseré fin comme ceux du Cockpit */
+html.in-cockpit [style*="var(--bg-card)"] { box-shadow: inset 0 0 0 1px var(--border-subtle); }
+/* Les panneaux de droite sont des tuiles pleines (comme les fenêtres du Cockpit) : lisibles même empilés */
+html.in-cockpit .desk-sheet {
+  background-color: var(--sheet-bg) !important;
+  border: 1px solid var(--tile-border);
+  box-shadow: var(--tile-shadow), inset 0 1px 0 var(--tile-edge) !important;
+}
+
 html[data-font="opendyslexic"] {
   --font-app: "OpenDyslexic", -apple-system, BlinkMacSystemFont, sans-serif;
 }

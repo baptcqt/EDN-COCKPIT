@@ -38,6 +38,7 @@ import { planSession } from './sportActions';
 import { ActivitySheet } from './ActivitySheet';
 import { FlameCalendar } from './FlameCalendar';
 import { useWide } from '@/hooks/useWide';
+import { isEmbedded } from '@/lib/embedded';
 
 const GREEN = '#30D158';
 const RED = '#F27979';
@@ -352,16 +353,17 @@ export function SportScreen() {
 
   const header = (
     <div className="flex min-w-0 flex-col items-start justify-center min-h-[44px]">
-      {connected && <span className="text-[13px] font-semibold" style={{ color: accent }}>{weekLabel}</span>}
+      {(connected || isEmbedded) && <span className="text-[13px] font-semibold" style={{ color: accent }}>{weekLabel}</span>}
       <span className="text-[24px] font-bold leading-tight tracking-tight" style={{ color: 'var(--text-primary)' }}>Sport</span>
     </div>
   );
 
-  if (!connected) {
+  // Sur PC, la page s'ouvre toujours (ajout manuel possible) ; Hevy et Garmin se relient via le bouton Synchronisation
+  if (!connected && !isEmbedded) {
     return (
       <div className="flex h-full flex-col" style={{ backgroundColor: 'var(--bg-app)' }}>
         <div className="flex-shrink-0 px-4 pt-safe pb-1"><div className="mb-2">{header}</div></div>
-        <div className="flex-1 overflow-y-auto scroll-touch px-4 pb-32 space-y-3">
+        <div className={wide ? 'mx-3 mb-3 ck-tile min-h-0 flex-1 space-y-3 overflow-y-auto p-4' : 'flex-1 overflow-y-auto scroll-touch px-4 pb-32 space-y-3'}>
           <HevyCard onStatus={setNotice} />
           <GarminCard onStatus={setNotice} />
           {notice && <p className="px-2 text-xs" style={{ color: 'var(--text-secondary)' }}>{notice}</p>}
@@ -430,9 +432,9 @@ export function SportScreen() {
       </div>
 
       {/* Version bureau : coup d'œil à gauche, séances et statistiques à droite, chacun défile seul */}
-      <div className={wide ? 'grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 px-4 pt-2' : 'flex-1 overflow-y-auto scroll-touch px-4 pt-2 pb-32 space-y-4'}>
+      <div className={wide ? 'grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 px-3 pt-2 pb-3' : 'flex-1 overflow-y-auto scroll-touch px-4 pt-2 pb-32 space-y-4'}>
         {/* Coup d'œil */}
-        <div className={wide ? 'min-h-0 overflow-y-auto pb-8' : undefined}>
+        <div className={wide ? 'ck-tile min-h-0 overflow-y-auto p-4 pb-8' : undefined}>
           {wide && <p className="px-1 pb-2 text-[13px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>Coup d'œil</p>}
           <div className={`grid gap-2 ${wide ? 'grid-cols-4' : 'grid-cols-3'}`}>
             {top.map(id => <GlanceTileView key={id} id={id} ctx={ctx} onPress={openTile} />)}
@@ -464,7 +466,7 @@ export function SportScreen() {
           </button>
         </div>
 
-        <div className={wide ? 'min-h-0 space-y-4 overflow-y-auto pb-8' : 'space-y-4'}>
+        <div className={wide ? 'ck-tile min-h-0 space-y-4 overflow-y-auto p-4 pb-8' : 'space-y-4'}>
         {/* Séances */}
         <div className="space-y-2">
           {wide && <p className="px-1 pb-0 text-[13px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>Séances de la semaine</p>}

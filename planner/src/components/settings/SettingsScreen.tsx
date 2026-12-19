@@ -1,6 +1,6 @@
 // Écran Paramètres complet – reproduction fidèle iOS + toutes fonctions PRO débloquées
 import { hiddenEvents, setOverride, usePrefs } from '@/lib/prefs';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   RefreshCw, Bell, Paintbrush, Settings2, Forward, Flame, Target,
@@ -158,6 +158,8 @@ export function SettingsScreen() {
   const { vibrateLight, vibrateSuccess, vibrateError } = useHaptics();
   const [subPage, setSubPage] = useState<SubPage>(null);
   const wide = useWide(1000);
+  // Sur PC, la tuile de droite n'est jamais vide : on ouvre d'office le premier réglage
+  useEffect(() => { if (wide && subPage === null) setSubPage('sync'); }, [wide, subPage]);
   const [budgetSheet, setBudgetSheet] = useState<BudgetSettingsWhich>(null);
   const { budgetSyncing, budgetSyncError } = useBudgetStore(useShallow(s => ({ budgetSyncing: s.syncing, budgetSyncError: s.syncError })));
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -741,6 +743,11 @@ export function SettingsScreen() {
                     <span className="text-sm font-semibold block mb-2" style={{ color: 'var(--text-primary)' }}>
                       Thème d'arrière-plan
                     </span>
+                    {isEmbedded ? (
+                      <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                        Le thème suit celui du Cockpit : bouton soleil / lune en haut à droite.
+                      </p>
+                    ) : (
                     <div className="grid grid-cols-3 gap-2">
                       {([
                         { id: 'system', label: 'Système' },
@@ -761,6 +768,7 @@ export function SettingsScreen() {
                         </button>
                       ))}
                     </div>
+                    )}
                   </div>
 
                   <div>
@@ -1435,9 +1443,9 @@ export function SettingsScreen() {
 
       {wide ? (
         // Version bureau : la liste à gauche, le réglage choisi à droite
-        <div className="grid min-h-0 flex-1 grid-cols-[400px_minmax(0,1fr)] gap-4">
-          <div className="flex min-h-0 flex-col">{listPane}</div>
-          <div className="flex min-h-0 flex-col overflow-hidden rounded-3xl" style={{ boxShadow: 'inset 0 0 0 1px var(--border-subtle)' }}>
+        <div className="grid min-h-0 flex-1 grid-cols-[400px_minmax(0,1fr)] gap-4 p-3">
+          <div className="ck-tile flex min-h-0 flex-col overflow-hidden">{listPane}</div>
+          <div className="ck-tile flex min-h-0 flex-col overflow-hidden">
             {subPage === null
               ? <p className="m-auto text-[15px]" style={{ color: 'var(--text-secondary)' }}>Choisis un réglage dans la liste.</p>
               : subPane}

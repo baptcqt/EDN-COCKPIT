@@ -5,6 +5,7 @@ import { isEmbedded } from '@/lib/embedded';
 import { quickAdd } from '@/lib/quickAdd';
 import { escapeOpen } from '@/hooks/useEscape';
 import { startDailyBackup } from '@/lib/desktopBackup';
+import { whenStoreReady } from '@/lib/storeReady';
 import type { TabId } from '@/types';
 
 const embedded = isEmbedded;
@@ -49,6 +50,7 @@ function watchDock() {
 export function initDesktopBridge() {
   watchDock();
   if (!embedded) return;
+  document.documentElement.classList.add('in-cockpit'); // fond du Cockpit visible derrière PlannerOS
   startDailyBackup();
   // Bouton Réglages du Cockpit, quand PlannerOS est affiché : ouvre les réglages de PlannerOS
   window.addEventListener('message', (e) => {
@@ -56,6 +58,13 @@ export function initDesktopBridge() {
     const m = e.data || {};
     if (m.type === 'planner:open-settings') useAppStore.getState().setActiveTab('settings');
     if (m.type === 'cockpit:shown') vieShown = !!m.vie;
+    if (m.type === 'cockpit:theme' && (m.theme === 'light' || m.theme === 'dark')) {
+      const theme = m.theme as 'light' | 'dark';
+      whenStoreReady(() => {
+        const st = useAppStore.getState();
+        if (st.settings.themeMode !== theme) void st.updateSettings({ themeMode: theme });
+      });
+    }
     // Onglets de PlannerOS affichés dans la barre commune du Cockpit
     if (m.type === 'planner:tab' && TABS.includes(m.tab)) useAppStore.getState().setActiveTab(m.tab);
     if (m.type === 'planner:new') quickAdd();

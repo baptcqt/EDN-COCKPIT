@@ -1,4 +1,5 @@
 // Boîte de réception – tâches non planifiées (capture déstructurée)
+import { isEmbedded } from '@/lib/embedded';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Inbox, Plus, Calendar, Check, Trash2, BarChart3, CornerDownLeft, Pencil } from 'lucide-react';
@@ -14,6 +15,11 @@ import { useAppStore } from '@/store/useAppStore';
 import { useHaptics } from '@/hooks/useHaptics';
 import { DynamicIcon } from '@/components/common/DynamicIcon';
 import { formatDuration, minutesToTime, toLocalDateStr, generateId } from '@/lib/dateUtils';
+
+/** Sur PC (dans le Cockpit), chaque bloc devient une tuile ; sur iPhone, rien ne change. */
+function Tile({ children }: { children: React.ReactNode }) {
+  return isEmbedded ? <div className="ck-tile space-y-3 p-4">{children}</div> : <>{children}</>;
+}
 
 export function InboxScreen() {
   const { tasks, settings, openCreateModal, openEditModal, selectedDate, deleteTasks, restoreTasks, addTask, setModalStep, updateSettings, toggleTaskComplete } = useAppStore(
@@ -315,7 +321,7 @@ export function InboxScreen() {
       </div>
 
       {/* Contenu */}
-      <div className="flex-1 overflow-y-auto scroll-touch px-4 pb-32 flex flex-col">
+      <div className={`flex-1 overflow-y-auto scroll-touch flex flex-col ${isEmbedded ? 'px-3 pb-3 pt-1' : 'px-4 pb-32'}`}>
         {inboxTasks.length === 0 && sections.length === 0 && templates.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -353,7 +359,8 @@ export function InboxScreen() {
           </motion.div>
         ) : (
           <AnimatePresence mode="popLayout">
-            <div className="space-y-3 pt-2">
+            <div className={isEmbedded ? 'space-y-4' : 'space-y-3 pt-2'}>
+              <Tile>
               {freeTasks.map(t => row(t))}
 
               {!selecting && (
@@ -390,10 +397,12 @@ export function InboxScreen() {
                 </div>
               )}
 
+              </Tile>
+
               {/* Modèles : toucher = planifier ; le bouton à droite ouvre la fiche (modifier, statistiques) */}
               {!selecting && (
-                <>
-                  <div className="flex items-center justify-between px-1 pt-3">
+                <Tile>
+                  <div className={`flex items-center justify-between px-1 ${isEmbedded ? '' : 'pt-3'}`}>
                     <p className="text-xs font-semibold uppercase" style={{ color: 'var(--text-secondary)' }}>Modèles</p>
                     {templates.length > 0 && (
                       <button type="button" onClick={() => { setTplManage(v => !v); setTplConfirm(null); }}
@@ -460,19 +469,21 @@ export function InboxScreen() {
                       )}
                     </div>
                   </div>
-                </>
+                </Tile>
               )}
 
               {/* Projets et catégories : tâches à planifier, déjà planifiées, ajout rapide */}
               {sections.length > 0 && (
-                <p className="px-1 pt-3 text-xs font-semibold uppercase" style={{ color: 'var(--text-secondary)' }}>Vision par catégorie</p>
-              )}
+              <Tile>
+                <p className={`px-1 ${isEmbedded ? '' : 'pt-3'} text-xs font-semibold uppercase`} style={{ color: 'var(--text-secondary)' }}>Vision par catégorie</p>
               {sections.map(sec => (
                 <ProjectSection key={sec.cat.id} cat={sec.cat} unplanned={sec.unplanned} planned={sec.planned}
                   doneCount={sec.doneCount} row={t => row(t, true)} disabled={selecting}
                   onAdd={title => addToCategory(sec.cat.id, title)}
                   onOpen={t => openEditModal(t)} />
               ))}
+              </Tile>
+              )}
             </div>
           </AnimatePresence>
         )}

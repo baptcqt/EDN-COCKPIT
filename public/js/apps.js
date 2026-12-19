@@ -16,12 +16,25 @@ function ensureFrame() {
   frame.id = 'planner-frame';
   frame.title = 'PlannerOS';
   frame.src = '/planner/';
-  frame.addEventListener('load', () => frame.contentWindow?.postMessage({ type: 'cockpit:shown', vie: app === 'vie' }, location.origin));
+  frame.addEventListener('load', () => { frame.contentWindow?.postMessage({ type: 'cockpit:shown', vie: app === 'vie' }, location.origin); sendTheme(); });
   $('#planner-host').append(frame);
 }
 
+// Un seul thème pour les deux apps : celui du Cockpit (bouton soleil/lune) s'applique aussi à PlannerOS
+function sendTheme() {
+  frame?.contentWindow?.postMessage({ type: 'cockpit:theme', theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark' }, location.origin);
+}
+new MutationObserver(sendTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+let vieTab = ''; // onglet affiché dans Vie (envoyé par PlannerOS)
 export function setApp(next) {
   if (next !== 'revision' && next !== 'vie') return;
+  // Réglages ouverts dans une app : en changeant d'app, on arrive sur les réglages de l'autre
+  const inSettings = app === 'vie' ? vieTab === 'settings' : !!document.querySelector('#view-reglages.active');
+  if (inSettings && next !== app) {
+    if (next === 'revision') window.cockpit.goto('reglages');
+    else queueMicrotask(() => frame?.contentWindow?.postMessage({ type: 'planner:open-settings' }, location.origin));
+  }
   app = next;
   if (app === 'vie') ensureFrame();
   document.body.dataset.app = app;
@@ -94,6 +107,7 @@ export function initApps() {
     const m = e.data || {};
     if (m.type === 'cockpit:app') setApp(m.app);
     if (m.type === 'planner:tabs') {
+      vieTab = m.active;
       $$('#vie-pills .pill').forEach((b) => b.classList.toggle('active', b.dataset.tab === m.active));
       $('#vie-pills [data-tab="ai"]').hidden = !m.ai;
     }

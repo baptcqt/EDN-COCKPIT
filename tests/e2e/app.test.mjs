@@ -13,7 +13,8 @@ before(async () => { if (skip) return; S = await startServer(); B = await launch
 after(async () => { await B?.close(); await S?.stop(); if (S) fs.rmSync(S.dataDir, { recursive: true, force: true }); });
 
 const state = async () => (await S.api('/api/state')).data;
-const goSettings = async (p) => { await click(p, '#btn-settings'); await p.waitForSelector('#set-about'); };
+// Réglages : la liste à gauche, une section à la fois à droite (Matières par défaut)
+const goSettings = async (p, sec) => { await click(p, '#btn-settings'); await p.waitForSelector('#set-mat'); if (sec) { await click(p, `.set-list [data-go="${sec}"]`); await p.waitForSelector('#' + sec); } };
 
 test('démarrage sans erreur, puis lancement d\'un tour depuis les Réglages', { skip }, async () => {
   const p = await openPage(B, S.url);
@@ -58,7 +59,7 @@ test('tâches faites et leurs sessions jamais perdues : arrêt puis relance du t
 
 test('Réglages › À propos : version, dossier de données, journal', { skip }, async () => {
   const p = await openPage(B, S.url);
-  await goSettings(p);
+  await goSettings(p, 'set-about');
   await p.waitForFunction(() => /v\d+\.\d+\.\d+/.test(document.querySelector('#ab-info')?.textContent || ''));
   const info = await p.$eval('#ab-info', (e) => e.textContent);
   assert.ok(info.includes(S.dataDir));
@@ -179,7 +180,7 @@ test('connecteur : une session edn.fr devient des erreurs du carnet (sans IA)', 
 
 test('clé Gemini : « Lister les modèles » remplit la liste du champ Modèle', { skip }, async () => {
   const p = await openPage(B, S.url);
-  await goSettings(p);
+  await goSettings(p, 'set-carnet');
   await click(p, '#s-key-add');
   await p.waitForSelector('#k-form');
   await p.$eval('#k-form', (f) => { f.provider.value = 'gemini'; f.provider.dispatchEvent(new Event('change')); f.key.value = 'cle-de-test'; f.requestSubmit(); });

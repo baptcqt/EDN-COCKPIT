@@ -18,4 +18,4 @@ export function cardHeight(durationMinutes: number, density: 'complete' | 'simpl
 }
 
 /** Fond opaque teinté (la bulle cache le rail qui passe derrière) */
-export const tintedBg = (color: string, alpha = '26') => `linear-gradient(${color}${alpha}, ${color}${alpha}), var(--bg-card)`;
+export const tintedBg = (color: string, alpha = '26') => `linear-gradient(${color}${alpha}, ${color}${alpha}), var(--bg-solid, var(--bg-card))`;

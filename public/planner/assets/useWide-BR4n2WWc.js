@@ -1,0 +1,1 @@
+import{_i as e,vi as t}from"./index-eW8dIUcJ.js";var n=t(e(),1);function r(e=1e3){let t=`(min-width: ${e}px)`,[r,i]=n.useState(()=>window.matchMedia(t).matches);return n.useEffect(()=>{let e=window.matchMedia(t),n=()=>i(e.matches);return n(),e.addEventListener(`change`,n),()=>e.removeEventListener(`change`,n)},[t]),r}export{r as t};

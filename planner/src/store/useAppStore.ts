@@ -1,4 +1,5 @@
 // Store global Zustand – gestion d'état de l'application
+import { markStoreReady } from '@/lib/storeReady';
 import { recoverFocusLogs, republishFocusLogs, useFocusTotals, type FocusLog } from '@/lib/focusLogs';
 import { getOverride } from '@/lib/prefs';
 import { create } from 'zustand';
@@ -596,6 +597,8 @@ export const useAppStore = create<AppState>()(
 
       const { settings } = get();
       document.documentElement.style.setProperty('--accent-color', settings.accentColor);
+      // Version bureau : le pont avec le Cockpit attend ce signal avant de toucher aux réglages
+      markStoreReady();
     },
   }))
 );

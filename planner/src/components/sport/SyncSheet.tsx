@@ -1,5 +1,9 @@
 // État de la synchronisation : Hevy, Garmin Connect → PlannerOS, montre → Garmin Connect.
 import { AlertCircle, CheckCircle2, Dumbbell, ExternalLink, Loader2, RefreshCw, Watch } from 'lucide-react';
+import { useState } from 'react';
+import { isEmbedded } from '@/lib/embedded';
+import { HevyCard } from '@/components/settings/HevyCard';
+import { GarminCard } from '@/components/settings/GarminCard';
 import { openGarminConnect } from './sportActions';
 import { format, formatDistanceToNowStrict, isToday, isYesterday, parseISO } from 'date-fns';
 import { fr } from 'date-fns/locale';
@@ -48,6 +52,7 @@ export function SyncSheet({ open, onClose }: { open: boolean; onClose: () => voi
     syncing: s.syncing, pull: s.pull, sources: s.sources, connected: s.connected, garminConnected: s.garminConnected,
     workouts: s.workouts, health: s.health,
   })));
+  const [linkMsg, setLinkMsg] = useState<string | null>(null);
   const lastHevy = workouts.find(w => !w.garmin && !w.manual);
   // Dernière donnée venue de la montre : activité (ou renfo rattaché à une séance Hevy)
   const lastWatch = workouts.find(w => !w.manual && (w.garmin || w.watch));
@@ -93,6 +98,10 @@ export function SyncSheet({ open, onClose }: { open: boolean; onClose: () => voi
             </div>
           </>
         )}
+        {/* Sur PC, on relie Hevy et Garmin ici (la page Sport s'ouvre même sans connexion) */}
+        {isEmbedded && !connected && <HevyCard onStatus={setLinkMsg} />}
+        {isEmbedded && !garminConnected && <GarminCard onStatus={setLinkMsg} />}
+        {linkMsg && <p className="px-2 text-xs" style={{ color: 'var(--text-secondary)' }}>{linkMsg}</p>}
         <button type="button" disabled={syncing || !code} onClick={() => code && void pull(code)}
           className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[15px] font-semibold text-white disabled:opacity-60"
           style={{ backgroundColor: accent }}>

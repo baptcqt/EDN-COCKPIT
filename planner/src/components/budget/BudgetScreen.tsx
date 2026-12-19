@@ -111,9 +111,9 @@ export function BudgetScreen() {
       </div>
 
       {wide ? (
-        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] gap-3 px-2 pb-4">
+        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] gap-4 px-3 pb-3">
           {VIEWS.map(({ id, label, Icon }) => (
-            <section key={id} aria-label={label} className="flex min-h-0 flex-col overflow-hidden rounded-3xl" style={{ boxShadow: 'inset 0 0 0 1px var(--border-subtle)' }}>
+            <section key={id} aria-label={label} className="ck-tile flex min-h-0 flex-col overflow-hidden">
               <h2 className="flex flex-shrink-0 items-center gap-2 px-5 pb-1 pt-4 text-[13px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
                 <Icon size={16} style={{ color: accent }} />{label}
               </h2>

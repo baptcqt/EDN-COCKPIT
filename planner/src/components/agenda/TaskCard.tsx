@@ -12,6 +12,7 @@ import { useHaptics } from '@/hooks/useHaptics';
 import { playCompletionSound } from '@/lib/audio';
 import { formatDuration, subtaskDoneCount } from '@/lib/dateUtils';
 import { DynamicIcon } from '@/components/common/DynamicIcon';
+import { isEmbedded } from '@/lib/embedded';
 import { cardHeight as heightFor, tintedBg } from './timeline';
 import { minutesToTime, timeToMinutes } from '@/lib/dateUtils';
 import { focusSecondsFor, useFocusTotals } from '@/lib/focusLogs';
@@ -233,9 +234,10 @@ export function TaskCard({ task, date, density, onDetailOpen, isPast = false, do
       <div className="flex w-9 flex-shrink-0 flex-col items-center">
         <div
           className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full"
-          style={{ background: tintedBg(task.color, fade < 1 ? '14' : '26'), boxShadow: `inset 0 0 0 2px ${task.color}${fade < 1 ? '28' : '50'}` }}
+          style={{ background: tintedBg(task.color, fade < 1 && !isEmbedded ? '14' : '26'), boxShadow: `inset 0 0 0 2px ${task.color}${fade < 1 && !isEmbedded ? '28' : '50'}` }}
         >
-          <span style={{ opacity: fade }}><DynamicIcon name={task.icon} size={17} color={task.color} /></span>
+          {/* Sur PC, l'icône garde toute son opacité même pour une tâche passée */}
+          <span style={{ opacity: isEmbedded ? 1 : fade }}><DynamicIcon name={task.icon} size={17} color={task.color} /></span>
         </div>
       </div>
 

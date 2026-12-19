@@ -34,8 +34,8 @@ export function InboxPanel() {
 
   return (
     <aside
-      className="flex h-full w-[300px] flex-shrink-0 flex-col border-r"
-      style={{ borderColor: 'var(--border-subtle)', backgroundColor: over ? 'var(--bg-secondary)' : 'var(--bg-app)' }}
+      className="ck-tile m-3 mr-0 flex h-[calc(100%-24px)] w-[300px] flex-shrink-0 flex-col overflow-hidden"
+      style={over ? { backgroundColor: 'var(--bg-secondary)' } : undefined}
       // On peut aussi ramener une tâche planifiée dans la Boîte
       onDragOver={e => { if (isTaskDrag(e)) { e.preventDefault(); setOver(true); } }}
       onDragLeave={() => setOver(false)}
