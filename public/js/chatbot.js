@@ -1,6 +1,6 @@
 // Chatbot flottant (V1, modulaire) : commandes locales instantanées + dialogue IA avec actions.
 // Pour ajouter une capacité : déclarer une commande dans COMMANDS et/ou une action dans ACTIONS.
-import { state, activeTask, newTask, tasks, saveTasks, emit, uid, KINDS, matieres } from './state.js';
+import { state, activeTask, newTask, tasks, saveTasks, emit, uid, KINDS, matieres, workedToday } from './state.js';
 import { api } from './api.js';
 import { $, esc, toast, fmtDuration } from './ui.js';
 import * as timer from './timer.js';
@@ -86,12 +86,11 @@ function addMsg(role, text) {
 
 function context() {
   const a = activeTask();
-  const today = new Date().toDateString();
   return {
     date: new Date().toLocaleDateString('fr-FR'),
     tacheActive: a ? { titre: a.title, type: a.kind, item: a.item, matiere: a.matiere } : null,
     tachesRestantes: tasks().filter((t) => t.status !== 'done').length,
-    tempsAujourdhui: fmtDuration(state.sessions.sessions.filter((s) => new Date(s.end).toDateString() === today).reduce((x, s) => x + (s.activeMs || 0), 0)),
+    tempsAujourdhui: fmtDuration(workedToday()),
     timer: { mode: timer.timer.mode, enCours: timer.timer.running },
     erreursOuvertes: state.errors.errors.filter((e) => ['nouvelle', 'recidive'].includes(e.statut)).length,
     importsEnAttente: pendingImportList().length,

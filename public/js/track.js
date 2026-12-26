@@ -1,7 +1,7 @@
 // Vue Progression, mode Focus : piste de nœuds, validation « Terminé », animation, pop-up, annulation.
 import {
   state, tasks, activeIndex, activeTask, KINDS, COLORS, importance, isPriority, saveTasks, saveSessions, saveErrors,
-  uid, clone, emit, sourceColor, applyScoreToErrors, loopTasks, doneSince, detectPhase, itemInfo, scorePcts, PHASES, reportTask, memoFor, sameChapter
+  uid, clone, emit, sourceColor, applyScoreToErrors, loopTasks, doneSince, detectPhase, itemInfo, scorePcts, PHASES, reportTask, memoFor, sameChapter, workedToday
 } from './state.js';
 import { $, esc, openModal, closeModal, bindStars, setStars, starsHtml, toast, fmtDuration, fmtDate } from './ui.js';
 import { play } from './sound.js';
@@ -239,11 +239,10 @@ export function renderSummary() {
   const list = tasks();
   const done = list.filter((t) => t.status === 'done').length;
   const today = new Date().toDateString();
-  const todayMs = state.sessions.sessions.filter((s) => new Date(s.end).toDateString() === today).reduce((a, s) => a + (s.activeMs || 0), 0);
   const todayDone = list.filter((t) => t.doneAt && new Date(t.doneAt).toDateString() === today).length;
   $('#prog-summary').innerHTML = `
     <span><b>${done}</b> / ${list.length} tâches</span>
-    <span>Aujourd'hui : <b>${todayDone}</b> validée${todayDone > 1 ? 's' : ''} · <b>${fmtDuration(todayMs)}</b></span>`;
+    <span>Aujourd'hui : <b>${todayDone}</b> validée${todayDone > 1 ? 's' : ''} · <b id="today-ms">${fmtDuration(workedToday())}</b></span>`;
 }
 
 // ---- Validation « Terminé » ----------------------------------------------

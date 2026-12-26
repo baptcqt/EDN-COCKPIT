@@ -219,3 +219,64 @@ test('carnet : « Annuler » retire un import en échec sans créer d\'erreur', 
   await S.api('/api/settings', { apiKeys: [] });
   await p.close();
 });
+
+test('Modifier la tâche › Temps passé : item, total du jour et reprise du chrono libre', { skip }, async () => {
+  const L = await startServer();
+  const p = await openPage(B, L.url);
+  const MIN = 60000;
+  const summary = () => p.$eval('#today-ms', (e) => e.textContent);
+  const data = async () => (await L.api('/api/state')).data;
+  const edit = async (title, min, { keepFree = false } = {}) => {
+    await p.evaluate((title) => import('/js/state.js').then((S) => window.cockpit.editTasks([S.tasks().find((t) => t.title === title).id])), title);
+    await p.waitForSelector('#ed-form');
+    await p.$eval('#ed-form', (f, min, keepFree) => { f.time.value = min; if (keepFree) f.fromFree.checked = false; f.requestSubmit(); }, min, keepFree);
+    await wait(600);
+  };
+  await p.evaluate(async (ms) => {
+    const S = await import('/js/state.js');
+    for (const [title, item] of [['A', '151'], ['B', '152']]) S.tasks().push(S.newTask({ title, item, kind: 'autre' }));
+    S.state.sessions.sessions.push({ id: 'libre1', taskId: null, kind: 'libre', source: '', item: '', matiere: '', start: new Date().toISOString(), end: new Date().toISOString(), activeMs: ms });
+    await S.saveTasks(); await S.saveSessions(); S.emit('all');
+  }, 20 * MIN);
+  assert.equal(await summary(), '20 min');
+
+  // Chrono libre lancé par erreur : ses 20 min passent dans la tâche, le total du jour ne bouge pas
+  await edit('A', 20);
+  let st = await data();
+  assert.equal(st.tasks.tasks[0].timeMs, 20 * MIN);
+  assert.equal(st.sessions.sessions.length, 0);
+  assert.equal(await summary(), '20 min');
+  assert.match(await p.$eval('#active-card', (e) => e.textContent), /Temps sur l'item\s*20 min/);
+
+  // Sans chrono libre : le temps ajouté s'ajoute au jour, avant même « Terminé »
+  await edit('A', 35);
+  assert.equal(await summary(), '35 min');
+
+  // Terminée, puis corrigée : la session suit, et « Annuler » garde la correction
+  await click(p, '#ac-done');
+  await p.waitForSelector('.modal');
+  await p.keyboard.press('Escape');
+  await wait(1500);
+  assert.equal(await summary(), '35 min');
+  await edit('A', 15);
+  st = await data();
+  assert.equal(st.sessions.sessions[0].activeMs, 15 * MIN);
+  assert.equal(await summary(), '15 min');
+  await p.evaluate(() => import('/js/track.js').then((T) => T.undoLast()));
+  await wait(600);
+  assert.equal((await data()).tasks.tasks[0].timeMs, 15 * MIN);
+  assert.equal(await summary(), '15 min');
+
+  // Chrono libre en pause, pas encore enregistré : repris aussi ; case décochée = temps en plus
+  await p.evaluate(async (ms) => { const T = await import('/js/timer.js'); T.setAttached(false); T.timer.freeMs = ms; }, 10 * MIN);
+  await edit('B', 5);
+  assert.equal(await p.evaluate(() => import('/js/timer.js').then((T) => T.timer.freeMs)), 5 * MIN);
+  await edit('B', 8, { keepFree: true });
+  assert.equal(await p.evaluate(() => import('/js/timer.js').then((T) => T.timer.freeMs)), 5 * MIN);
+  await p.evaluate(() => import('/js/timer.js').then((T) => T.stop()));
+  await wait(600);
+  assert.equal(await summary(), '28 min', '15 (A) + 8 (B) + 5 (libre)');
+  assert.deepEqual(p.errors, []);
+  await p.close();
+  await L.stop();
+});

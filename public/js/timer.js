@@ -1,8 +1,9 @@
 // Timer intégré : chrono libre ou minuteur (pomodoro), rattaché à la tâche active ou libre.
 // Seul le temps de travail actif est compté (pauses et phases de repos déduites).
-import { state, activeTask, saveTasks, saveSessions, uid, emit } from './state.js';
+import { state, activeTask, saveTasks, saveSessions, uid, emit, workedToday } from './state.js';
 import { $, esc, fmtDuration, toast, openModal, closeModal } from './ui.js';
 import { play } from './sound.js';
+import { addTaskTime } from './worktime.js';
 
 const T = {
   mode: 'chrono',
@@ -51,9 +52,10 @@ export function commit({ persist = true } = {}) {
   fold();
   if (T.pendingTaskMs > 0) {
     const t = state.tasks.tasks.find((x) => x.id === T.taskId);
-    if (t) t.timeMs = (t.timeMs || 0) + T.pendingTaskMs;
+    if (t) addTaskTime(t, T.pendingTaskMs);
     T.pendingTaskMs = 0;
     if (persist) saveTasks();
+    setIf($('#today-ms'), 'textContent', fmtDuration(workedToday()));
   }
   const running = T.freeMs > 0 ? { freeMs: T.freeMs, savedAt: new Date().toISOString() } : null;
   if (JSON.stringify(running) !== JSON.stringify(state.sessions.running)) {
@@ -116,7 +118,7 @@ function overrun() {
     const extra = Math.max(0, run - keep);
     if (extra > 0) {
       const task = taskId ? state.tasks.tasks.find((x) => x.id === taskId) : null;
-      if (task) { task.timeMs = Math.max(0, (task.timeMs || 0) - extra); T.sessMs = Math.max(0, T.sessMs - extra); saveTasks(); }
+      if (task) { addTaskTime(task, -extra); T.sessMs = Math.max(0, T.sessMs - extra); saveTasks(); }
       else { T.freeMs = Math.max(0, T.freeMs - extra); commit(); }
       toast(`${fmtDuration(extra)} retirées du timer`);
     }
@@ -158,6 +160,17 @@ export function stop() {
   }
   T.freeMs = 0;
   renderTimer();
+}
+
+// Temps du chrono libre pas encore enregistré (en marche ou en pause) : lecture, et retrait quand on le rattache à une tâche
+export const pendingFreeMs = () => T.freeMs;
+export function takePendingFree(ms) {
+  const cut = Math.min(ms, T.freeMs);
+  if (cut <= 0) return 0;
+  T.freeMs -= cut;
+  commit();
+  renderTimer();
+  return cut;
 }
 
 export function setMode(mode) {

@@ -1,6 +1,13 @@
 # Historique des versions
 
 ## Non publié
+### Ajouté
+- « Modifier la tâche » : champ « Temps passé (min) ». La correction compte dans le temps de l'item et dans le total du jour (celui où la tâche a été finie, si elle est déjà faite).
+- Temps ajouté à une tâche : il peut être repris sur le chrono libre du même jour, pour ne pas être compté deux fois.
+
+### Modifié
+- « Aujourd'hui » compte aussi le temps passé dans la journée sur les tâches pas encore terminées.
+
 ### Performances
 - Moins de travail pour le GPU et le processeur : plus de flou d'arrière-plan sur chaque fiche du carnet, halos du fond dessinés par dégradé au lieu d'un flou, fiches hors écran ni mises en page ni dessinées.
 - Le timer n'écrit plus dans la page 4 fois par seconde au repos, seulement quand l'affichage change.

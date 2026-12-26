@@ -1,6 +1,7 @@
 // Vue d'ensemble : liste complète, glisser-déposer (SortableJS), sélection multiple, édition en lot.
 import { state, tasks, activeTask, KINDS, COLORS, newTask, buildItemLoop, importance, saveTasks, saveSessions, uid, emit, matieres, reschedule, taskTitle, itemInfo, deleteTasks, snapshot, restoreSnapshot, isPriority, scorePcts, sourcesFor, base, addBaseItem, memo, memoFor, chapterMemo, sameChapter } from './state.js';
-import { $, $$, esc, openModal, closeModal, toast } from './ui.js';
+import { $, $$, esc, openModal, closeModal, toast, fmtDuration, dayKey } from './ui.js';
+import { addTaskTime, addDoneTime, freeOn, takeFree } from './worktime.js';
 import { reopenTasks } from './track.js';
 import { openItemStats } from './stats.js';
 import * as timer from './timer.js';
@@ -215,6 +216,29 @@ export function sourceOptions(cur, keep = false, kind = null) {
     list.map((m) => `<option ${!keep && m === cur ? 'selected' : ''}>${esc(m)}</option>`).join('');
 }
 
+// Correction du temps d'une tâche. day = jour où ce temps compte : celui de la session si elle est faite, sinon aujourd'hui.
+function timeInfo(t) {
+  timer.commit(); // le temps en cours rejoint la tâche avant lecture
+  const session = t.status === 'done' ? state.sessions.sessions.find((s) => s.id === t.sessionId) : null;
+  if (t.status === 'done' && !session) return null;
+  const day = dayKey(session ? session.end : new Date());
+  const live = day === dayKey(new Date()) ? timer.pendingFreeMs() : 0;
+  return { session, day, ms: (session ? session.activeMs : t.timeMs) || 0, free: live + freeOn(day, state.sessions.sessions) };
+}
+function correctTime(t, { session, day }, delta, fromFree) {
+  timer.commit();
+  if (delta > 0 && fromFree) {
+    const live = day === dayKey(new Date()) ? timer.takePendingFree(delta) : 0;
+    state.sessions.sessions = takeFree(day, state.sessions.sessions, delta - live);
+  }
+  if (session) {
+    addDoneTime(t, session, delta);
+    // « Annuler » la validation ne doit pas perdre la correction
+    for (const u of state.undo) if (u.taskId === t.id) addTaskTime(u.before, delta, new Date(session.end));
+  } else addTaskTime(t, delta);
+  saveSessions();
+}
+
 // Édition d'une ou plusieurs tâches (ou création)
 export function editTasks(ids, { create = false } = {}) {
   const list = tasks();
@@ -224,6 +248,8 @@ export function editTasks(ids, { create = false } = {}) {
   if (!t) return;
   const v = (k) => (batch ? '' : esc(t[k] ?? ''));
   const ph = batch ? 'placeholder="(inchangé)"' : '';
+  const time = create || batch ? null : timeInfo(t);
+  const timeMin = time ? Math.floor(time.ms / 60000) : 0;
   const m = openModal(`
     <h2>${create ? 'Nouvelle tâche' : batch ? `Modifier ${sel.length} tâches` : 'Modifier la tâche'}</h2>
     <p class="sub">${batch ? 'Seuls les champs remplis seront appliqués.' : ''}</p>
@@ -234,6 +260,8 @@ export function editTasks(ids, { create = false } = {}) {
       <label class="field"><span>N° d'item</span><input name="item" value="${v('item')}" ${ph}></label>
       <label class="field"><span>Matière</span><select name="matiere">${matiereOptions(t.matiere, batch)}</select></label>
       <label class="field full"><span>Chapitre</span><input name="chapter" value="${v('chapter')}" ${ph}></label>
+      ${time ? `<label class="field"><span>Temps passé (min)</span><input type="number" min="0" step="1" name="time" value="${timeMin}"></label>
+      ${time.free >= 60000 ? `<label class="field inline"><input type="checkbox" name="fromFree" checked> <span>Reprendre le temps ajouté sur le chrono libre (${fmtDuration(time.free)} ${time.day === dayKey(new Date()) ? 'aujourd\'hui' : 'ce jour-là'})</span></label>` : ''}` : ''}
       ${create ? `<label class="field full"><span>Position</span><select name="pos"><option value="end">En fin de file</option><option value="next">Juste après la tâche en cours</option><option value="now">Maintenant (devient la tâche en cours)</option></select></label>` : ''}
       ${create ? '<details class="more full"><summary>Plus d\'options</summary><div class="form-grid">' : ''}
       <label class="field"><span>Code couleur R2C</span><select name="color">${opts(Object.fromEntries(Object.entries(COLORS).map(([k, x]) => [k, x.label])), t.color, batch)}</select></label>
@@ -269,7 +297,7 @@ export function editTasks(ids, { create = false } = {}) {
     const fd = Object.fromEntries(new FormData(e.target));
     const apply = (task) => {
       for (const [k, val] of Object.entries(fd)) {
-        if (k === 'pos' || val === '__keep' || (batch && val === '')) continue;
+        if (k === 'pos' || k === 'time' || k === 'fromFree' || val === '__keep' || (batch && val === '')) continue;
         if (k === 'coeff2') task.coeff2 = val === 'yes';
         else if (k === 'pages') {
           task.pages = val === '' ? null : Number(val);
@@ -291,6 +319,8 @@ export function editTasks(ids, { create = false } = {}) {
       toast(fd.pos === 'now' ? 'Tâche ajoutée : c\'est la tâche en cours' : fd.pos === 'next' ? 'Tâche ajoutée juste après la tâche en cours' : 'Tâche ajoutée en fin de file');
     } else {
       sel.forEach(apply);
+      // Écart appliqué au temps lu à l'ouverture : les secondes chronométrées pendant la saisie sont gardées
+      if (time && fd.time !== '' && Number(fd.time) !== timeMin) correctTime(t, time, Math.max(0, Number(fd.time)) * 60000 - time.ms, !!fd.fromFree);
       saveTasks();
       emit('tasks');
       toast(batch ? `${sel.length} tâches modifiées` : 'Tâche enregistrée');

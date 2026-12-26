@@ -1,6 +1,7 @@
 // État central en mémoire (source de vérité = fichiers JSON du serveur) + règles métier.
 import { api } from './api.js';
 import { schedule } from './schedule.js';
+import { workedOn, dayKey } from './worktime.js';
 
 export const state = {
   tasks: { schemaVersion: 2, tasks: [], itemInfo: {} },
@@ -95,6 +96,7 @@ export async function saveSettings(patch) {
 export const tasks = () => state.tasks.tasks;
 export const activeIndex = () => tasks().findIndex((t) => t.status !== 'done');
 export const activeTask = () => tasks()[activeIndex()] || null;
+export const workedToday = () => workedOn(dayKey(new Date()), state.sessions.sessions, [...tasks(), ...parked()]);
 
 export function taskTitle(p) {
   const what = p.stepLabel || p.label || KINDS[p.kind]?.label || 'Tâche';

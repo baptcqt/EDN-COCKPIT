@@ -106,8 +106,5 @@ export function fmtDuration(ms, { seconds = false } = {}) {
   return h ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`;
 }
 
-export const dayKey = (d) => {
-  const x = new Date(d);
-  return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
-};
+export { dayKey } from './worktime.js';
 export const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
